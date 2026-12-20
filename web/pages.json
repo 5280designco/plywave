@@ -1,0 +1,158 @@
+{
+  "/docs/introduction": [
+    "Introduction",
+    "Plywave is a collection of React controls, page sections and editable application starters.",
+    "Choose your starting point",
+    "Components handle one interaction. Blocks combine controls into a larger section. Screens are independent sample workspaces with local state. The library also includes design briefs for future work.",
+    "Work with source",
+    "Select a free item and open Source. The file picker includes styles and related utilities. Download the full kit if you want every file together."
+  ],
+  "/docs/installation": [
+    "Installation",
+    "Start with an existing React project configured for shadcn. You’ll need Node.js and npm.",
+    "Run the local registry",
+    "Download the library, extract it and run npm run registry from its root. Leave that terminal running. In your application directory, run the two commands below.",
+    "Use a component",
+    "Import the foundation once in the root layout. Include each component’s CSS module alongside the TSX file. The install commands below use your own local server."
+  ],
+  "/docs/theming": [
+    "Theming",
+    "Shared properties control the colors and surfaces across the library.",
+    "Pick an accent",
+    "Use the swatches below to test the global control color. Set data-accent on the html element in your own app to use the same choice.",
+    "Design for both themes",
+    "Use data-theme with light or dark. Prefer var(--foreground) and var(--background) for text and surfaces. Review keyboard focus and disabled states in each theme.",
+    "Use a style preset",
+    "Import looks.css after foundation.css. Set data-ply on a wrapper to liquid, glass, swiss, brutal, soft, terminal, paper, aurora, graphite, material, bento, cyber, luxe, clay, retro or original. Use pw-stage for the background and pw-panel for a surface. Portals outside the wrapper inherit styles from their own parent."
+  ],
+  "/docs/motion": [
+    "Motion",
+    "Use animation to show which control caused a change and where the result appeared.",
+    "Choose the transition",
+    "Use a short press for a button, a spring for direct manipulation and a crossfade for a content change. Keep focus on the active control as the layout changes.",
+    "Respect motion preferences",
+    "For reduced motion, remove decorative travel and keep immediate state changes. The homepage artwork can also be paused."
+  ],
+  "/docs/changelog": [
+    "Changelog",
+    "The first independent Plywave release.",
+    "Library",
+    "Added a precision dial, merged additional free inputs and indicators, removed Next.js image imports from three blocks and separated the standalone KeyCaps export.",
+    "Website",
+    "Introduced searchable detail pages, a browser-local collection, application starters, a CRM template and downloadable source. Each catalog item now has a stable URL."
+  ],
+  "/docs/ai": [
+    "AI setup",
+    "Give a coding assistant the catalog and the exact source files it should use.",
+    "Provide context",
+    "Download the library, open it in your editor and include llms.txt and registry.json in the task context. Ask your assistant to inspect the selected TSX file before using its props.",
+    "Try a small task",
+    "Use the project’s button and switch to create a preferences form. Preserve keyboard navigation, use the existing CSS variables and test both themes. Keep all changes local."
+  ],
+  "/roadmap": [
+    "Roadmap",
+    "What ships today and what is still being explored.",
+    "Available now",
+    "The downloadable kit includes the free React registry, a dial control and independent screen starters. You can run the registry locally and change the source.",
+    "Under consideration",
+    "Browse Design briefs to review proposed additions. Save briefs to a personal shortlist. These ideas have no committed delivery dates."
+  ],
+  "/licensing": [
+    "Licensing",
+    "Know which files you can use before you start a project.",
+    "Open source",
+    "The included library source is provided under the MIT license. The license allows modification, redistribution and commercial use subject to its notice requirements.",
+    "Separate materials",
+    "Keep the relevant third-party notices for fonts and dependencies. A design brief describes a design idea and includes no third-party premium source."
+  ],
+  "/license": [
+    "MIT license",
+    "The original copyright notice travels with the library.",
+    "Attribution",
+    "Plywave builds on the MIT-licensed React library by Elia Kuratli. Modified files and additional components are distributed in this edition."
+  ],
+  "/privacy": [
+    "Privacy",
+    "This preview keeps preferences on your device.",
+    "Browser storage",
+    "Theme, bookmarks and saved brief notes use local storage. Screen demos use temporary in-memory state. Use sample information when trying forms.",
+    "Hosting",
+    "The hosting service handles access and web requests. This build adds no advertising trackers. Clear this site’s browser storage to remove preferences and saved ideas."
+  ],
+  "/terms": [
+    "Terms of use",
+    "This preview lets you explore and download UI source.",
+    "Demo data",
+    "Sample users, messages, transactions and metrics are fictional. Forms demonstrate interactions and do not create accounts or process payments.",
+    "Source code",
+    "The license page covers the open-source library. Review dependencies and accessibility in your application before shipping."
+  ],
+  "/refund": [
+    "Refund policy",
+    "All available downloads in this edition are free.",
+    "No billing",
+    "This site has no paid checkout, subscription or renewal. It cannot charge your card or issue a refund. If another provider billed you, check the merchant on your receipt."
+  ],
+  "/imprint": [
+    "Site information",
+    "Plywave is the working brand for this independent React library.",
+    "Project credits",
+    "The component foundation is derived from Elia Kuratli’s MIT-licensed work. This edition includes an independent interface, new examples and an additional dial control.",
+    "Publication status",
+    "This private preview has no active sales or customer accounts. Business registration and operator contact details have yet to be supplied."
+  ],
+  "/blog/react-animation-libraries": [
+    "Choosing motion for React",
+    "A practical way to choose between CSS, Motion and canvas.",
+    "Start with the state change",
+    "For hover, opacity and color changes, a CSS transition keeps state in one place. A button that scales on press rarely needs a component-level animation loop.",
+    "When gestures matter",
+    "An elastic slider needs to track a pointer, retain velocity and settle at a boundary. Motion values let that work happen without scheduling a React render for every position.",
+    "When to draw",
+    "For hundreds of overlapping lines, a canvas can replace hundreds of DOM nodes. Draw the artwork once and move the surface as a layer. Offer a pause control and honor reduced motion."
+  ],
+  "/blog/claude-code-frontend-design": [
+    "Better frontend prompts for Claude Code",
+    "An effective UI prompt describes the interaction, the limits and the test.",
+    "Name the files",
+    "Point the assistant to the registry entry and the component’s props. Include one existing usage example and list the design tokens that should remain consistent.",
+    "Describe the awkward case",
+    "For a code picker, specify what happens with a 90-character filename on a phone. Ask for focus to return to the trigger when the picker closes.",
+    "Review the result",
+    "Tab through every control. Repeat with reduced motion, high zoom and an empty dataset. Ask the assistant to fix one reproducible issue at a time."
+  ],
+  "/blog/shadcn-blocks": [
+    "A repeatable workflow for shadcn blocks",
+    "Bring a block into an existing app without losing track of its dependencies.",
+    "Inspect the manifest",
+    "Read the registryDependencies field before installation. Identify shared files, check for local changes and commit the working state before adding a new block.",
+    "Connect real data",
+    "Replace example records with typed props. Test the empty, loading and error views before connecting real accounts or billing.",
+    "Keep a small example",
+    "Save a working fixture with a few rows. It makes future visual changes easier to review and protects the block from unrelated changes in production data."
+  ],
+  "/compare/magic-ui": [
+    "Plywave and Magic UI",
+    "Compare the two libraries with a motion-heavy landing page.",
+    "Build the same headline",
+    "Choose a text effect in each library. Try a long translation, reduce motion and resize the viewport. Check how easily the effect can be interrupted.",
+    "Try Plywave",
+    "Start with Wave text, then inspect the source to see how the interaction handles hover and motion preferences."
+  ],
+  "/compare/aceternity-ui": [
+    "Plywave and Aceternity UI",
+    "Compare the effort required to adapt a hero to your product.",
+    "Test the artwork",
+    "Build a hero with a headline, supporting paragraph and one prominent action. Measure legibility in light and dark themes and verify that background effects never intercept a click.",
+    "Try Plywave",
+    "Start from the hero section block. Swap the example content, reduce the width to 360 pixels and check the order of the controls."
+  ],
+  "/compare/21st-dev": [
+    "Plywave and 21st.dev",
+    "Evaluate a component by the cost of maintaining it in your application.",
+    "Trace the dependencies",
+    "Select a form control from each option. Check its package requirements, stylesheet, keyboard support and how much setup another developer needs to reproduce it.",
+    "Try Plywave",
+    "Inspect the number field’s TSX and CSS files. Use the local registry to install it in a test branch and check the generated changes."
+  ]
+}

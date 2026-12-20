@@ -1,0 +1,977 @@
+import {Collection,Templates,Pricing,Product} from "./store";
+import {products} from "./products";
+import { Gallery } from "./gallery";
+import "../registry/foundation.css";
+import { createRoot } from "react-dom/client";
+import { useState as state, useEffect as effect, useRef } from "react";
+import {
+  Search,
+  Sun,
+  Moon,
+  ArrowRight,
+  ArrowUpRight,
+  Copy,
+  Check,
+  Terminal,
+  X,
+  Menu,
+  Bookmark,
+  Code2,
+  Layers,
+  Boxes,
+  Monitor,
+  BookOpen,
+  Command,
+  SlidersHorizontal,
+  ChartSpline,
+  MousePointer2,
+  AudioLines,
+  PanelsTopLeft,
+  TextCursor,
+  RotateCcw,
+} from "lucide-react";
+import { KpiDrilldown } from "../registry/blocks/kpi-drilldown/kpi-drilldown";
+import { Studio, Picker, Strip, GetStyle, useLook } from "./studio";
+import catalog from "./catalog.json";
+import { Showroom } from "./showroom";
+import { demos } from "./demos";
+import { writeClipboard } from "../lib/use-copy-feedback";
+
+import Workspace from "../starters/Workspace";
+import pages from "./pages.json";
+import { sections, routes, aliases } from "./routes";
+import { extras } from "./extras";
+Object.assign(demos, extras);
+demos["kpi-drilldown"] = <KpiDrilldown />;
+for (const item of catalog)
+  if (item.screen || item.name === "sidebar")
+    demos[item.name] = <Workspace view={item.name} title={item.title} />;
+demos.login = demos["sign-in"];
+const kit = "/plywave-kit.zip";
+const install = (name) =>
+  "npx shadcn@latest add http://127.0.0.1:4512/r/" + name + ".json";
+function Logo() {
+  return (
+    <a className="logo" href="/">
+      <img src="/mark.svg" width="39" alt="" />
+      Plywave
+    </a>
+  );
+}
+function SavedLink() {
+  return (
+    <a aria-label="Saved library" href="/account">
+      <Bookmark size={19} />
+    </a>
+  );
+}
+const icons = {
+  Components: Boxes,
+  Blocks: Layers,
+  Screens: Monitor,
+  Actions: MousePointer2,
+  Inputs: SlidersHorizontal,
+  Disclosure: PanelsTopLeft,
+  Data: ChartSpline,
+  Feedback: AudioLines,
+  Text: TextCursor,
+};
+const find = (n) => catalog.find((i) => i.name === n);
+const featured = [
+  "line-chart",
+  "precision-dial",
+  "switch",
+  "elastic-slider",
+  "wave-text",
+  "rating",
+];
+function Clip({ value, children }) {
+  const [status, set] = state("");
+  return (
+    <button
+      className="btn clip"
+      onClick={async () => {
+        try {
+          await writeClipboard(value);
+          set("Copied");
+        } catch {
+          set("Copy failed");
+        }
+        setTimeout(() => set(""), 1800);
+      }}
+    >
+      {status || children}
+      {status === "Copied" ? <Check /> : <Copy />}
+    </button>
+  );
+}
+function Modal({ close, children }) {
+  const el = useRef();
+  effect(() => {
+    let d = el.current;
+    d.showModal();
+    document.body.style.overflow = "hidden";
+    return () => {
+      d.close();
+      document.body.style.overflow = "";
+    };
+  }, []);
+  return (
+    <dialog
+      ref={el}
+      onCancel={close}
+      onClick={(e) => {
+        if (e.target === el.current) close();
+      }}
+    >
+      <div className="modal">
+        {children}
+        <button aria-label="Close" className="close" onClick={close}>
+          <X />
+        </button>
+      </div>
+    </dialog>
+  );
+}
+function Results({ items, choose, saved, toggle }) {
+  return (
+    <div>
+      {items.map((i) => {
+        let Icon = icons[i.category] || Boxes;
+        return (
+          <div className="entry" key={i.name}>
+            <a
+              className="result"
+              href={i.path}
+              onClick={(e) => {
+                if (!e.ctrlKey && !e.metaKey) {
+                  e.preventDefault();
+                  choose(i);
+                }
+              }}
+            >
+              <Icon />
+              <span>
+                <b>{i.title}</b>
+                <small>{i.desc}</small>
+              </span>
+              <em>{i.concept ? "Brief" : demos[i.name] ? "Live" : "Free"}</em>
+            </a>
+            {toggle && (
+              <button
+                className="save"
+                aria-label={"Bookmark " + i.title}
+                aria-pressed={saved.includes(i.name)}
+                onClick={() => toggle(i.name)}
+              >
+                <Bookmark
+                  size={17}
+                  fill={saved.includes(i.name) ? "currentColor" : "none"}
+                />
+              </button>
+            )}
+          </div>
+        );
+      })}
+      {!items.length && <p>No matches. Try a different search or filter.</p>}
+    </div>
+  );
+}
+const filter = (i, q) =>
+  q
+    .toLowerCase()
+    .trim()
+    .split(/\s+/)
+    .every((w) =>
+      (i.title + " " + i.name + " " + i.category + " " + i.desc)
+        .toLowerCase()
+        .includes(w),
+    );
+function Lookup({ close, choose }) {
+  const [q, set] = state("");
+  const items = (
+    q ? catalog.filter((i) => !i.concept && filter(i, q)) : featured.map(find)
+  ).sort(
+    (a, b) =>
+      Number(b.title.toLowerCase().startsWith(q.toLowerCase())) -
+      Number(a.title.toLowerCase().startsWith(q.toLowerCase())),
+  );
+  return (
+    <Modal close={close}>
+      <label className="field lookup">
+        <Search />
+        <input
+          autoFocus
+          placeholder="Search the entire library…"
+          value={q}
+          onChange={(e) => set(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && items.length) choose(items[0]);
+          }}
+        />
+      </label>
+      <Results items={items} choose={choose} />
+    </Modal>
+  );
+}
+function Library({ page, choose, saved, toggle }) {
+  const [q, set] = state(""),
+    [kind, select] = state("All"),
+    [cat, category] = state("All categories");
+  const items = catalog
+    .filter((i) =>
+      page === "Design briefs"
+        ? i.concept
+        : page === "Free collection"
+          ? !i.concept
+          : page === "My library"
+            ? saved.includes(i.name)
+            : !i.concept && i.section === page,
+    )
+    .sort(
+      (a, b) =>
+        Number(!!a.concept) - Number(!!b.concept) ||
+        Number(!!demos[b.name]) - Number(!!demos[a.name]),
+    );
+  const list = items.filter(
+    (i) =>
+      filter(i, q) &&
+      (cat === "All categories" || cat === i.category) &&
+      (kind === "All" ||
+        (kind === "Saved"
+          ? saved.includes(i.name)
+          : kind === "Live"
+            ? demos[i.name]
+            : kind === "Briefs"
+              ? i.concept
+              : !i.concept)),
+  );
+  return (
+    <main className="wrap library">
+      <h1>{page}</h1>
+      <p>
+        {
+          {
+            "Design briefs":
+              "Design briefs for future work. Save a brief and sketch your requirements before building.",
+            Components:
+              "Choose a control to try it, inspect the source or save a favorite.",
+            Blocks:
+              "Ready-made sections for forms, navigation and product pages.",
+            Screens:
+              "Sixteen interactive starter layouts. Try the sample data and take the source.",
+            "My library":
+              "Your bookmarked items and notes are stored in this browser.",
+            "Free collection":
+              "Downloadable controls, sections and starter screens.",
+          }[page]
+        }
+      </p>
+      <div className="tools">
+        <label className="field">
+          <Search />
+          <input
+            placeholder={"Search " + page.toLowerCase()}
+            value={q}
+            onChange={(e) => set(e.target.value)}
+          />
+        </label>
+        {page === "Components" && (
+          <select
+            value={cat}
+            onChange={(e) => category(e.target.value)}
+            aria-label="Category"
+          >
+            {["All categories", ...new Set(items.map((i) => i.category))].map(
+              (c) => (
+                <option key={c}>{c}</option>
+              ),
+            )}
+          </select>
+        )}
+      </div>
+      <div className="tabs">
+        {(page === "Design briefs"
+          ? ["All"]
+          : page === "Screens"
+            ? ["All", "Saved"]
+            : ["All", "Saved"]
+        ).map((k) => (
+          <button key={k} aria-pressed={kind === k} onClick={() => select(k)}>
+            {k}
+          </button>
+        ))}
+        <span>{list.length} results</span>
+      </div>
+      <Results items={list} {...{ choose, saved, toggle }} />
+    </main>
+  );
+}
+function Home({ choose, look, change }) {
+  const current = look || "liquid";
+  effect(() => {
+    if (!look) change("liquid");
+  }, [look]);
+  return (
+    <main>
+      <Showroom look={current} change={change} />
+      <div className="wrap"><Collection home/></div>
+      <section className="wrap featured">
+        <div className="between">
+          <h2>Featured components</h2>
+          <a href="/components">
+            View all <ArrowRight />
+          </a>
+        </div>
+        <Strip look={current} change={v => v && change(v)} />
+        <div className="grid">
+          {featured.map((n) => (
+            <article className="tile" key={n}>
+              <div className="demo pw-stage" data-ply={current}>
+                {demos[n]}
+              </div>
+              <button onClick={() => choose(find(n))}>
+                {find(n).title}
+                <ArrowUpRight />
+              </button>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section className="wrap more">
+        <div className="between">
+          <h2>Start with a screen</h2>
+          <a href="/components/screens">
+            All screens <ArrowRight size={16} />
+          </a>
+        </div>
+        <div className="screen-grid">
+          {["crm-contacts", "project-board", "metrics-dashboard"].map((n) => (
+            <Mini key={n} item={find(n)} look={current} />
+          ))}
+        </div>
+      </section>
+    </main>
+  );
+}
+function Mini({ item, look }) {
+  return (
+    <a className="mini" href={item.path}>
+      <div inert={true} className={look ? "pw-stage" : undefined} data-ply={look}>
+        <Workspace view={item.name} title={item.title} />
+      </div>
+      <span className="between">
+        {item.title}
+        <ArrowUpRight size={16} />
+      </span>
+    </a>
+  );
+}
+function Cards({ paths }) {
+  return (
+    <div className="links">
+      {paths.map((path) => (
+        <a key={path} href={path}>
+          <span>
+            <b>{routes[path]}</b>
+            <small>
+              {pages[path]?.[1] || catalog.find((i) => i.path === path)?.desc}
+            </small>
+          </span>
+          <ArrowUpRight size={18} />
+        </a>
+      ))}
+    </div>
+  );
+}
+function Accent() {
+  const [value, set] = state(
+    typeof document === "undefined"
+      ? "orange"
+      : document.documentElement.dataset.accent,
+  );
+  return (
+    <>
+      <div className="tabs">
+        {["orange", "blue", "green", "violet", "rose"].map((t) => (
+          <button
+            key={t}
+            aria-pressed={t === value}
+            onClick={() => {
+              set(t);
+              document.documentElement.dataset.accent = t;
+            }}
+          >
+            {t}
+          </button>
+        ))}
+      </div>
+      <div className="play">{demos.switch}</div>
+      <pre>{'<html data-theme="dark" data-accent="' + value + '">'}</pre>
+    </>
+  );
+}
+function Detail({ item: i, saved, toggle, look, change }) {
+  const live = demos[i.name],
+    brief = i.concept,
+    starter = i.screen || i.name === "sidebar";
+  const [tab, set] = state(live ? "Preview" : "Source"),
+    [data, load] = state(),
+    [file, pick] = state(0),
+    [tick, reset] = state(0),
+    [note, edit] = state(localStorage["note-" + i.name] || "");
+  const peer = catalog
+    .filter((j) => j.section === i.section && !j.concept && j !== i)
+    .sort((a, b) => score(b) - score(a))
+    .slice(0, 3);
+  function score(j) {
+    return (
+      (j.category === i.category ? 1 : 0) +
+      i.name.split("-").filter((w) => j.name.includes(w)).length * 3 +
+      (demos[j.name] ? 1 : 0)
+    );
+  }
+  effect(() => {
+    if (!brief)
+      fetch("/r/" + (i.name === "login" ? "sign-in" : i.name) + ".json")
+        .then((r) => r.json())
+        .then(load)
+        .catch(() => load(false));
+  }, []);
+  return (
+    <main className="wrap focusPage">
+      <a className="crumb" href={sections[i.section]}>
+        ← {i.section}
+      </a>
+      <div className="between">
+        <h1>{i.title}</h1>
+        <button className="btn" onClick={() => toggle(i.name)}>
+          <Bookmark fill={saved.includes(i.name) ? "currentColor" : "none"} />
+          {saved.includes(i.name) ? "Saved" : "Save"}
+        </button>
+      </div>
+      <p>{i.desc}</p>
+      {brief ? (
+        <section className="brief">
+          <h2>Design brief</h2>
+          <p>
+            This is a proposed pattern. Implementation and source are pending.
+          </p>
+          <label>
+            What should this {i.section.slice(0, -1).toLowerCase()} do in your
+            project?
+            <textarea
+              placeholder="Describe the interaction, data and edge cases…"
+              value={note}
+              onChange={(e) => {
+                edit(e.target.value);
+                localStorage["note-" + i.name] = e.target.value;
+                if (e.target.value && !saved.includes(i.name)) toggle(i.name);
+              }}
+            />
+          </label>
+          <Clip value={[i.title, i.desc, note].join("\n")}>Copy brief</Clip>{" "}
+          <a className="btn" href="/account">
+            Saved items
+          </a>
+        </section>
+      ) : (
+        <>
+          <div className="tabs">
+            {[...(live ? ["Preview"] : []), "Source", "Install"].map((t) => (
+              <button key={t} aria-pressed={tab === t} onClick={() => set(t)}>
+                {t}
+              </button>
+            ))}
+            {tab === "Preview" && (
+              <button className="reset" onClick={() => reset(tick + 1)}>
+                <RotateCcw size={15} />
+                Reset
+              </button>
+            )}
+          </div>
+          {tab === "Preview" ? (
+            <>
+              <Picker {...{ look, change }} />
+              <div
+                data-ply={look || undefined}
+                className={
+                  "pw-stage play large " +
+                  (starter
+                    ? "showScreen"
+                    : i.section === "Blocks"
+                      ? "blockPreview"
+                      : "")
+                }
+                key={tick}
+              >
+                {live}
+              </div>
+              {i.section !== "Components" && (
+                <p>
+                  Interactive sample. Use fictional data. Changes reset when you
+                  leave the page.
+                </p>
+              )}
+            </>
+          ) : tab === "Source" ? (
+            data ? (
+              <>
+                <div className="between">
+                  <select
+                    aria-label="Source file"
+                    value={file}
+                    onChange={(e) => pick(+e.target.value)}
+                  >
+                    {data.files.map((f, k) => (
+                      <option key={k} value={k}>
+                        {f.path.split("/").pop()}
+                      </option>
+                    ))}
+                  </select>
+                  <Clip value={data.files[file].content}>Copy source</Clip>
+                </div>
+                <pre>{data.files[file].content}</pre>
+              </>
+            ) : data === false ? (
+              "Source unavailable"
+            ) : (
+              "Loading source…"
+            )
+          ) : (
+            <>
+              <h2>Use in your project</h2>
+              <p>
+                Download the library and run <code>npm run registry</code> from
+                the extracted folder. Then run these commands in your shadcn
+                project.
+              </p>
+              <a className="btn primary" href={kit} download>
+                Download kit ↓
+              </a>{" "}
+              <a className="btn" href="/docs/installation">
+                Setup guide
+              </a>
+              <Commands name={i.name === "login" ? "sign-in" : i.name} />
+              {look && <GetStyle look={look} />}
+              {starter && (
+                <pre>
+                  {'<Workspace view="' +
+                    i.name +
+                    '" title="' +
+                    i.title +
+                    '" />'}
+                </pre>
+              )}
+              <a
+                className="out"
+                href={
+                  "/r/" + (i.name === "login" ? "sign-in" : i.name) + ".json"
+                }
+                download
+              >
+                Download registry JSON ↓
+              </a>
+            </>
+          )}
+        </>
+      )}
+      <h2 className="next">Explore related source</h2>
+      <Cards paths={peer.map((p) => p.path)} />
+    </main>
+  );
+}
+function Commands({ name }) {
+  return (
+    <div className="commands">
+      {["plywave-foundation", name].map((n) => (
+        <Clip key={n} value={install(n)}>
+          {install(n)}
+        </Clip>
+      ))}
+    </div>
+  );
+}
+function Content({ path }) {
+  const docs = path.startsWith("/docs/"),
+    content = pages[path],
+    group = path.split("/")[1];
+  const peers = Object.keys(pages).filter((p) =>
+    p.startsWith("/" + group + "/"),
+  );
+  const [license, set] = state("");
+  effect(() => {
+    if (path === "/license")
+      fetch("/license.txt")
+        .then((r) => r.text())
+        .then(set);
+  }, [path]);
+  return (
+    <main className={"wrap reading " + (docs ? "withNav" : "")}>
+      {docs && (
+        <aside>
+          {peers.map((p) => (
+            <a key={p} className={p === path ? "current" : ""} href={p}>
+              {routes[p]}
+            </a>
+          ))}
+        </aside>
+      )}
+      <div>
+        {peers.length > 0 && !docs && (
+          <a className="crumb" href={"/" + group}>
+            ← {routes["/" + group]}
+          </a>
+        )}
+        <h1>{content[0]}</h1>
+        <p>{content[1]}</p>
+        {content
+          .slice(2)
+          .map((s, i) => (i % 2 ? <p key={i}>{s}</p> : <h2 key={i}>{s}</h2>))}
+        {path === "/docs/installation" && (
+          <>
+            <a className="btn primary" download href={kit}>
+              Download kit ↓
+            </a>
+            <Commands name="button" />
+            <pre>
+              {
+                'import "@/components/plywave/foundation.css"\nimport { Button } from "@/components/plywave/button/button"\n\nexport function Save(){ return <Button>Save</Button> }'
+              }
+            </pre>
+          </>
+        )}
+        {path === "/docs/ai" && (
+          <a className="btn" href="/llms.txt" download>
+            Download catalog ↓
+          </a>
+        )}
+        {path === "/docs/motion" && (
+          <div className="play">{demos["elastic-slider"]}</div>
+        )}
+        {path === "/docs/theming" && (
+          <>
+            <Accent />
+            <a className="btn" href="/styles">
+              Open style studio <ArrowRight />
+            </a>
+          </>
+        )}
+        {path === "/license" && <pre className="license">{license}</pre>}
+        {docs ? (
+          <a
+            className="out"
+            href={peers[(peers.indexOf(path) + 1) % peers.length]}
+          >
+            Next · {routes[peers[(peers.indexOf(path) + 1) % peers.length]]}
+            <ArrowRight />
+          </a>
+        ) : (
+          <Cards
+            paths={
+              group === "blog"
+                ? peers.filter((p) => p !== path)
+                : group === "compare"
+                  ? [
+                      find(
+                        {
+                          "magic-ui": "wave-text",
+                          "aceternity-ui": "hero-section",
+                          "21st-dev": "number-field",
+                        }[path.split("/").pop()],
+                      ).path,
+                    ]
+                  : path === "/roadmap"
+                    ? ["/pro", "/docs/changelog"]
+                    : ["/license", "/privacy", "/terms"].filter(
+                        (p) => p !== path,
+                      )
+            }
+          />
+        )}
+      </div>
+    </main>
+  );
+}
+function Hub({ path }) {
+  const isCRM = path === "/templates/plywave-crm",
+    show = path === "/showcase";
+  return (
+    <main className="wrap focusPage">
+      <h1>{routes[path]}</h1>
+      {show ? (
+        <>
+          <p>
+            A selection of editable workspaces for sales, project planning and
+            analytics.
+          </p>
+          <div className="screen-grid">
+            {catalog
+              .filter((i) => i.screen)
+              .map((i) => (
+                <Mini key={i.name} item={i} />
+              ))}
+          </div>
+        </>
+      ) : isCRM ? (
+        <>
+          <p>
+            Search contacts, filter deals by stage and keep notes on the active
+            account.
+          </p>
+          <Workspace />
+          <div className="actions">
+            <a className="btn primary" href={find("crm-contacts").path}>
+              Explore source <ArrowRight />
+            </a>
+            <a className="btn" download href={kit}>
+              Download kit ↓
+            </a>
+          </div>
+        </>
+      ) : (
+        <>
+          <p>
+            {path === "/blog"
+              ? "Field notes on motion, source ownership and practical React development."
+              : "Evaluate UI libraries with the same implementation task."}
+          </p>
+          <Cards
+            paths={Object.keys(pages).filter((p) => p.startsWith(path + "/"))}
+          />
+        </>
+      )}
+    </main>
+  );
+}
+function App() {
+  const [look, change] = useLook();
+  effect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce), (pointer: coarse)").matches) return;
+    function reflect(e) {
+      const panel = e.target.closest('[data-ply="liquid"] .pw-panel, [data-ply="liquid"] .pw, [data-ply="liquid"] .alerts, [data-ply="liquid"] [data-ply-panel]');
+      if (!panel) return;
+      const r = panel.getBoundingClientRect();
+      panel.style.setProperty("--gleam-x", ((e.clientX-r.left)/r.width*100)+"%");
+      panel.style.setProperty("--gleam-y", ((e.clientY-r.top)/r.height*100)+"%");
+    }
+    document.addEventListener("pointermove",reflect);
+    return () => document.removeEventListener("pointermove",reflect);
+  }, [look]);
+  const route = () => {
+    const path = location.pathname.replace(/\/$/, "") || "/";
+    return aliases[path] || path;
+  };
+  const [page, go] = state(route),
+    [modal, open] = state(null),
+    [menu, show] = state(false),
+    [theme, set] = state(localStorage.theme || "dark"),
+    [saved, save] = state(JSON.parse(localStorage.plywaveSaved || "[]"));
+  const close = () => open(null),
+    choose = (i) => navigate(i.path),
+    toggle = (n) =>
+      save(saved.includes(n) ? saved.filter((v) => v !== n) : [...saved, n]);
+  const product = products.find(p => "/templates/"+p.slug === page);
+  const item = catalog.find((i) => i.path === page);
+  const index = Object.keys(sections).find((s) => sections[s] === page);
+  function navigate(path) {
+    history.pushState({}, "", path);
+    dispatchEvent(new Event("popstate"));
+  }
+  effect(() => {
+    document.title = (routes[page] || "Page not found") + " · Plywave";
+  }, [page]);
+  effect(() => {
+    document.documentElement.dataset.theme = localStorage.theme = theme;
+  }, [theme]);
+  effect(() => {
+    localStorage.plywaveSaved = JSON.stringify(saved);
+  }, [saved]);
+  effect(() => {
+    function key(e) {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        open("search");
+      }
+      if (e.key === "Escape") show(false);
+    }
+    function nav() {
+      go(route());
+      close();
+      show(false);
+      scrollTo(0, 0);
+    }
+    function click(e) {
+      const a = e.target.closest("a");
+      if (
+        !a ||
+        e.defaultPrevented ||
+        e.ctrlKey ||
+        e.metaKey ||
+        e.shiftKey ||
+        e.altKey ||
+        a.target ||
+        a.hasAttribute("download") ||
+        a.origin !== location.origin ||
+        !(routes[a.pathname] || aliases[a.pathname])
+      )
+        return;
+      e.preventDefault();
+      navigate(a.pathname);
+    }
+    document.addEventListener("click", click);
+    window.addEventListener("popstate", nav);
+    window.addEventListener("keydown", key);
+    return () => {
+      document.removeEventListener("click", click);
+      removeEventListener("popstate", nav);
+      removeEventListener("keydown", key);
+    };
+  }, []);
+  return (
+    <>
+      <header className="top">
+        <div className="wrap">
+          <Logo />
+          <nav className={menu ? "shown" : ""}>
+            {Object.keys(sections).map((s) => (
+              <a
+                key={s}
+                className={
+                  index === s || (s === "Templates" && page.startsWith("/templates/")) ||
+                  item?.section === s ||
+                  (s === "Docs" && page.startsWith("/docs/"))
+                    ? "active"
+                    : ""
+                }
+                href={sections[s]}
+                onClick={() => show(false)}
+              >
+                {s}
+              </a>
+            ))}
+          </nav>
+          <div className="utilities">
+            <button
+              aria-label="Search library"
+              className="search"
+              onClick={() => open("search")}
+            >
+              <Search size={16} />
+              <span>Search library…</span>
+              <kbd>
+                {/Mac|iPhone|iPad/.test(navigator.platform) ? "⌘ K" : "Ctrl K"}
+              </kbd>
+            </button>
+            <SavedLink />
+            <button
+              aria-label="Toggle theme"
+              onClick={() => set(theme === "dark" ? "light" : "dark")}
+            >
+              {theme === "dark" ? <Sun /> : <Moon />}
+            </button>
+            <button
+              className="burger"
+              aria-label="Menu"
+              onClick={() => show(!menu)}
+            >
+              {menu ? <X /> : <Menu />}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {page === "/" ? (
+        <Home {...{ choose, look, change }} />
+      ) : page === "/pricing" ? (
+        <Pricing/>
+      ) : page === "/templates" ? (
+        <Templates/>
+      ) : product ? (
+        <Product key={page} {...{product,look,change}}/>
+      ) : page === "/styles" ? (
+        <Studio {...{ look, change }} />
+      ) : ["/components", "/components/blocks", "/components/screens"].includes(page) ? (
+        <Gallery
+          key={page}
+          section={routes[page]}
+          {...{ demos, look, change, saved, toggle }}
+        />
+      ) : item ? (
+        <Detail key={page} {...{ item, saved, toggle, look, change }} />
+      ) : pages[page] ? (
+        <Content key={page} path={page} />
+      ) : [
+          "/account",
+          "/pro",
+          "/components/free",
+          "/components/pro",
+        ].includes(page) ? (
+        <Library
+          key={page}
+          page={page === "/components/pro" ? "Design briefs" : routes[page]}
+          {...{ choose, saved, toggle }}
+        />
+      ) : routes[page] ? (
+        <Hub key={page} path={page} />
+      ) : (
+        <main className="wrap library">
+          <h1>Page not found</h1>
+          <a href="/">Return home</a>
+        </main>
+      )}
+      <footer className="wrap bottom">
+        <div>
+          <Logo />
+          <p>React UI library</p>
+          <a className="out" download href={kit}>
+            Download source ↓
+          </a>
+        </div>
+        {Object.entries({
+          Library: [
+            "/styles",
+            "/components",
+            "/components/blocks",
+            "/components/screens",
+            "/templates",
+            "/account",
+          ],
+          Resources: [
+            "/docs/introduction",
+            "/docs/installation",
+            "/docs/ai",
+            "/blog",
+            "/compare",
+          ],
+          Product: [
+            "/showcase",
+            "/pricing",
+            "/pro",
+            "/roadmap",
+            "/docs/changelog",
+          ],
+          Company: [
+            "/licensing",
+            "/license",
+            "/terms",
+            "/privacy",
+            "/refund",
+            "/imprint",
+          ],
+        }).map(([title, links]) => (
+          <div key={title}>
+            <b>{title}</b>
+            {links.map((p) => (
+              <a key={p} href={p}>
+                {routes[p]}
+              </a>
+            ))}
+          </div>
+        ))}
+      </footer>
+      {modal === "search" && <Lookup close={close} choose={choose} />}
+    </>
+  );
+}
+createRoot(document.getElementById("root")).render(<App />);

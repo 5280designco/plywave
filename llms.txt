@@ -1,0 +1,432 @@
+# Plywave
+
+Use the local registry. Items marked brief have no code.
+
+- [KPI drilldown](/components/blocks/kpi-drilldown) Select a metric to compare three or six months of revenue, orders or traffic with the previous period.
+- [Precision dial](/components/precision-dial) Adjust a percentage by dragging vertically, tapping the scale or using the arrow keys.
+- [Button](/components/button) A clear, responsive action with quiet secondary states.
+- [Action button](/components/action-button) A compact button for frequent toolbar actions.
+- [Split button](/components/split-button) A primary action with a menu of nearby alternatives.
+- [Button group](/components/button-group) Related actions joined into one surface with hairline dividers: a hover highlight glides between segments, the pressed one answers in place, and an attached menu can close the row.
+- [Floating button group](/components/floating-button-group) Separate soft buttons in a quiet tray, with one shared highlight that morphs from button to button as you move, and a pressed state that settles in place.
+- [Expanding button group](/components/expanding-button-group) Icon buttons in a compact group: the one you point at or focus grows to reveal its label while its neighbours slide aside, and an action confirms in place.
+- [Copy button](/components/copy-button) Copy a value with immediate confirmation.
+- [Action swap](/components/action-swap) Swap an action label while preserving its place and intent.
+- [Icon morph](/components/icon-morph) Icons that morph between states: menu to close, play to pause, copy to check, and more.
+- [Confirm morph](/components/confirm-morph) A destructive button that morphs into an inline confirmation, a spinner, and a result with undo.
+- [Cart fly](/components/cart-fly) [brief] An add to cart button that lifts a copy of the product photo off its card and drops it into the cart along an arc. The bag catches it with a squash and a rolling count, and the button confirms in place without changing width.
+- [Hold to confirm](/components/hold-to-confirm) Confirm a destructive action by holding, not tapping.
+- [Swipe actions](/components/swipe-actions) Reveal row actions with a swipe, or from the same actions in a menu.
+- [Reactions](/components/reactions) Acknowledge a post in one tap, with counts that roll.
+- [Dropdown menu](/components/dropdown-menu) A focused list of actions anchored to a trigger.
+- [Context menu](/components/context-menu) Secondary actions kept close to the selected object.
+- [User menu](/components/user-menu) Your account, settings, theme, and sign out behind the avatar. Opens as a bottom sheet on phones.
+- [Theme switcher](/components/theme-switch) Four smooth ways to move between light and dark appearance.
+- [Eclipse](/components/theme-switch-eclipse) The next appearance crosses the page like an eclipse.
+- [Split](/components/theme-switch-split) The next appearance opens from a slim center seam.
+- [Rise](/components/theme-switch-rise) The next appearance rises into place.
+- [Input](/components/input) A single line field with clear labels and useful states.
+- [Textarea](/components/textarea) A multiline field for notes, descriptions, and longer text.
+- [Password field](/components/password-field) Capture sensitive text with a visible reveal control.
+- [Password strength](/components/password-strength) Show how strong a new password is while it is typed.
+- [Search field](/components/search-field) A recognizable search entry point with clear affordances.
+- [Expanding search](/components/expanding-search) An icon that morphs into a search field with results beneath it.
+- [Inline edit](/components/inline-edit) Rename in place: the text becomes a field without moving.
+- [Form field](/components/form-field) Wraps any control with a label, a required or optional marker, a hint and a character count. Errors swap in on a reserved line, so the form never shifts.
+- [Number field](/components/number-field) Enter a bounded number with clear increment controls.
+- [Money input](/components/money-input) A currency field with live grouping, stable width, rolling digits, and minor-unit output.
+- [Phone input](/components/phone-input) A phone field with a country picker, formatting as you type, and E.164 output.
+- [Scrub input](/components/scrub-input) A Figma-style number field: drag the label to scrub, or type values, units, and arithmetic.
+- [Tag input](/components/tag-input) Turn short text values into removable tags.
+- [Mention input](/components/mention-input) A textarea with @people and #channel mentions that act as single tokens, with suggestions at the caret.
+- [Shortcut recorder](/components/shortcut-recorder) Record key combinations into key caps, with conflict warnings, Kbd, and a searchable cheatsheet.
+- [Quantity morph](/components/quantity-morph) [brief] An Add button that grows into a quantity stepper while its plus stays under your finger. Digits roll, minus turns into remove at one, the stepper folds back to Add at zero, and presses past the limit are refused with a gentle shake.
+- [Select](/components/select) A compact choice field with a keyboard friendly menu.
+- [Combobox](/components/combobox) Search and select from a list without leaving the field.
+- [Multi-select](/components/multi-select) Select several values while keeping the field readable.
+- [Morph select](/components/morph-select) A select whose trigger grows into the list, with a gliding highlight and type-ahead.
+- [Chip group](/components/chip-group) Filter by a few facets with chips that morph as you pick them.
+- [Radio cards](/components/radio-cards) Selectable option cards with a sliding selection ring, price and description slots, and radio keyboard behavior.
+- [Billing toggle](/components/billing-toggle) A monthly and yearly switch with a savings badge and prices that roll to the new amount.
+- [Checkbox](/components/checkbox) A binary choice with a precise, legible state.
+- [Radio group](/components/radio-group) Choose one option from a visible set.
+- [Switch](/components/switch) A tactile toggle for settings that take effect immediately.
+- [Segmented control](/components/segmented-control) Switch between a small set of related views.
+- [Rating](/components/rating) A simple, accessible way to capture a numeric opinion.
+- [Toggle group](/components/toggle-group) A row of icon or text toggles, single or multiple: one pressed fill glides between options, or each fades in on its own and neighbours join, as in a formatting toolbar.
+- [Slider](/components/slider) Pick a value or a range on a track that follows your finger.
+- [Elastic slider](/components/elastic-slider) A slider that stretches like rubber past its ends, with a swaying value tag and detents the thumb clicks into.
+- [Range histogram slider](/components/range-histogram-slider) A price range over a live histogram of the data, lighting the bars inside the range and settling on bar edges.
+- [Ruler slider](/components/ruler-slider) A tape of ticks that slides under a fixed needle, with momentum, snapping, and a rolling readout.
+- [Window range](/components/window-range) [brief] A time window over a live area chart: drag its edges to resize, drag or flick it to pan with momentum, and the dates roll to their new values.
+- [Lens range](/components/lens-range) [brief] A range on a fine scale that magnifies like a dock under each thumb, with magnetic presets and value bubbles that fuse into one when they meet.
+- [Calendar](/components/calendar) Browse dates in a clear, compact month view.
+- [Date picker](/components/date-picker) Choose a date without losing context.
+- [Date range picker](/components/date-range-picker) A range picker that grows from its trigger into two months with presets and a stretching range highlight.
+- [Time picker](/components/time-picker) Choose a time with sensible keyboard behavior.
+- [Color picker](/components/color-picker) A swatch that grows into a picker with format morphing, eyedropper, saved swatches, and contrast readout.
+- [Emoji picker](/components/emoji-picker) [brief] A full emoji picker with instant search, scroll-synced categories, skin tones, recently used emoji, and a virtualized, keyboard-navigable grid.
+- [Rich text editor](/components/rich-text-editor) A lightweight editor with markdown shortcuts, a floating toolbar, a slash menu, and HTML and markdown output.
+- [Signature pad](/components/signature-pad) Smooth ink that thins with speed, with undo, replay, and PNG or SVG export.
+- [File dropzone](/components/file-dropzone) A generous target for dropping one or more files.
+- [Avatar upload](/components/avatar-upload) [brief] Click or drop a photo onto the avatar to crop it in place with drag, pinch and zoom. It uploads through a progress ring and settles, with clear errors and retry.
+- [Tabs](/components/tabs) Switch between related content in the same context.
+- [Breadcrumb](/components/breadcrumb) Show where a page sits in a hierarchy.
+- [Mega menu morph](/components/mega-menu-morph) [brief] A site header whose menus share one floating panel. Moving between sections morphs its size, slides the next menu in from that side and glides the caret under the new trigger, with hover intent, a safe triangle and an accordion sheet on narrow screens.
+- [Table of contents progress](/components/toc-progress) [brief] A table of contents that reads along with you: a line bends through the nested headings, fills as you scroll, and carries a marker to the current section, with smooth jumps and a time-left countdown.
+- [Scroll area](/components/scroll-area) A native scroll container with thin overlay scrollbars and edge fades that appear only when content overflows.
+- [Accordion](/components/accordion) Progressively reveal supporting information in place.
+- [Expandable card](/components/expandable-card) Give a dense card more room when requested.
+- [Resizable panels](/components/resizable-panels) Trade space between panes by dragging the divider between them.
+- [Expandable text](/components/expandable-text) Long text clamped to a few lines with a soft fade that glides open with Read more and closes with Show less, shown only when the text overflows.
+- [Dialog](/components/dialog) A focused surface for decisions that need attention.
+- [Drawer](/components/drawer) A temporary side surface for focused work.
+- [Bottom sheet](/components/bottom-sheet) A sheet that rests at a peek or full height and follows your finger.
+- [Popover](/components/popover) A small anchored surface for contextual information.
+- [Hover card](/components/hover-card) Preview a person or link on hover or focus without leaving the page.
+- [Tooltip](/components/tooltip) Short supporting text for unfamiliar controls.
+- [Share access](/components/share-access) [brief] A share panel: invite people as validated email chips with suggestions, change roles from a compact menu, remove with undo, switch link access and copy the link, with every change landing in place.
+- [Confirm popover](/components/confirm-popover) [brief] A destructive button that grows into a small confirmation card, with the consequence, optional type-to-confirm, progress on the Confirm button, and a check or error before folding back.
+- [Alert](/components/alert) A persistent message that helps people recover or continue.
+- [Toast](/components/toast) Brief confirmation for a completed background action.
+- [Toast stack](/components/toast-stack) Stack short results at the edge until you reach for them.
+- [Announcement bar](/components/announcement-bar) A top banner that rotates messages, counts down, and collapses smoothly when dismissed.
+- [Cookie consent](/components/cookie-consent) A consent bar that morphs into preferences and folds into a reopen button.
+- [Undo toast](/components/undo-toast) [brief] Archive or delete rows with a second chance: the gap closes, a countdown toast merges repeat actions, and Undo or ⌘Z puts every row back exactly where it was.
+- [Progress](/components/progress) Show how much of a known task is complete.
+- [Skeleton](/components/skeleton) Reserve space while content is still loading.
+- [Stepper](/components/stepper) Show where a person is in a multi-step flow and what is done.
+- [Countdown](/components/countdown) A launch countdown with rolling digits that morphs into a live state at zero.
+- [Usage meter](/components/usage-meter) Show what fills an allowance and how close it is to the limit.
+- [Onboarding checklist](/components/onboarding-checklist) Guide a new workspace through setup, one step at a time.
+- [Pagination](/components/pagination) Move through a long collection with clear bounds.
+- [Avatar](/components/avatar) A compact identity marker for people and accounts.
+- [Avatar group](/components/avatar-group) Show a team or set of contributors in a small space.
+- [Badge](/components/badge) A small label for status, category, or metadata.
+- [Presence stack](/components/presence-stack) [brief] Avatars of the people here now: joins pop in as the stack reflows, a counter rolls past the limit, dots show typing and idle, and hover fans it out with a gliding name label.
+- [Kbd](/components/kbd) Keyboard keys and shortcuts drawn as crisp key caps, ⌘ or Ctrl by platform, that press down in sync when the shortcut is used.
+- [Status dot](/components/status-dot) A small status mark for online, busy, away, degraded or offline, each with its own shape, a calm pulse while live and a label that morphs without a width jump.
+- [Card](/components/card) A contained group of related content and actions.
+- [Metric card](/components/metric-card) A compact summary for a number that needs context.
+- [Empty state](/components/empty-state) A useful next step when there is nothing to show yet.
+- [Metric ticker](/components/metric-ticker) [brief] A strip of live KPIs that roll to new values digit by digit and flash their change; rest on one to pause the strip and open its recent trend as a sparkline.
+- [Line chart](/components/line-chart) A multi-series line chart with a gliding crosshair, legend toggles, and paths that morph between ranges.
+- [Bar chart](/components/bar-chart) Compare one measure across days and scrub any bar for its value.
+- [Donut chart](/components/donut-chart) A donut whose arcs morph between datasets, with the active value rolling into the center.
+- [Streamgraph](/components/streamgraph) Layered streams on a wiggle baseline that morph between ranges, with a layer you can isolate and read week by week.
+- [Brush chart](/components/brush-chart) A dense time series with an overview strip: drag a window to zoom, resize it by its handles, and read events in place.
+- [Waffle chart](/components/waffle-chart) A ten by ten unit chart where every cell is one percent, and cells fly to their new group when the data changes.
+- [Slope chart](/components/slope-chart) Before and after on two axes: lines draw in, rank moves sit beside each value, and switching datasets slides every line to its new slope.
+- [Sparkline](/components/sparkline) Show a compact trend beside a value.
+- [Gauge](/components/gauge) Show a value against a known range.
+- [Activity heatmap](/components/activity-heatmap) See a year of activity at a glance, one square per day.
+- [Animated counter](/components/animated-counter) Give changing totals a clear sense of movement.
+- [Ridgeline](/components/ridgeline) Overlapping distributions, one ridge per group: hover to lift a ridge and read its quartiles, switch datasets and every curve morphs.
+- [Treemap](/components/treemap) A squarified treemap: click to drill and the tiles grow to fill the view, with a breadcrumb back and metrics that morph every tile.
+- [Split bar](/components/split-bar) [brief] A single 100% bar split into shares: rest on a segment to widen it and read its exact figures, toggle segments from the legend and the rest reflow, with labels inside when they fit and on leader lines when they don't.
+- [Beeswarm](/components/beeswarm) [brief] Every item as a dot, packed without overlap, that flows to its new place when the metric or rows change, with a brush to select a range.
+- [Sunburst](/components/sunburst) [brief] A hierarchy in rings: click a segment and every arc swings around it as the new centre, with a breadcrumb back and a rolling total.
+- [Sankey flow](/components/sankey-flow) [brief] Flows between stages as ribbons with drifting particles; hover any node or ribbon to pour its share through the whole journey.
+- [Funnel chart](/components/funnel-chart) [brief] A tapered conversion funnel with drop-off at every step, a device split that morphs the band, and dots that stream through it.
+- [Radar chart](/components/radar-chart) [brief] Two or three profiles on one web: shapes morph when you swap a profile, and a sweep across the axes compares values in place.
+- [Realtime stream](/components/realtime-stream) [brief] A live line that scrolls at 60fps as readings arrive, holds still on hover to read, and pops a marker on every anomaly.
+- [Race bar chart](/components/race-bar-chart) [brief] A ranking over time: bars overtake each other on springs, values count up, and a timeline you can play or scrub.
+- [Chord diagram](/components/chord-diagram) [brief] Flows between groups as ribbons around a ring: hover a group to isolate its chords, switch periods and every arc and ribbon morphs.
+- [Data grid](/components/data-grid) [brief] A spreadsheet grid with range selection, inline editing, a fill handle, and animated sorting.
+- [Sortable data table](/components/sortable-data-table) Compare structured records with sortable columns.
+- [Tree table](/components/tree-table) A table with nested rows, tri-state selection, hierarchy-preserving sort, and lazy-loaded children.
+- [Tree view](/components/tree-view) Navigate nested folders and structured content.
+- [Reorderable list](/components/reorderable-list) Organize items with direct drag and drop.
+- [Filter toolbar](/components/filter-toolbar) Keep collection filters close and easy to reset.
+- [Code block](/components/code-block) Present code with legible hierarchy and copy access.
+- [JSON viewer](/components/json-viewer) A collapsible JSON tree with search, paging for long arrays, and copy value or path.
+- [Timeline](/components/timeline) Follow what happened, newest first, grouped by day.
+- [Comment thread](/components/comment-thread) Threaded comments with replies, reactions, mentions, inline edit, and resolve.
+- [Chat thread](/components/chat-thread) A chat thread with grouped messages, reactions, read receipts, typing, and a composer with attachments.
+- [Image compare](/components/image-compare) Drag a divider across two images to see what changed.
+- [Carousel](/components/carousel) Browse a row of slides by dragging, flicking, or arrowing through them.
+- [Card stack](/components/card-stack) Review a deck one card at a time, with a throw and an undo.
+- [Text reveal](/components/text-reveal) Reveal a short piece of content with restrained motion.
+- [In-view title](/components/in-view-title) Bring a section title in as it scrolls into view.
+- [Text morph](/components/text-morph) Morph a label into its next state, letter by letter.
+- [Text shimmer](/components/text-shimmer) Show ongoing work with a calm light across the words.
+- [Wave text](/components/wave-text) Letters ride a springy travelling wave on hover or in view, with wave, bounce, and scatter variants.
+- [Share sheet](/components/share-sheet) [brief] A Share button that opens into a panel with copy link, access level, channels, and people to send to.
+- [Action morph](/components/action-morph) [brief] A floating button that morphs into a quick-action menu, then an inline form, then back with a check.
+- [Morph nav](/components/morph-nav) [brief] A navigation bar that morphs into rich menus, search, and a compact state as one surface.
+- [Dock](/components/dock) [brief] A floating tool dock with a gliding label, a springy selection, and trays that grow out of it.
+- [Liquid tab bar](/components/liquid-tab-bar) [brief] Tabs with a lens selection that slides between them, swaps labels cleanly, and fills in icons as it passes.
+- [Orbit menu](/components/orbit-menu) [brief] Hold a button and its actions orbit out, ready to pick with a drag.
+- [Gooey menu](/components/gooey-menu) [brief] A floating action button whose actions bud off like liquid and merge back in.
+- [Glass menu](/components/glass-menu) [brief] A glass action menu whose trigger morphs into the panel, with a highlight pill that glides between rows, one in-place submenu, and full keyboard support.
+- [Glass segmented](/components/glass-segmented) [brief] A glass segmented control whose liquid indicator stretches between segments and can be dragged and flung.
+- [Glass card](/components/glass-card) [brief] A glass info panel over a photo whose rim catches a pointer-following highlight while the card tilts; tap to morph it into a detail sheet.
+- [Glass tab bar](/components/glass-tabbar) [brief] A floating Liquid Glass tab bar that refracts what scrolls beneath it, with a glass lens that glides, magnifies and can be dragged between tabs, and an optional search bubble; it compacts on scroll down.
+- [Sheet stack](/components/sheet-stack) [brief] Nested sheets that stack with depth, drag to dismiss, and become stacked dialogs on wide screens.
+- [Wallet stack](/components/wallet-stack) [brief] Fan a stack of cards and lift one out to see its activity.
+- [Control center](/components/control-center) [brief] Workspace quick settings: tiles that morph into detail, a duration dial, and rubber-banded meters.
+- [Holo card](/components/holo-card) [brief] A member card that tilts toward you with a holographic foil and flips to its back.
+- [Card to article](/components/card-to-article) [brief] Story cards that open into full articles with one seamless morph and shrink back into their exact slot when dragged down.
+- [Card mirror form](/components/card-mirror-form) [brief] A payment form where typing mirrors live onto a realistic card that flips to show the CVV when that field is focused, with brand detection animating the logo.
+- [Link unfurl](/components/link-unfurl) [brief] A composer where pasting a URL shows a loading shimmer on the link, then unfurls it into a rich preview card with title, image and favicon in one morph, which can be collapsed back to the inline link or removed.
+- [Product gallery](/components/product-gallery) [brief] A product gallery with a hover magnifier, gliding thumbnails, and color and size variants that crossfade photos.
+- [Lightbox gallery](/components/lightbox-gallery) [brief] A masonry grid where photos zoom from their slot into a viewer you can swipe, pinch, and drag away.
+- [Photo grid](/components/photo-grid) [brief] Pinch through zoom levels and open any photo straight from its cell.
+- [Cover flow](/components/cover-flow) [brief] A depth rail of images you can throw, with soft grounded shadows and a quiet reflection.
+- [Folder stack](/components/folder-stack) [brief] A folder that falls open and fans its photos out like a hand of cards, with a fly-out preview.
+- [Infinite moodboard](/components/infinite-moodboard) [brief] An endless board of photos you can throw around with momentum, where a click grows any photo to fill the frame.
+- [Gradient mesh](/components/gradient-mesh) [brief] A mesh gradient editor. You drag colour points around a live WebGL canvas and they blend smoothly. You can add points with a double click or remove them, recolour a point or the base from a floating glass inspector, add grain, and switch on a drift animation that loops without a seam. It exports as CSS that renders the same image, or as a 2400px PNG.
+- [Voice orb](/components/voice-orb) [brief] A voice mode orb that listens, thinks, and speaks, with a live transcript and call controls.
+- [Now playing](/components/now-playing) [brief] Grow a mini player into the full player in one continuous morph.
+- [Voice recorder](/components/voice-recorder) [brief] Record with a live waveform, review and scrub, then send the take into the thread.
+- [Booking pill](/components/booking-pill) [brief] One pill that reshapes through party size, date, time, and a ticket.
+- [Activity rings](/components/activity-rings) [brief] Daily goals as tick rings that sweep, count up, and trace a second lap past 100%.
+- [Time dial](/components/time-dial) [brief] Spin a dial to pick an hour and see which team cities are at work.
+- [Date reel](/components/date-reel) [brief] A 3D wheel date and time picker (like iOS reels) with momentum scrolling, snapping, curved perspective, and full keyboard support.
+- [Server rack](/components/server-rack) [brief] An infrastructure status view drawn as a rack of brushed metal servers whose activity lights blink with live load. Click or drag a unit and it slides out like a drawer on telescopic rails, showing live CPU, memory and network sparklines on its lid. A faulty unit pulses amber and restarts with a full power cycle, ending in a light sweep when it is back online.
+- [Keycap keyboard](/components/keycap-keyboard) [brief] Mechanical keycaps that sink and light up as you type, with the text above the board.
+- [Slot text](/components/slot-text) Text and numbers that spin into their new value on staggered slot machine reels.
+- [Sand text](/components/sand-text) [brief] A headline made of sand that pours into the letters, crumbles where the cursor digs, and heals itself.
+- [Code magic move](/components/code-magic-move) [brief] A code block that animates between versions of a snippet: unchanged tokens glide to their new line and column, removed tokens fade and lift out, added tokens type in behind an accent caret. Step dots, arrow keys, and a sideways drag walk a tutorial or changelog through each change.
+- [Typewriter terminal](/components/typewriter-terminal) [brief] A terminal that types a scripted CLI session with a seeded human cadence, colors the shell syntax, and streams output lines, progress bars and spinners, with a scrubber, play/pause and replay controls.
+- [Stretch refresh](/components/stretch-refresh) [brief] Pull a feed down and a line stretches to tell you when to let go.
+- [Feedback morph](/components/feedback-morph) [brief] A feedback button that becomes a form, then a thank-you, in one shape.
+- [Morph loader](/components/morph-loader) [brief] Tiny loaders that morph between shapes and fold into a check or a cross when done.
+- [Skeleton morph](/components/skeleton-morph) [brief] Loading skeletons that grow into the real content, block by block, instead of swapping.
+- [Celebrate button](/components/celebrate-button) [brief] A button that bursts confetti from its own edges on success while the label morphs to done.
+- [Shatter button](/components/shatter-button) [brief] A delete button that breaks its row into falling glass shards, closes the gap, and reassembles on undo.
+- [Black hole](/components/black-hole) [brief] A delete transition that pulls the chosen items into a tiny singularity while the rest of the list bends around it; undo spins them back out.
+- [Slide to confirm](/components/slide-to-confirm) [brief] A slide-to-confirm control. The thumb pulls a liquid fill behind it and makes the track swell. It snaps back on a spring if released early. Past the threshold, the track draws into the thumb and the chevron morphs into a success check, with pending and error states.
+- [Charge session](/components/charge-session) [brief] An EV or device charging card. Energy packets flow from a charger along the cable into the battery pack, which fills toward a draggable charge limit. The charge curve tapers near full, and power, energy, time to limit and cost update live. Stop charging drains the flow.
+- [Arming switch](/components/arming-switch) [brief] An aircraft style guarded switch for dangerous actions such as a production deploy. Lift the translucent red cover on its hinge, throw the chrome bat toggle until it snaps over center and the lamp flickers on, then press and hold the lamp to run the action. Closing the cover throws an armed switch back to safe.
+- [Padlock toggle](/components/padlock-toggle) [brief] A privacy switch drawn as a polished steel padlock. Push the shackle down or tap it: the shackle snaps into the body, the body bounces, the keyhole lights up in the accent and the label rolls from Public to Private. Unlocking pops the shackle against its collar and swivels it open.
+- [Dot matrix loader](/components/dot-matrix-loader) [brief] Six dot grid loaders that play a pattern while waiting, fill in their own order as progress arrives and resolve into a check or cross drawn in dots.
+- [Sticker peel](/components/sticker-peel) [brief] Peel stickers off a surface with a real curl, move them around, and stick them back down.
+- [Ticket tear](/components/ticket-tear) [brief] Pull a ticket stub and it tears along the perforation hole by hole, then drops away.
+- [Page curl](/components/page-curl) [brief] A small magazine you read by dragging page corners, with a real fold, lit curl, and flick to turn.
+- [Orbit logos](/components/orbit-logos) [brief] An integrations showcase with brand logos orbiting your product mark on tilted rings. Hover or focus one to rest the orbit, draw a connection, and see what it does.
+- [Prize wheel](/components/prize-wheel) [brief] A referral or promo prize wheel you flick to spin, with real angular momentum, a flexible pointer that ticks against each peg, weighted segments set by the host, a slow suspenseful settle, and the won segment lifting into a reward card with a copyable code.
+- [Spoiler dust](/components/spoiler-dust) [brief] Hidden text and photos in chat and reviews sit under shimmering particle dust that drifts. A tap blows the dust away from the touch point to reveal the content, and tapping again hides it.
+- [Dot grid](/components/dot-grid) [brief] A dot field that bulges around the cursor like a lens and ripples from every click.
+- [Image trail](/components/image-trail) [brief] Moving the pointer leaves a curated trail of photos that pop in, lean, and fade away.
+- [Gravity well](/components/gravity-well) [brief] A grid of tiles that bends toward the cursor like spacetime, with a click that sends a shockwave through it.
+- [Ink fluid](/components/ink-fluid) [brief] A real time fluid simulation behind your hero: the cursor stirs soft ink that swirls, settles and fades; calm when left alone.
+- [Gesture onboarding](/components/gesture-onboarding) [brief] An onboarding carousel where each slide teaches a gesture (swipe, press and hold, double tap, pull to refresh). A hand shows each gesture on a real piece of interface, and the slide completes when you do the gesture yourself.
+- [Cursor trail draw](/components/cursor-trail-draw) [brief] A whiteboard where ink is smoothed and shaped by pressure, a laser pointer leaves a fading trail, and rough circles, boxes, triangles and lines snap to clean shapes on a small spring when the pen lifts.
+- [Agent status](/components/agent-status) [brief] A compact live status pill for a running AI agent: the agent's mark in a live ring, the current activity and an elapsed timer, opening into the steps so far.
+- [Tool call](/components/tool-call) [brief] A tool call row for agent transcripts: the tool's mark and the call in plain words, a live state while it runs, and the input and output a click away, with approval and retry when needed.
+- [Agent plan](/components/agent-plan) [brief] The plan an agent writes before it acts: edit, reorder or add steps while it is a draft, then watch it work through them as a live checklist.
+- [Agent timeline](/components/agent-timeline) [brief] A compact timeline of one orchestrated agent run: the orchestrator and its subagents share a time axis, handoffs draw in between rows, and a playhead replays thinking, tool calls and waiting while the header counts time, tokens and cost. Hover a span for what it did, or click it to trace its handoff path.
+- [Context window](/components/context-window) [brief] An AI context window as a grid of 200 cells: the system prompt, tools, files, summary and messages fill it in order, a threshold row marks where compaction starts, and sending a message, attaching a file or compacting shows exactly how much still fits.
+- [Reasoning block](/components/reasoning-block) [brief] The collapsible thinking block of an AI reply. While the model thinks, a shimmering label counts the seconds and the latest reasoning streams underneath. When it finishes, it folds to "Thought for 7s" and opens to show the full reasoning as calm steps with headings.
+- [Source cards](/components/source-cards) [brief] A row of cited sources under an AI answer where cards stream in with real site marks while the model searches, the overflow collapses into a stack of favicons, hovering lifts a preview with the passage, and an inline [n] citation highlights its card.
+- [Model card](/components/model-card) [brief] A model details card where switching models rolls every price, limit and score in place, a token slider estimates monthly cost live, and benchmark bars show each model's rank on hover. Compare crossfades to a side-by-side table against any rival with the better values marked, and the card never changes size.
+- [AI workflow](/components/ai-workflow) [brief] A Linear-style AI workflow card where a Gmail trigger, a Claude step, a branch and Slack and Linear actions sit on one hairline rail, and a test run glides down it, opening each step's output inline. Steps are added from a compact command menu with real app marks.
+- [Code suggestion](/components/code-suggestion) [brief] An AI code edit suggestion where the model's proposed changes stream into a small editor panel as inline diff hunks, and you accept or reject each one, or all at once with Cmd+Enter. Accepted hunks fold into the file with a smooth height change.
+- [Ghost text](/components/ghost-text) [brief] An inline AI autocomplete where muted ghost text continues your sentence exactly at the caret and Tab turns it solid in place. Cmd+Right takes it one word at a time, Escape fades it away, and a calm chip shows the model behind it.
+- [Image generation](/components/image-generation) [brief] An image studio where each image forms on a dot matrix: a soft halftone wave breathes across the grid, the dots take the colours of the coming photo and grow into a coloured halftone, then blur away into the sharp photo. One large canvas with a mono size label, a filmstrip of four variations, a prompt bar with model and ratio, and upscale with a sweeping dot band, vary or download, with real provider marks and a built-in simulation.
+- [Dictation button](/components/dictation-button) [brief] A chat composer with voice input, where the mic springs into a recording pill with a smooth live waveform, a timer, and cancel and insert buttons. Words stream into the field as you speak, muted until the recognizer settles them.
+- [Speech player](/components/speech-player) [brief] A read-aloud player for AI replies. The Read aloud button in the message's action row turns into a compact player with play, a scrubbable progress bar, speed and a voice picker, and a highlight follows the spoken word through the reply, karaoke style.
+- [Meeting summary](/components/meeting-summary) [brief] An AI meeting notes card: the header shows the Google Meet or Zoom mark, the attendees and the duration. Summary, Decisions and Action items stream in after a short summarizing pass. Hover any line to see the transcript quote it came from, then check off action items or send them to Linear or Notion.
+- [Reply draft](/components/reply-draft) [brief] An AI email reply drafter where Claude streams a reply under a received Gmail message. Quick replies steer a fresh draft, tone and length rewrite it with a single crossfade, and you can edit the finished draft before you insert it.
+- [Agent handoff](/components/agent-handoff) [brief] A support conversation where an AI assistant hands off to a person. When it transfers, a card shows the summary it passes to the team and the typical wait. The person then joins and takes over, and a thin timeline on the left marks each step.
+- [PII redaction](/components/pii-redaction) [brief] A guardrail card where personal data is redacted before the prompt reaches the model. Scan marks each name, email, phone number and card with its type and swaps it for a placeholder like [EMAIL_1]. The safe prompt travels to Claude, and the reply comes back with the original values put back for the person.
+- [Response feedback](/components/response-feedback) [brief] A feedback control for AI replies where thumbs down opens an inline panel with reason chips and an optional note, thumbs up fills and asks what was good, and a submit shows a short thank-you before folding back into the row.
+- [LLM cost calculator](/components/llm-cost-calculator) [brief] A pricing calculator for LLM workloads. Set tokens per request, requests per day and prompt caching, and eight current models re-rank by monthly cost. Bars glide and prices roll as you drag.
+- [Provider keys](/components/provider-keys) [brief] A settings card for bring-your-own-key AI products. Each provider row shows its real mark, the masked key, a status and when the key was last used. You can reveal a key for five seconds, copy, rotate or remove it with undo. Adding or rotating a key opens an inline form that checks the format as you type, then tests the connection before saving.
+- [Generation stats](/components/generation-stats) [brief] A live stats strip for a streaming LLM response where time to first token, speed with a sparkline, output tokens and cost count up in tabular numerals beside the model's real mark, then settle and open into a latency and token cost breakdown.
+- [AI translate](/components/ai-translate) [brief] A message card where picking a language streams the AI translation in place, sentence by sentence over the dimmed original, with a detected-language chip, a Show original toggle and a status line credited to the model's mark.
+- [TL;DR toggle](/components/tldr-toggle) [brief] An article card with a Full, Summary and Key points switch and a length slider. Switching streams an AI summary in place of the article as the card's height springs to fit, and each key point links back to the paragraph it came from, which gets scrolled to and highlighted.
+- [Connector setup](/components/connector-setup) [brief] A "Connect your tools" card for an AI assistant. Each app connects inline: it redirects, authorizes and runs a first sync with a progress hairline, then lists the scopes it was granted and offers Disconnect with an inline confirm.
+- [Smart form fill](/components/smart-form-fill) [brief] A paste-to-fill form card where AI reads an email signature or messy notes and fills a contact field by field. Each value flashes in with a confidence dot, its source lights up in the pasted text, low-confidence guesses ask for review, and Undo puts the old values back.
+- [Enrich column](/components/enrich-column) [brief] An AI enrichment column for a data table, where one prompt runs down every row and each cell shimmers while it works, then settles into a value with its source or a failure you can retry.
+- [Ticket router](/components/ticket-router) [brief] A support ticket router where messages from Gmail, Intercom, Slack and Zendesk come in one at a time. An AI classifier labels each one with intent, sentiment and confidence, and the ticket moves into a team lane with an assignee. Low confidence tickets wait in a review lane, and one click there routes them to the suggested team.
+- [Ask your data](/components/ask-your-data) [brief] A natural language to chart card: you ask a question, PostgreSQL streams into a collapsible, syntax highlighted panel, the query runs with a rolling row count, and the answer builds as stacked bars, lines or a table, with a one line insight streamed in underneath.
+- [Agent cursor](/components/agent-cursor) [brief] A live document where Claude edits like a collaborator. Its labeled cursor comes out of its avatar, selects a paragraph and streams in a rewrite, adds a heading and fixes a typo, while a teammate's cursor reads along. Changes stay tinted until someone accepts or undoes them from a floating review bar.
+- [Provider status](/components/provider-status) [brief] A status card for the AI providers your product depends on. Each row shows the provider's real mark, its health as an icon and label, p50 latency and a 30-day uptime bar with a tooltip for each day. An incident row expands into its timeline of updates, and the card checks again on a visible countdown.
+- [Training run](/components/training-run) [brief] A fine-tuning job card where a live train and validation loss curve draws across a fixed step axis that doubles as the epoch progress bar. It shows the learning rate, elapsed time, ETA and the latest evals and checkpoints, has Pause and Cancel while it runs, and ends in results with a Deploy button.
+- [AI command](/components/ai-command) [brief] A Cmd+K command palette with an AI mode. Search pages and actions, or press Tab to ask a question: the answer streams inside the palette with numbered sources, and the next steps it suggests, like filing a Linear issue or opening a Notion doc, run straight from the list.
+- [Starter prompts](/components/starter-prompts) [brief] A greeting and a grid of starter cards for the empty state of an AI app. The cards are grouped into Write, Code, Analyze and Plan tabs, and a shuffle swaps them with a short staggered crossfade. Picking a card fills the composer, and cards that use a connected app show its mark (Gmail, GitHub, Notion, Linear, Google Calendar).
+- [AI mascot](/components/ai-mascot) [brief] A small assistant character, a soft pebble with pill eyes and a companion dot, that shows what the AI is doing. It breathes and glances when idle, leans in to listen, looks up while the dot orbits its head, reads along the line it writes, squints with a sparkle when done and shakes once with worried brows on an error.
+- [Image reveal](/components/image-reveal) [brief] An image generation canvas where a soft, blurred preview made from the image's own colors sharpens top to bottom behind a soft-edged band. It works the way ChatGPT, Midjourney and Gemini show images forming, with fine film grain, a translucent progress pill and calm queued and error states.
+- [AI spark](/components/ai-spark) [brief] A brand-quality animated spark mark. Four tapered rays and four lighter diagonals breathe at rest, ripple while thinking, pulse like a heartbeat while writing, then gather and settle when done. Every status change blends from the pose the mark is already in.
+- [Pixel mascot](/components/pixel-mascot) [brief] A pixel-art robot that shows what an AI assistant is doing. It idles, thinks, types, celebrates and errors in frame-stepped sprite animations, and stays crisp at every integer size from 24px to 192px.
+- [Ghost mascot](/components/ghost-mascot) [brief] A floating ghost mascot whose soft sheet ripples at the hem while it hovers. It blinks when idle, turns toward you to listen, fades a little translucent while thinking, draws a tiny pen line while writing, smiles with a sparkle when done and wobbles once on an error.
+- [Cube mascot](/components/cube-mascot) [brief] An isometric cube mascot where three shaded faces and a painted-on face show what the assistant is doing. It turns a quarter turn in eased steps while thinking, prints lines onto the floor while writing, settles with a sparkle when done, and shakes once on error.
+- [Tone tuner](/components/tone-tuner) [brief] A brand voice card where two sliders (formality and detail) and Friendly, Confident and Empathetic chips rewrite a customer reply. Each changed sentence crossfades in place, new words can be highlighted against the original, and Copy takes the current version.
+- [Upgrade prompt](/components/upgrade-prompt) [brief] An upgrade nudge for the moment someone hits a limit. It shows a usage meter at 50 of 50 AI credits, a rolling price with a monthly and yearly toggle, three concrete unlocks with real model marks, and Upgrade or Maybe later. Upgrading leads into a success state with the new limits, and the card never changes size between states.
+- [Referral card](/components/referral-card) [brief] A give-and-get referral card where people copy or share their invite link, invite friends by email as chips, and watch invites move from invited to signed up to earned, with the credit total counting up and a milestone reward unlocking.
+- [Trial banner](/components/trial-banner) [brief] A trial status banner where a ring counts down the days left, the copy names what the workspace loses, and the upgrade path is one click away. It comes as a slim banner, a sidebar card or a header pill. It shifts to a warning tone in the last days, has expired and upgraded states, and folds into the pill when dismissed or snoozed.
+- [Team switcher](/components/team-switcher) [brief] A workspace switcher like Linear, Vercel or Slack. The trigger shows the current workspace's logo and plan. The menu has search, your role in each workspace and a Cmd+1 to 9 shortcut for each, and lets you create or join a workspace inline. A highlight glides between rows, and switching crossfades the trigger through a short loading state.
+- [Live visitors](/components/live-visitors) [brief] A realtime visitors card where the live count rolls digit by digit, new arrivals ping in on a dotted world map, the top pages reorder with bars, and signups and upgrades tick in with country flags.
+- [Social proof toast](/components/social-proof-toast) [brief] A stack of social proof notifications for landing and pricing pages, where recent trials, upgrades and verified purchases from people and companies arrive every few seconds. The stack pauses and fans out on hover, and visitors can dismiss any toast.
+- [Install snippet](/components/install-snippet) [brief] A "get started in 30 seconds" card where framework tabs, three numbered steps and highlighted snippets take a developer from install to first event. Generate key wipes a fresh API key into the placeholder in place.
+- [Data flow](/components/data-flow) [brief] Data flow illustration. Sources (app, database, events) are on the left, a processing core with a live count sits in the middle, and destinations (warehouse, dashboard, alerts) are on the right. Records leave as hollow dots and travel curved paths. In the core they turn into solid accent squares, then fan out to each destination; alerts receives about every third record.
+- [Payment flow](/components/payment-flow) [brief] A card tap goes to a processor, then the network, then the bank and back with authorization, then settlement; each hop lights up with a status label and the amount travels as a chip.
+- [DNS resolution](/components/dns-resolution) [brief] A browser asks for a domain and the query hops from the resolver to a root server, the TLD server and the authoritative nameserver, each pointing to the next, until an IP address comes back and the page connects. The resolver keeps the answer with a TTL ring that drains, and a second lookup is answered straight from that cache in one short hop.
+- [Model training](/components/model-training) [brief] Training data batches feed a small neural net diagram whose connections strengthen, a loss curve descends beside it, and an evaluation check turns green at the end.
+- [Observability trace](/components/observability-trace) [brief] A distributed trace waterfall builds itself span by span as a playhead sweeps the trace. A slow span is highlighted with its duration, an error span shows a badge, and the linked services light up in a small service map beside it.
+- [Multi-region failover](/components/multi-region-failover) [brief] Animated multi-region failover on a 2.5D stage: users stream requests through a global load balancer to two regions; the primary degrades, fails three health checks, traffic shifts smoothly to the healthy region, then it recovers, passes three checks and traffic ramps back to an even split.
+- [Vector search](/components/vector-search) [brief] Documents drop onto a tilted embedding plane and fold into points that cluster by topic; the index links neighbours, a query is typed, embedded and lowered onto the plane, a signal hops along the graph toward it, and a widening ring lights the nearest documents with connecting lines, similarity scores and a ranked list.
+- [Branch graph](/components/branch-graph) [brief] A git commit graph where branches draw in as colored lanes, merge commits join lines, a rebase lifts commits and replays them onto main, a squash folds them into one, and hovering a commit shows its message, author and diff stats.
+- [Agent loop](/components/agent-loop) [brief] An illustration of the agent loop: gather context, take action, verify, repeat, with a bright head circling three stations around the model.
+- [Mixture of experts](/components/mixture-of-experts) [brief] An illustration of mixture of experts routing: each token is scored by a router, travels to its top experts, and their outputs merge into the token's result.
+- [Speculative decoding](/components/speculative-decoding) [brief] An illustration of speculative decoding: a fast draft model guesses a few tokens, the target model checks them in one pass, and accepted guesses join the answer.
+- [Prompt cache](/components/prompt-cache) [brief] An animated explainer for prompt caching: the shared prefix of each request is cached once, later requests read it back, and the cost and time saved add up.
+- [Reasoning tree](/components/reasoning-tree) [brief] An illustration of tree search over thoughts: candidates are scored, weak branches fade, the best expand, and the winning path from question to answer draws in.
+- [Release readiness](/components/blocks/release-readiness) [brief] A launch checklist that keeps prerequisites, progress, and the final action together.
+- [Sign up form](/components/blocks/signup-form) An account creation flow with field validation, password strength, and a clear completion state.
+- [Wallet card](/components/blocks/wallet-card) [brief] A compact account view with balance, recent activity, and focused money actions.
+- [Logo marquee](/components/blocks/logo-marquee) A quiet, continuously moving row of brand marks with a pause control.
+- [Plan comparison](/components/blocks/plan-comparison) Compare meaningful differences between plans and billing periods.
+- [Availability picker](/components/blocks/availability-picker) [brief] Find a meeting time across people and see the choice come together.
+- [Media player](/components/blocks/media-player) [brief] An audio player with a living playlist and complete playback controls.
+- [Command palette](/components/blocks/command-palette) A complete keyboard driven action surface with search, grouped results, and shortcuts.
+- [Notification center](/components/blocks/notification-center) A home for updates with read state, grouped information, and animated disclosure.
+- [Selection toolbar](/components/blocks/selection-toolbar) [brief] A contextual batch action surface that appears when items are selected.
+- [File upload](/components/blocks/file-upload) A complete file selection flow with constraints, progress, and error feedback.
+- [OTP input](/components/blocks/otp-input) A six digit verification flow with paste support and keyboard navigation.
+- [Multi-step form](/components/blocks/multi-step-form) [brief] A guided form that presents one decision at a time and preserves progress.
+- [Team showcase](/components/blocks/team-showcase) [brief] An image led team introduction with profiles that open in place.
+- [Studio perspectives](/components/blocks/testimonial-stage) [brief] Portrait led editorial stories with a focused reading state.
+- [Changelog feed](/components/blocks/changelog-feed) Release notes you can filter, open in place, and scroll through month by month.
+- [Usage pricing](/components/blocks/usage-pricing) [brief] A pricing calculator that finds your plan as you drag seats and traffic.
+- [Delivery tracker](/components/blocks/delivery-tracker) [brief] A live order tracker whose marker glides between stops while the arrival time rolls.
+- [AI composer](/components/blocks/ai-composer) [brief] The prompt box at the bottom of an AI app: files upload in place, / opens commands, @ inserts mentions, a model and effort menu sits in the toolbar, and the send button turns into a stop control ringed by the reply's progress.
+- [Sign in](/components/blocks/sign-in) A sign in card that morphs from email to a six digit code to your account.
+- [Workspace sidebar](/components/blocks/workspace-sidebar) [brief] A product sidebar with a workspace switcher, live search, draggable favorites, and inline projects.
+- [Settings page](/components/blocks/settings-page) [brief] Account settings with a gliding section nav and a save bar that morphs in as you edit.
+- [Sidebar rail](/components/blocks/sidebar-rail) [brief] An app shell whose sidebar folds into an icon rail and slides in as a sheet on phones.
+- [Onboarding illustration](/components/blocks/onboarding-illustration) [brief] A compact onboarding card whose line illustration morphs from folder to files, team, and badge.
+- [Docs sidebar](/components/blocks/docs-sidebar) [brief] A docs layout with a live filtering nav tree, version switcher, and a gliding on this page outline.
+- [Integrations](/components/blocks/integrations) [brief] An integrations directory where Connect morphs to Connected and the filters recount as you go.
+- [Billing overview](/components/blocks/billing-overview) [brief] A billing page where the plan card morphs into a picker and usage, invoices, and card follow.
+- [API keys](/components/blocks/api-keys) [brief] API key management where Create key unfolds into its form and each secret is shown once.
+- [Inbox sidebar](/components/blocks/inbox-sidebar) [brief] A mail sidebar whose Compose button grows into a composer and whose folders take dropped mail.
+- [Team members](/components/blocks/team-members) [brief] A members list where typed emails turn into chips and fly into pending invites as seats roll.
+- [Page header](/components/blocks/page-header) A project page header that folds into a compact bar as you scroll, with tabs whose counts roll.
+- [Revenue explorer](/components/blocks/revenue-explorer) [brief] A SaaS revenue chart you zoom with a brush while paths, axes and figures glide to the range.
+- [Journey flow](/components/blocks/journey-flow) [brief] A Sankey of user journeys whose flows morph by channel and trace a cohort on hover.
+- [Empty states](/components/blocks/empty-states) Four empty states in one illustration whose shapes morph between scenes as you switch tabs.
+- [Centered login](/components/blocks/login-centered) A passkey-first login card on a quiet ring backdrop that morphs through email and code.
+- [Immersive login](/components/blocks/login-immersive) [brief] A glass magic link card over dusk photography that folds its envelope shut once sent.
+- [Security settings](/components/blocks/security-settings) [brief] An account security page with guided two-factor setup, password change and active sessions.
+- [Cancel flow](/components/blocks/cancel-flow) [brief] A cancellation flow that answers each reason with a tailored offer and a calm hold-to-cancel.
+- [Login split](/components/blocks/login-split) [brief] A full screen split login: an email-first form that morphs into a password step beside a photo.
+- [Cohort retention](/components/blocks/cohort-retention) [brief] A cohort retention triangle that morphs into retention curves and rewashes by segment.
+- [Support widget](/components/blocks/support-widget) [brief] An in-app help launcher that grows into live article search, reading, and a chat with your team.
+- [Uptime status](/components/blocks/uptime-status) [brief] A status page with 90 day uptime bars, a morphing latency chart and an incident timeline.
+- [Usage forecast](/components/blocks/usage-forecast) [brief] A billing period usage chart with a forecast cone and a draggable budget that dates the crossing.
+- [MRR waterfall](/components/blocks/mrr-waterfall) [brief] An MRR bridge whose floating bars morph by period and open the accounts behind each move.
+- [Webhooks](/components/blocks/webhooks) [brief] A webhooks console with delivery history, a payload inspector and retries that roll the rate.
+- [Roles and permissions](/components/blocks/roles-permissions) [brief] A permissions matrix with group toggles that ripple, role duplication and a review bar.
+- [Metric explorer](/components/blocks/metric-explorer) [brief] KPI cards that open into a scrubbable chart and morph between metrics and ranges.
+- [Activity terrain](/components/blocks/activity-terrain) [brief] A 3D terrain of hourly activity you can orbit, zoom, fly into and flatten into a heatmap.
+- [Revenue globe](/components/blocks/revenue-globe) [brief] A dotted globe where live payments arc home to headquarters, with a replayable day.
+- [Customer galaxy](/components/blocks/customer-galaxy) [brief] 2,400 accounts as a drifting galaxy that spirals into clusters by plan, region or health.
+- [Semantic zoom](/components/blocks/semantic-zoom) [brief] An infinite-zoom map of a company that reveals teams, projects, tasks and people as you fly in.
+- [Layout morph](/components/blocks/layout-morph) [brief] A 24 card gallery that flies between grid, masonry, list, fan, carousel and a 3D helix.
+- [Agent run](/components/blocks/agent-run) [brief] A single card that follows one AI coding agent through a task: steps stream in with the live one shimmering, tool calls open in place, and the agent stops on a two-file diff for you to approve or send back before it writes. When the run ends, the steps fold into one line and a result shows the files changed, the checks that passed and a pull request button.
+- [Scroll story](/components/blocks/scroll-story) [brief] A feature section where scrolling the copy drives a pinned product view through each step.
+- [Spotlight grid](/components/blocks/spotlight-grid) [brief] A feature grid where light follows the pointer, cards play live demos, and a click morphs a card into its detail.
+- [Invite people](/components/blocks/invite-people) [brief] Invite teammates with roles, bulk paste validation, a seat meter, and avatars that fly into a pending list.
+- [Cart drawer](/components/blocks/cart-drawer) [brief] Products fly into the cart, counts roll, and a drawer handles quantities, shipping progress, and checkout.
+- [Pricing calculator](/components/blocks/pricing-calculator) [brief] A seat slider and billing toggle drive plan cards with rolling prices and a moving recommended badge.
+- [AI chat](/components/blocks/ai-chat) [brief] A full-screen AI chat where answers stream in as markdown with folding reasoning, tool chips and cited sources. People can switch chats and models, edit or retry a message into versions, rate replies and stop a reply mid-stream.
+- [Checkout summary](/components/blocks/checkout-summary) [brief] An order summary with a promo code that becomes a chip, discount and tax lines, and pay button states.
+- [Site header](/components/blocks/site-header) A sticky website header that turns solid on scroll, with a gliding active link, mega menu panels, and a mobile sheet.
+- [Site footer](/components/blocks/site-footer) A website footer with link columns and newsletter, a minimal layout, and a large fading Plywave mark.
+- [Hero section](/components/blocks/hero-section) Three full screen SaaS heroes: a live dashboard rising from the bottom edge over a drifting mesh, a workflow graph that routes sample events node by node, and editorial type over a mesh gradient.
+- [FAQ section](/components/blocks/faq-section) FAQs as an accordion, a topic rail, or a searchable list that highlights matches.
+- [Contact section](/components/blocks/contact-section) A validated contact form that morphs into a confirmation, support channels, and office cards with local times.
+- [Settings command](/components/blocks/settings-command) [brief] Workspace settings where a search field grows into a palette that flies you to any setting.
+- [Live checkout](/components/blocks/checkout-live) [brief] A subscription checkout whose summary recomputes as you edit, then glides to the centre and unfolds into a receipt.
+- [Usage billing](/components/blocks/usage-billing) [brief] A usage based billing dashboard with a projected spend line, meters against limits, alerts, and an upgrade that morphs into a confirm sheet.
+- [Activity feed](/components/blocks/activity-feed) [brief] A team activity feed grouped by day on a quiet avatar timeline, with a type filter, a live new updates button, expandable details, and a mark all read sweep.
+- [AI side panel](/components/blocks/ai-side-panel) [brief] An assistant docked beside a page that reads it and edits it: ask about the page or a selected passage, review each edit as a word diff, and apply it with a tint sweep on the page and one-click undo.
+- [Research run](/components/blocks/research-run) [brief] Deep research that plans searches, reads sources with their marks, and streams a cited answer where every chip lights up the sentence it supports.
+- [AI inline edit](/components/blocks/ai-inline-edit) [brief] A document you edit with AI in place: ⌘K on a selection, watch the rewrite stream in as a diff, accept each change, and Tab through ghost text.
+- [Code review](/components/blocks/code-review) [brief] A pull request review in one card: file tabs with viewed progress, a syntax tinted diff with a comment mark on every line, threads that fold away when resolved, suggestions that rewrite the diff in place, and an approve button that morphs into the approved state.
+- [Import wizard](/components/blocks/import-wizard) [brief] A CSV import that maps columns with confidence, highlights bad cells, rolls the issue counts down as you fix them, and imports in batches.
+- [Offices map](/components/blocks/offices-map) [brief] A dotted world map shaded by daylight, with pulsing offices, local times, arcs between them and a card that glides from city to city.
+- [Zoom into UI](/components/blocks/zoom-into-ui) [brief] A scroll section that flies into a live product screen, from the whole dashboard down to one data point, with captions per level.
+- [Blog grid](/components/blocks/blog-grid) A blog index with a featured post, category filter, post cards, pagination and an in-place reader.
+- [Comparison table](/components/blocks/comparison-table) An us versus them table with a sticky header, a highlighted column, and a stacked phone view.
+- [Feature bento](/components/blocks/feature-bento) [brief] A six cell feature bento where small, real product UI acts each feature out on hover.
+- [Stats band](/components/blocks/stats-band) Headline numbers that count up in view, each with a tiny visual that proves it and a context line on hover, plain or in a hairline grid.
+- [CTA section](/components/blocks/cta-section) A call to action as a centered closing section, a split beside a setup card that completes itself, or a dismissible banner.
+- [Newsletter signup](/components/blocks/newsletter-signup) An email signup framed by a stack of past issues; subscribing drops the next issue, addressed to you, onto the front.
+- [Footer marquee](/components/blocks/footer-marquee) [brief] A footer with a giant wordmark marquee that speeds up and leans with scroll, scrubs and throws under a drag, and slows to a crawl on hover.
+- [Manifesto scroll](/components/blocks/manifesto-scroll) [brief] A manifesto in large type whose words slide into place and light up as you scroll, lock sentence by sentence, and end with a signature that draws itself.
+- [Feedback board](/components/blocks/feedback-board) [brief] A feature request board with a submit form that finds similar requests, upvotes, top and new sorting, status filters, and comments.
+- [Profile page](/components/blocks/profile-page) [brief] A user profile with cover, bio, stats, activity and project tabs, and an edit sheet that writes back into the page.
+- [Logo field](/components/blocks/logo-field) [brief] A customer logo wall in real brand colors that parts around the pointer, springs back, and opens a case study from any logo.
+- [Hero signup](/components/blocks/hero-signup) [brief] A full screen waitlist hero on a soft, drifting mesh gradient: the email field validates as you type and its button grows into the confirmation with your place in line.
+- [Aurora hero](/components/blocks/hero-aurora) [brief] A cinematic full screen hero where slow aurora light rises behind the headline and catches the rim of a glass product window, whose live triage list routes a new issue to its team as you watch.
+- [Pivot builder](/components/blocks/pivot-builder) [brief] A pivot table builder where you drag dimensions and measures into Rows, Columns, Values and Filters wells, with a live preview while you hover, per value aggregation, subtotals, a grand total, heat shading, collapsible row groups, swap and CSV export.
+- [Search results](/components/blocks/search-results) [brief] A faceted workspace search page with suggestions, facet counts that follow the query, filter chips, mixed doc, person and file results with highlighted matches, a gliding keyboard cursor and a preview pane.
+- [Notification preferences](/components/blocks/notification-preferences) [brief] A notification routing matrix of events by channel with column ripple toggles, per-row mute, autosave ticks with undo, a project overrides drawer, and a live preview of every enabled channel.
+- [Environment variables](/components/blocks/env-variables) [brief] An environment variables and secrets manager with masked values, per-environment scope toggles, .env paste import with duplicate and invalid key warnings, write-only sensitive values, an environment diff by fingerprint, and a redeploy banner.
+- [Budget variance](/components/blocks/budget-variance) [brief] Budget against actual operating spend by department as aligned bullet charts, with favorable and unfavorable variance, a month, quarter and year to date switch that springs every bar, in-place drill-down into budget lines, and a total row.
+- [Choropleth explorer](/components/blocks/choropleth-explorer) [brief] A filled-region map that shades every state or region by revenue, growth or penetration on a stepped scale, with a country switch (United States, Canada, Brazil, United Kingdom, France, Germany, Italy, Australia), a hoverable legend, a synced ranked list and a camera zoom into local detail.
+- [Small multiples](/components/blocks/small-multiples) [brief] A trellis of small line charts that reads as one chart, with a synced crosshair, a shared or independent y scale that springs the axes, sorting with a FLIP reorder, a ghost of the overall total behind every panel and dimming for flat trends.
+- [Connected scatter](/components/blocks/connected-scatter) [brief] A connected scatterplot of monthly CAC against LTV where the path draws itself in, a scrubber moves a head along the curve, and a channel switch morphs the path against a shaded 3x target line.
+- [Horizon chart](/components/blocks/horizon-chart) [brief] A horizon chart that stacks fourteen daily series as compact folded rows, with a synced crosshair, a sort by name, peak or latest, a band count setting that folds every row on one spring, and a legend that explains how to read the bands.
+- [Line replay](/components/blocks/line-replay) [brief] A time replay line chart that draws a day of traffic with a moving playhead, a value label on the tip, a scrubber, speed control and key moments annotated as the playhead passes them.
+- [Exploded view](/components/blocks/exploded-view) [brief] A scroll driven exploded view where a live phone screen built from five CSS 3D layers lies back, separates in depth with labels that follow each layer, takes each layer into focus, and then reassembles.
+- [Seat map](/components/blocks/seat-map) [brief] An event seat picker with a curved concert hall map, price tiers, zoom and pan, sold, held and wheelchair seats, and a live summary with fees and a hold countdown.
+- [AI answer](/components/blocks/ai-answer) [brief] One AI answer set like a clean article: it thinks, shows its sources as small cards with colored marks, and streams a formatted answer where every citation lights the sentence it supports. Copy, regenerate with options, rate, share, page through versions and ask a related question in place.
+- [Model picker](/components/blocks/model-picker) [brief] A model picker in one quiet pill: open it to choose from featured models with a one line note each, set the reasoning effort, or browse every other model by provider, and the pill swaps to your choice in place.
+- [Model arena](/components/blocks/model-arena) [brief] A blind side by side model comparison in one card: send one prompt to two models, watch both answers stream at the same pace, vote for the better one, then reveal which model wrote each.
+- [Prompt studio](/components/blocks/prompt-studio) [brief] One card for editing, testing and shipping a prompt template: variables as chips with sample values, a test run against the chosen model, and versions you can compare and promote to production.
+- [Document extraction](/components/blocks/document-extract) [brief] Turns a document into typed data with a model and shows where every value came from: fields fill in as the page is read, and hovering a value lights its source on the PDF.
+- [Agent memory](/components/blocks/agent-memory) [brief] One card for what an assistant remembers about you: filter and search memories, edit or forget one in place, and turn saved memories and chat history on or off.
+- [Agent tasks](/components/blocks/agent-tasks) [brief] A home for background coding agents: start a task on a repository and branch, watch each card move from queued to running to ready for review, and open a pull request from the result.
+- [Agent approvals](/components/blocks/agent-approvals) [brief] One approval card for agents: the waiting tool call reads like a permission prompt with the tool's mark, the agent's reason and its arguments, and you approve, deny or allow it from now on.
+- [Agent routines](/components/blocks/agent-routines) [brief] Scheduled agents in one card: each routine reads as a sentence with its schedule, next run countdown, connectors and destination, and opens smoothly to edit or run it now.
+- [Agent orchestrator](/components/blocks/agent-orchestrator) [brief] A lead agent splits a goal into a plan, fans the subtasks out to parallel worker lanes and merges what comes back, with each lane's model, progress and result in view.
+- [MCP servers](/components/blocks/mcp-servers) [brief] Manage the MCP servers that give an agent its tools: see what the enabled tools cost in context, connect or pause a server, and switch single tools on or off.
+- [Knowledge base](/components/blocks/knowledge-base) [brief] A retrieval knowledge base in one card: add sources and watch them parse, chunk, embed and index, then test a question and see which chunks come back and why.
+- [Eval suite](/components/blocks/eval-suite) [brief] Run an evaluation suite on a new version of an LLM feature against its baseline: results stream in case by case, and regressions and fixes are called out with the cases behind them.
+- [Agent builder](/components/blocks/agent-builder) [brief] A card for setting up an AI agent: an inline editable name, a model picker, instructions, tool toggles with real app marks, and knowledge files with upload progress. A Configure / Test switch opens a compact chat that answers with the tools you turned on, and Publish ships the setup with a saved or unsaved state.
+- [AI insight card](/components/blocks/ai-insight-card) [brief] A KPI card that explains itself. Explain streams a short reason for the change and ranks three drivers with contribution bars. A numbered annotation lights up on the sparkline as each driver is read, and follow-up chips ask the next question in place.
+- [Catch up](/components/blocks/catch-up) [brief] A catch me up digest for when you return, where one button reads Slack, Linear, GitHub and Gmail for the range you pick and streams back a short ranked summary: Needs you, Decisions made, Shipped and FYI. Each item is one sentence with its source mark, people and a jump link, and marking items as read clears them with a smooth collapse.
+- [Agent gallery](/components/blocks/agent-gallery) [brief] A marketplace card of AI agent templates where you filter by team, search by agent or app, preview a sample run and install an agent inline: choose a workspace, grant access app by app, and the card confirms with a check.
+- [AI feature launch](/components/blocks/ai-feature-launch) [brief] An in-product launch card for an AI feature. A looping mini demo plays above a three-step tour (inline rewrite, thread summary, ask your workspace), with benefit rows, an admin-gated "Enable for my workspace" switch, and Try it now and Learn more actions.
+- [AI search bar](/components/blocks/ai-search-bar) [brief] A search card for an app or docs, where typing lists grouped results right away (Docs, Customers, Issues) and pressing Tab streams a short AI answer on top. The answer's numbered citations point to the results below it.
+- [AI setup wizard](/components/blocks/ai-setup-wizard) [brief] A three-step setup card for turning on an AI feature. You connect Notion, Google Drive, Confluence or Zendesk and watch each one sync. Then you pick the model, tone and guardrails, and ask a test question whose answer streams with numbered citations before you go live.
+- [Smart scheduler](/components/blocks/smart-scheduler) [brief] A scheduling card where one sentence like "Find 30 min with Maya and Leo next week, mornings" is read into chips. The three best slots are then ranked across everyone's Google Calendar and Outlook calendars, with an availability strip per person and conflicts called out. Picking a slot opens a draft invite with a Google Meet link, ready to send.
+- [Task breakdown](/components/blocks/task-breakdown) [brief] A goal input where AI breaks one sentence into a plan: tasks stream in with estimates, owners and dependencies, and a live timeline shows whether the deadline holds. Reorder, edit or regenerate any task, then send the plan to Linear or Jira with progress for each issue and links.
+- [Call insights](/components/blocks/call-insights) [brief] A sales call insights card where talk time, flagged pricing, competitor and objection moments, an AI summary and owned next steps sit in one view. Selecting a moment plays its quote, and checking off next steps lowers the deal risk.
+- [Lead scoring](/components/blocks/lead-scoring) [brief] A lead scoring card where inbound B2B leads are ranked by an AI fit score, each with a score ring and a one-line reason. Open a lead to see its signals and score breakdown, then push it to HubSpot or Salesforce.
+- [Domain verify](/components/blocks/domain-verify) [brief] A custom domain setup card where customers add a domain and copy the DNS records. A live checker then polls resolvers, marks each record valid, not found or misconfigured with a one-line fix, and finishes with the domain verified and the SSL certificate issued.
+- [Two-factor setup](/components/blocks/two-factor-setup) [brief] A two-factor setup card where you scan a real, working authenticator QR code, type the 6-digit code into slots that move to the next box on their own, and save your backup codes before it turns on. Every step shares one fixed-size card, so it moves between steps with a short slide and never changes size.
+- [Onboarding survey](/components/blocks/onboarding-survey) [brief] A post-signup onboarding survey where each question gets its own step of large option cards, picked with keys 1 to 4 and Enter. A short personalization checklist then ticks off and lands on an editable "You're all set" summary.
+- [Webhook tester](/components/blocks/webhook-tester) [brief] A developer webhook tester where you pick an event, edit its JSON payload and send a signed test event. You watch it go from signed to sent to 200 OK in 184 ms, then read the response body, headers and exact request, and retry failed deliveries from a recent list.
+- [Seat manager](/components/blocks/seat-manager) [brief] A team seats and billing card where avatars and a seat meter show members, invites and open seats against what you pay for, a stepper rolls the prorated charge for today and the new monthly total live, and changes go through a confirm step before anyone is charged. Pending invites can be resent or revoked with undo, and when every seat is taken the card says so and offers to add one.
+- [Account health](/components/blocks/account-health) [brief] A customer success card where a health score gauge, a renewal countdown and five sourced signals with sparklines lead into an AI risk summary and one recommended next step, like scheduling a QBR before usage slips further.
+- [Magic link](/components/blocks/magic-link) [brief] A passwordless sign in card where an email with inline validation and typo fixes sends a magic link, and the card crossfades in place to a check your inbox step with a sealing envelope, Gmail and Outlook shortcuts and a resend countdown. Google and GitHub sign in sit above, with their real marks.
+- [Feature voting](/components/blocks/feature-voting) [brief] A public feature request board where votes roll digit by digit and the button fills with the accent. Top, New and Trending reorder the rows with one smooth move. A built-in composer suggests similar requests as you type, so people vote instead of posting duplicates.
+- [Credit top-up](/components/blocks/credit-topup) [brief] A card for buying AI credits. It shows the balance with a 14 day usage chart and how many days are left, three preset packs with bonus badges, a custom amount slider with a live price, auto top-up with a threshold and the saved Visa or Mastercard. When you buy, the new balance rolls in like an odometer.
+- [Goal tracker](/components/blocks/goal-tracker) [brief] A team goals card where objectives open into key results with owners, confidence and progress bars. A weekly check-in updates a value, confidence and note in place, fills the bar and recalculates the objective, and a quarter selector steps from last quarter's final scores to next quarter's planning.
+- [Spend alert](/components/blocks/spend-alert) [brief] A budget and spend alert card where the threshold is set right on the live spend bar, with forecast, Email, Slack and PagerDuty toggles, a hard stop and a live preview of the Slack message the alert will post.
+- [Turntable viewer](/components/blocks/turntable-viewer) [brief] A product card for a glass speaker on a machined aluminium base. Drag, swipe or use the arrow keys to turn a 48-frame Blender turntable that blends between views, with a live side and angle readout; switching between frosted, clear and smoked glass swaps the whole sequence at the same angle with one crossfade.
+- [Glass split sign in](/components/blocks/glass-split-signin) [brief] A split sign in card with a high quality Cycles render of fanned clear glass panes over soft blue-violet, coral and amber fields, a testimonial and a complete email, password and provider form.
+- [Team directory](/components/screens/team-directory) Filter a small team by department and add personal notes.
+- [Project board](/components/screens/project-board) Track five project tasks and click a card to advance its status.
+- [Invoice studio](/components/screens/invoice-studio) Change design hours and hourly rate to calculate an invoice total.
+- [Metrics dashboard](/components/screens/metrics-dashboard) Compare sample activity for weekly and monthly ranges.
+- [Support conversation](/components/screens/support-conversation) Filter sample support requests by status and take notes.
+- [Inbox triage](/components/screens/inbox-triage) Find messages, filter by read status and capture follow-up notes.
+- [Week calendar](/components/screens/week-calendar) Select a weekday to add an agenda entry for the first week of June.
+- [Gantt timeline](/components/screens/gantt-timeline) A lightweight project timeline with clickable tasks grouped by stage.
+- [Kanban board](/components/screens/kanban-board) Move cards through three stages and follow the completion counter.
+- [CRM contacts](/components/screens/crm-contacts) Search accounts by name, filter the sales pipeline and record deal notes.
+- [Product listing](/components/screens/product-listing) Filter a small product catalog by category and try a sample bag action.
+- [Product detail](/components/screens/product-detail) Choose a finish, check the price and toggle a demo bag selection.
+- [Help center](/components/screens/help-center) Search short answers by topic and add private notes.
+- [Month calendar](/components/screens/month-calendar) Select a date and add an event to the June 2026 calendar.
+- [Market terminal](/components/screens/market-terminal) Explore fictional quotes by industry and add research notes.
+- [Docs site](/components/screens/docs-site) Search a compact documentation collection and annotate a topic.
+- [Workspace sidebar](/components/blocks/sidebar) Switch between a team overview, work queue and archive.
+- [Login](/components/blocks/login) Try a local sign-in flow with an email address and a demo code.

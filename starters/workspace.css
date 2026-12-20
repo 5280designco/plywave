@@ -1,0 +1,124 @@
+.pw {
+  background: #121214;
+  color: #f9f9fa;
+  border: 1px solid #ffffff18;
+  padding: clamp(14px, 3vw, 32px);
+  border-radius: 16px;
+  width: 100%;
+  text-align: left;
+  font:
+    14px/1.55 Inter,
+    system-ui;
+  box-sizing: border-box;
+  container-type: inline-size;
+  color-scheme: dark;
+}
+.pw * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.pw strong {
+  font-size: 21px;
+  letter-spacing: -0.05em;
+}
+.pw small,
+.pw label,
+.pw p {
+  color: #b1b1b8;
+  display: block;
+  margin: 6px 0;
+}
+.pw-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.pw input,
+.pw button,
+.pw select {
+  display: block;
+  padding: 10px 13px;
+  border-radius: 8px;
+  background: #212123;
+  border: 1px solid #ffffff14;
+  color: inherit;
+  font: inherit;
+  width: 100%;
+  margin: 6px 0;
+  text-align: left;
+}
+.pw button,
+.pw select {
+  cursor: pointer;
+}
+.pw select,
+.pw-top button {
+  width: auto;
+}
+.pw button:hover,
+.pw button[aria-pressed="true"] {
+  border-color: #ff7945;
+  background: #ff793211;
+}
+.pw-layout,
+.pw-cols,
+.pw-days {
+  display: grid;
+  gap: 15px;
+  grid-template-columns: 1fr 1.6fr;
+}
+.pw-layout section {
+  background: #19191b;
+  padding: 18px;
+  border-radius: 10px;
+}
+.pw-cols {
+  grid-template-columns: repeat(3, 1fr);
+}
+.pw-days {
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+.pw-days button {
+  padding: 6px;
+  text-align: center;
+}
+.pw-bars {
+  height: 230px;
+  display: flex;
+  align-items: end;
+  gap: 1%;
+}
+.pw-bars i {
+  flex: 1;
+  background: linear-gradient(#ff7841, #762501);
+  border-radius: 4px;
+}
+.pw-time > div {
+  border-bottom: 1px solid #ffffff20;
+  padding: 12px;
+}
+.pw-time button {
+  width: 65%;
+  border-left: 3px solid #ff7033;
+}
+.pw-time > div:nth-child(2) button {
+  margin-left: 15%;
+}
+.pw-time > div:nth-child(3) button {
+  margin-left: 30%;
+}
+@container (max-width:460px) {
+  .pw-layout,
+  .pw-cols {
+    grid-template-columns: 1fr;
+  }
+  .pw-top {
+    flex-wrap: wrap;
+  }
+  .pw input {
+    flex: 1;
+  }
+}

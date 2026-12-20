@@ -1,0 +1,139 @@
+.root {
+  container-type: inline-size;
+  width: 100%;
+  max-width: 780px;
+  background: var(--surface, #151517);
+  color: var(--foreground, #eee);
+  border: 1px solid var(--border, #333);
+  padding: clamp(12px, 3vw, 26px);
+  border-radius: 18px;
+  font:
+    14px/1.45 Inter,
+    system-ui,
+    sans-serif;
+  box-sizing: border-box;
+  font-variant-numeric: tabular-nums;
+}
+.head,
+.cards button span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  flex-wrap: wrap;
+  text-transform: capitalize;
+}
+.head strong {
+  font-size: 17px;
+  letter-spacing: -0.035em;
+}
+.head select,
+.cards button {
+  background: var(--surface-muted, #222225);
+  color: inherit;
+  border: 1px solid var(--border, #363636);
+  border-radius: 10px;
+  cursor: pointer;
+  max-width: none;
+  text-align: left;
+  padding: 9px;
+  font: inherit;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 20px;
+}
+.cards button {
+  padding: 16px;
+  display: block;
+  min-width: 0;
+}
+.cards button[aria-expanded="true"],
+.cards button:hover {
+  border-color: #ff7438;
+}
+.cards span,
+.head select,
+.legend {
+  font-size: 13px;
+}
+.cards i,
+.legend em {
+  font-style: normal;
+  color: var(--text-secondary, #aaa);
+  margin-left: 8px;
+}
+.cards b {
+  display: block;
+  font-size: clamp(16px, 4cqw, 27px);
+  letter-spacing: -0.045em;
+}
+.up {
+  color: var(--success, #4aca98);
+}
+.down {
+  color: var(--danger, #ef7272);
+}
+.detail {
+  margin-top: 24px;
+}
+.legend {
+  color: #ea692b;
+}
+.detail svg {
+  width: 100%;
+  display: block;
+  margin: 16px 0;
+}
+.detail table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.detail th,
+.detail td {
+  text-align: right;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border, #303034);
+}
+.detail th:first-child,
+.detail td:first-child {
+  text-align: left;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .detail {
+    animation: enter 0.24s ease-out;
+  }
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(5px);
+    }
+  }
+}
+@container (max-width:480px) {
+  .cards {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .cards button {
+    display: flex;
+    width: 100% !important;
+    padding: 10px;
+  }
+  .cards span {
+    flex: 1;
+    justify-content: start;
+  }
+  .detail table {
+    font-size: 11px;
+  }
+  .legend {
+    font-size: 11px;
+  }
+  .head strong {
+    font-size: 15px;
+  }
+}
