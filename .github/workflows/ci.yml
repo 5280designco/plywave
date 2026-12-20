@@ -1,23 +1,38 @@
-name: Import Plywave source
+name: CI
+
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/ci.yml']
+  pull_request:
+  workflow_dispatch:
+
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  unpack:
-    if: github.repository == '5280designco/plywave' && github.event.before == '9efd5c0db4fc5f1249c75844b969114d05d0e54b'
+  check:
+    name: Typecheck and build
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - name: Verify and unpack the approved source archive
-        run: |
-          echo '5d1b4c8afae3be82f1efcd625b74739aa94b4270d2ad642360cc95d71aa55141  plywave-source.zip' | sha256sum -c -
-          unzip -qn plywave-source.zip
-          git rm plywave-source.zip
-          git add .
-          test "$(git ls-files | wc -l)" -eq 564
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Expand the verified Plywave project into browsable source files'
-          git push origin HEAD:main
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Install
+        run: npm install --no-audit --no-fund
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Build
+        run: npm run build
+
+      - name: Validate the registry
+        run: npm run check:registry
