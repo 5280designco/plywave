@@ -19,6 +19,23 @@ fs.copyFileSync("LICENSE", "dist/license.txt");
 
 
 await import("./scripts/audio.mjs");
+// Compile only the live preview. Keep the installable sources out of dist.
+fs.rmSync("paid",{recursive:true,force:true});
+fs.mkdirSync("paid/public/r",{recursive:true});
+const bundle=process.env.PLYWAVE_PRO?JSON.parse(brotliDecompressSync(Buffer.from(process.env.PLYWAVE_PRO,"base64"))):null;
+const previews=[];
+for(const item of catalog.filter(i=>i.premium)){
+  const name=item.name;
+  if(!bundle)continue;
+  const src=bundle.source[name];
+  if(!src)throw Error("Missing Pro entry "+name);
+  const file=name+".jsx",target="@components/plywave/"+name+"/"+file;
+  const content=src.replace("/* insert style */",()=>bundle.css);
+  fs.writeFileSync("paid/public/r/"+name+".json",JSON.stringify({name,title:item.title,type:item.section==="Blocks"?"registry:block":"registry:ui",files:[{path:file,target,content,type:"registry:component"}]}));
+  const preview=src.slice(src.indexOf("export default function")).replace("export default function","function").replace("<style>{style}</style>","");
+  previews.push(JSON.stringify(name)+":"+preview);
+}
+fs.writeFileSync("paid/previews.jsx",'import React,{useState,useRef,useEffect} from "react";\n'+(bundle?.css||'const style=""')+'\nexport {style};export default {'+previews.join(",\n")+'}');
 await build({
   plugins: [rawStyles],
   entryPoints: ["web/app.jsx"],
@@ -72,7 +89,7 @@ for (const i of catalog) {
 }
 fs.writeFileSync(
   "dist/llms.txt",
-  "# Plywave\n\nUse the local registry. Items marked brief have no code.\n\n" +
+  "# Plywave\n\nExplore previews online. Install source from the appropriate download.\n\n" +
     catalog
       .map(
         (i) =>
@@ -98,7 +115,7 @@ for (const u of coverage)
     throw Error("Missing " + u);
 for (const i of catalog)
   if (
-    !i.concept &&
+    !i.concept && !i.premium &&
     !fs.existsSync(
       "public/r/" + (i.name === "login" ? "sign-in" : i.name) + ".json",
     )
@@ -108,17 +125,16 @@ import {freeItems,freeLooks} from "./web/access.js";
 import {products} from "./web/products.js";
 const read=name=>fs.readFileSync(name,"utf8");
 const write=(name,value)=>fs.writeFileSync(name,value);
-fs.rmSync("paid",{recursive:true,force:true});
 fs.mkdirSync("paid/templates",{recursive:true});
-import {gunzipSync} from "node:zlib";
-if(process.env.PLYWAVE_TEMPLATES){
+import {gunzipSync,brotliDecompressSync} from "node:zlib";
+if(process.env.PLYWAVE_TEMPLATES && bundle){
 const templates=JSON.parse(gunzipSync(Buffer.from(process.env.PLYWAVE_TEMPLATES,"base64")));
 for(const {slug} of products){
   if(!templates[slug])throw Error("Missing template: "+slug);
   write("paid/templates/"+slug+".tsx",templates[slug]);
 }
 write("paid/templates/README.md","Import any template TSX file into a React app with TypeScript and CSS support. Keep starters and registry alongside templates. Set the style prop to a preset ID. Each view uses local demo data.");
-execFileSync("zip",["-qr","kit.zip","templates"],{cwd:"paid"});
+execFileSync("zip",["-qr","kit.zip","templates","public/r"],{cwd:"paid"});
 execFileSync("zip", [
   "-qr",
   "paid/kit.zip",

@@ -1,4 +1,4 @@
 {
   "outputDirectory":"dist",
-  "functions":{"api/access.js":{"includeFiles":"{paid/kit.zip,public/r/*.json,registry/looks.css,web/Canvas.jsx}"}}
+  "functions":{"api/access.js":{"includeFiles":"{paid/kit.zip,paid/public/r/*.json,public/r/*.json,registry/looks.css,web/Canvas.jsx}"}}
 }
