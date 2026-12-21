@@ -264,7 +264,7 @@ function Library({ page, choose, saved, toggle }) {
             Blocks:
               "Ready-made sections for forms, navigation and product pages.",
             Screens:
-              "Sixteen interactive starter layouts. Try the sample data and unlock the source with Pro.",
+              "Sixteen interactive starter layouts. Try the sample data and unlock the source with a paid plan.",
             "My library":
               "Your bookmarked items and notes are stored in this browser.",
             "Free collection":
@@ -551,7 +551,7 @@ function Detail({ item: i, saved, toggle, look, change }) {
             </>
           ) : !allowed ? (
             <div className="buyPanel"><h2>{i.title} source</h2>
-              <p>Get the React files, installation instructions and all 30 styles with Pro or Agency.</p>
+              <p>Get the React files, installation instructions and all 30 styles with any paid plan.</p>
               <Unlock/> <a className="btn" href="/components/free">Browse free controls</a>
             </div>
           ) : tab === "Source" ? (

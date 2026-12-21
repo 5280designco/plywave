@@ -2924,13 +2924,15 @@ select {
   margin-inline: auto;
 }
 .planGrid {
+  grid-template-columns:repeat(4,minmax(0,1fr));
   margin-top: 42px;
 }
 .planGrid .buyPanel {
   display: flex;
   flex-direction: column;
 }
-.planGrid .buyPanel:nth-child(2) {
+@media(min-width:681px) and (max-width:1150px){.pricePage .planGrid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}}
+.planGrid .buyPanel:nth-child(3) {
   border-color: var(--orange);
   background: linear-gradient(160deg, #f5742817, transparent 45%), var(--panel);
 }

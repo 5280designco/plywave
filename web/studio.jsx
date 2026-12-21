@@ -399,7 +399,7 @@ export function GetStyle({ look }) {
   const {plan}=useAccess();
   const url=plan?"/api/access?action=styles":"/free-styles.css";
   if(!plan&&!freeLooks.includes(look))return <section className="useLook">
-    <div><h2>Use {title(look)}</h2><p>Unlock all 30 styles with Pro, or copy Plywave, Minimal and Terminal for free.</p></div>
+    <div><h2>Use {title(look)}</h2><p>Unlock all 30 styles with a paid plan, or copy Plywave, Minimal and Terminal for free.</p></div>
     <div className="styleTools"><Unlock/></div>
   </section>;
   const example =

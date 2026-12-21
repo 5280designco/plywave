@@ -764,7 +764,7 @@ export function Builder({ look, change }) {
       )}
       {modal === "export" && (
         <Sheet title="Export page" close={() => open("")}>
-          {!plan?<><p>Export React code and editable projects with Pro or Agency.</p><Unlock/></>:<>
+          {!plan?<><p>Export React code and editable projects with any paid plan.</p><Unlock/></>:<>
           <p>
             Drop the JSX file into a React project. It includes the page layout,
             interactions and styles. Replace sample data before launch.

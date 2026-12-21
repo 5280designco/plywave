@@ -23,7 +23,7 @@
     "Design for both themes",
     "Use data-theme with light or dark. Prefer var(--foreground) and var(--background) for text and surfaces. Review keyboard focus and disabled states in each theme.",
     "Use a style preset",
-    "The free kit includes original, swiss and terminal. Pro and Agency include all presets. Import looks.css after foundation.css. Set data-ply on a wrapper to liquid, glass, arcade, porcelain, outrun, deco, sketch, carbon, terrazzo, prism, eink, topo, blueprint, botanica, chrome, quilt, swiss, brutal, soft, terminal, paper, aurora, graphite, material, bento, cyber, luxe, clay, retro or original. Use pw-stage for the background and pw-panel for a surface. Portals outside the wrapper inherit styles from their own parent."
+    "The free kit includes original, swiss and terminal. All paid plans include all presets. Import looks.css after foundation.css. Set data-ply on a wrapper to liquid, glass, arcade, porcelain, outrun, deco, sketch, carbon, terrazzo, prism, eink, topo, blueprint, botanica, chrome, quilt, swiss, brutal, soft, terminal, paper, aurora, graphite, material, bento, cyber, luxe, clay, retro or original. Use pw-stage for the background and pw-panel for a surface. Portals outside the wrapper inherit styles from their own parent."
   ],
   "/docs/motion": [
     "Motion",
@@ -85,7 +85,7 @@
   ],
   "/terms": [
     "Terms of use",
-    "Preview every design. Paid plans provide access to full downloads and exports for one developer on Pro and five on Agency.",
+    "Preview every design. Paid plans provide access to full downloads and exports for one developer on Individual or Lifetime and five on Team.",
     "Demo data",
     "Sample users, messages, transactions and metrics are fictional. Forms demonstrate interactions and do not create accounts or process payments.",
     "Source code",
@@ -93,7 +93,7 @@
   ],
   "/refund": [
     "Payments and refunds",
-    "Paid plans are one-time purchases through Stripe.",
+    "Individual renews annually through Stripe until canceled. Lifetime and Team are one-time purchases.",
     "Order questions",
     "Use the merchant contact on your Stripe receipt for billing questions or refund requests. Include the order reference, never a card number or access code."
   ],

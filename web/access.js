@@ -1,3 +1,3 @@
 export const freeLooks = ["original","swiss","terminal"];
 export const freeItems = ["button","input","checkbox","switch","slider","badge"];
-export const plans = {Pro:9900,Agency:24900};
+export const plans = {Individual:9900,Lifetime:17900,Team:49900};

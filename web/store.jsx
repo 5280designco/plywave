@@ -23,7 +23,7 @@ export function Collection({home=false}){
           <div className="pw-stage cover" data-ply={p.style} inert={true} aria-hidden="true"><Sample id={p.views[0]}/></div>
           <div className="tileInfo">
             <div className="between"><h3>{p.name}</h3><ArrowUpRight size={18}/></div>
-            <p>{p.intro}</p><small>Included with Pro</small>
+            <p>{p.intro}</p><small>All paid plans</small>
           </div>
         </a>)}
     </div>
@@ -32,7 +32,7 @@ export function Collection({home=false}){
 export function Templates(){
   return <main className="wrap shopPage">
     <h1>Application templates</h1>
-    <p>Explore five interactive React starters. Get the editable templates with Pro or Agency.</p>
+    <p>Explore five interactive React starters. Get the editable templates with any paid plan.</p>
     <a className="btn primary" href="/templates/plywave-crm">Preview CRM <ArrowRight/></a>
     <Collection/>
   </main>
@@ -57,7 +57,7 @@ export function Product({product:p,look,change}){
         <div className="demoNote">Interactive preview with sample data. <a href={item(id).path}>Explore screen <ArrowUpRight size={15}/></a></div>
       </div>
       <aside className="buyPanel">
-        <div className="overline">Included with Pro</div><strong>$99</strong> one time
+        <div className="overline">All paid plans</div><strong>${prices.Individual/100}</strong> per year
         <p>Get all five templates and the complete library.</p>
         <h2>Included views</h2>
         {p.views.map(v=><div className="planFeature" key={v}><span/> {item(v).title}</div>)}
@@ -72,20 +72,21 @@ export function Product({product:p,look,change}){
 }
 const plans=[
   ["Free",0,"Try every design.",["All 30 live previews","Plywave, Minimal and Terminal CSS","Six React controls","Local installer"]],
-  ["Pro",prices.Pro/100,"For one developer.",["All 30 CSS styles","271 components, 142 blocks and 16 screens","Five React starter templates","Builder exports and full source"]],
-  ["Agency",prices.Agency/100,"For teams.",["Everything in Pro","Five developer seats","Individual access codes","Client projects"]]
+  ["Individual",prices.Individual/100,"One developer, billed annually.",["All 30 CSS styles","271 components, 142 blocks and 16 screens","Five React starter templates","Builder exports and full source"]],
+  ["Lifetime",prices.Lifetime/100,"One developer, lifetime access.",["Everything in Individual","Lifetime downloads","Future library updates","No renewal fees"]],
+  ["Team",prices.Team/100,"Lifetime access for five.",["Everything in Lifetime","Five developer seats","Separate access codes","Client projects"]]
 ];
 export function Pricing(){
   const {plan,ready}=useAccess();
   return <main className="wrap shopPage pricePage">
     <h1>Choose your <span>plan.</span></h1>
-    <p>Preview everything for free. Pay once to download the complete library.</p>
+    <p>Preview all 30 styles for free. Get the complete library with annual or lifetime access.</p>
     {ready===false&&<p role="status">Paid checkout is currently unavailable. Free downloads and previews are open.</p>}
     {plan&&<License/>}
     <div className="planGrid">
       {plans.map(([name,cost,desc,features])=><section key={name} className="buyPanel">
         <div className="between"><h2>{name}</h2>{(plan||"Free")===name&&<span className="planStatus">Current plan</span>}</div>
-        <p>{desc}</p><div><strong>${cost}</strong> {cost?"one time":"forever"}</div>
+        <p>{desc}</p><div><strong>${cost}</strong> {name==="Individual"?"per year":cost?"one time":"forever"}</div>
         <div className="features">{features.map(v=><div className="planFeature" key={v}><Check size={15}/> {v}</div>)}</div>
         {cost?<Checkout plan={name}/>:<a href="/plywave-free.zip" className="btn" download>Download free kit <Download/></a>}
       </section>)}
@@ -94,8 +95,8 @@ export function Pricing(){
     <section className="storeFAQ"><h2>Before you choose</h2>
       {[
         ["Which components are free?","Button, Input, Checkbox, Switch, Slider and Badge. Choose Free collection to see the source."],
-        ["Will I have to renew?","No. Both plans are one-time purchases in US dollars."],
-        ["How do I restore access?","Save your code on this page after checkout. Enter it here on another device. Agency owners receive four additional codes for their team."],
+        ["Will I have to renew?","Individual renews automatically at $99 per year until canceled. Cancel on this page and keep access through the paid year. Lifetime and Team are one-time purchases. All prices are in USD."],
+        ["How do I restore access?","Save your code on this page after checkout. Enter it here on another device. Team owners receive four additional codes for their team."],
         ["Can I use the library for clients?","Yes. Keep the included MIT copyright and license notices. Seats apply to hosted downloads and exports."]
       ].map(([q,a])=><details key={q}><summary>{q}<ChevronDown size={17}/></summary><p>{a}</p></details>)}
       <a href="/licensing">Licensing</a> · <a href="/refund">Refund policy</a>
