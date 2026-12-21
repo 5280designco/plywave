@@ -70,7 +70,7 @@ export function Product({product:p,look,change}){
   </main>
 }
 const plans=[
-  ["Free",0,"Start building today.",["126 React components","25 blocks and 16 screens","All 20 styles and CSS source","Local registry and MIT license"]],
+  ["Free",0,"Start building today.",["126 React components","25 blocks and 16 screens","All 30 styles and CSS source","Local registry and MIT license"]],
   ["Pro",99,"For individual developers.",["Everything in Free","All five premium templates","New premium blocks and components","Advanced theme and project exports","One developer seat"]],
   ["Agency",249,"For teams building client projects.",["Everything in Pro","Five developer seats","Shared team projects","White-label client previews","Priority support"]]
 ];

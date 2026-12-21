@@ -35,6 +35,16 @@ export const looks = [
     "Polished edges, cool reflections and translucent layers.",
   ],
   ["glass", "Frosted Glass", "Blur, layered reflections and fine highlights."],
+  ["arcade", "Arcade", "Pixel stars, stepped frames and spring-loaded yellow keys."],
+  ["porcelain", "Porcelain", "Overlapping ceramic waves and fine cobalt rims on glossy white."],
+  ["outrun", "Outrun", "A striped sunset over violet peaks with luminous coral controls."],
+  ["deco", "Art Deco", "Gilded fans, inset double frames and geometric capitals."],
+  ["sketch", "Sketch", "Ruled notebook paper, uneven ink outlines and hand-drawn accents."],
+  ["carbon", "Carbon", "Woven carbon fiber with racing stripes and high-visibility controls."],
+  ["terrazzo", "Terrazzo", "Multicolored stone chips, warm plaster and deep teal accents."],
+  ["prism", "Prism", "Iridescent foil, pastel reflections and deep indigo controls."],
+  ["eink", "E-Ink", "Dithered grays, high-contrast ink and square monochrome controls."],
+  ["topo", "Topo", "Contour lines, field notes and a trail-orange compass palette."],
   ["blueprint", "Blueprint", "Cobalt drafting grids, registration marks and yellow controls."],
   ["botanica", "Botanica", "Leaf illustrations, sage panels and curved corners."],
   ["chrome", "Chrome", "Brushed aluminium, bevelled edges and red lacquer."],
@@ -431,7 +441,7 @@ export function Studio({ look, change }) {
         <div>
           <h1>Style studio</h1>
           <p>
-            Try the same interface in 20 styles. Your choice follows you through
+            Try the same interface in 30 styles. Your choice follows you through
             the library.
           </p>
         </div>

@@ -2600,7 +2600,7 @@ select {
     overflow-x: auto;
     overflow-y: hidden;
     grid-template-rows: repeat(2, 54px);
-    grid-template-columns: repeat(10, minmax(78px, 23%));
+    grid-template-columns: repeat(15, minmax(78px, 23%));
     justify-content: start;
     gap: 6px;
     scroll-snap-type: x proximity;
@@ -3477,4 +3477,23 @@ select {
   :is(.shopPicker,.allStyles) .lookStrip button {font-size:11.5px; gap:5px; padding:5px}
   :is(.shopPicker,.allStyles) .lookStrip span {width:20px; flex:none}
   .allStyles .totalBlocks {display:none}
+}
+
+.showroom[data-ply="arcade"] { --second:#ff70bf; --third:#5be8cc; }
+.showroom[data-ply="porcelain"] { --second:#d67248; --third:#459ba4; }
+.showroom[data-ply="outrun"] { --second:#f773cb; --third:#7ae6ed; }
+.showroom[data-ply="deco"] { --second:#ce8566; --third:#83b9aa; }
+.showroom[data-ply="sketch"] { --second:#be4c34; --third:#478465; }
+.showroom[data-ply="carbon"] { --second:#f95c32; --third:#8799aa; }
+.showroom[data-ply="terrazzo"] { --second:#c75439; --third:#d58b18; }
+.showroom[data-ply="prism"] { --second:#c0398f; --third:#167c92; }
+.showroom[data-ply="eink"] { --second:#676767; --third:#999999; }
+.showroom[data-ply="topo"] { --second:#426e4c; --third:#b89232; }
+@media (min-width:651px) and (max-width:1020px) {
+  .shopPicker .lookStrip {grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+  .shopPicker .lookStrip button {flex-direction:column;justify-content:center;height:51px;font-size:11px;gap:4px;padding:3px}
+}
+@media (max-width:650px) {
+  .shopTop strong {font-size:14px}
+  .shopTop button {width:40px}
 }
