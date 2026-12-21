@@ -1,8 +1,10 @@
 import { rawStyles } from "./scripts/style-import.mjs";
 import fs from "node:fs";
 import { build } from "esbuild";
+fs.rmSync("dist",{recursive:true,force:true});
 fs.mkdirSync("dist", { recursive: true });
-fs.cpSync("public", "dist", { recursive: true });
+for (const name of ["media","block-logos"]) fs.cpSync("public/"+name,"dist/"+name,{recursive:true});
+fs.mkdirSync("dist/r");
 for (const file of ["index.html", "style.css"])
   fs.copyFileSync("web/" + file, "dist/" + file);
 fs.copyFileSync(
@@ -15,7 +17,7 @@ fs.copyFileSync(
 );
 fs.copyFileSync("LICENSE", "dist/license.txt");
 
-fs.copyFileSync("registry/looks.css", "dist/plywave-styles.css");
+
 await import("./scripts/audio.mjs");
 await build({
   plugins: [rawStyles],
@@ -56,7 +58,7 @@ for (const i of catalog) {
     "\n\n" +
     (i.concept
       ? "Design brief only."
-      : "Registry file: /r/" +
+      : "Source and installation: " + i.path + " · " +
         (i.name === "login" ? "sign-in" : i.name) +
         ".json");
   const d = "dist" + i.path + "/markdown";
@@ -86,7 +88,7 @@ fs.writeFileSync(
 );
 fs.copyFileSync("dist/llms.txt", "llms.txt");
 fs.writeFileSync("dist/r/catalog.json", JSON.stringify(catalog));
-fs.copyFileSync("registry.json", "dist/r/registry.json");
+
 for (const u of coverage)
   if (
     !fs.existsSync(
@@ -98,14 +100,28 @@ for (const i of catalog)
   if (
     !i.concept &&
     !fs.existsSync(
-      "dist/r/" + (i.name === "login" ? "sign-in" : i.name) + ".json",
+      "public/r/" + (i.name === "login" ? "sign-in" : i.name) + ".json",
     )
   )
     throw Error(i.name);
-fs.rmSync("dist/plywave-kit.zip", { force: true });
+import {freeItems,freeLooks} from "./web/access.js";
+import {products} from "./web/products.js";
+const read=name=>fs.readFileSync(name,"utf8");
+const write=(name,value)=>fs.writeFileSync(name,value);
+fs.rmSync("paid",{recursive:true,force:true});
+fs.mkdirSync("paid/templates",{recursive:true});
+import {gunzipSync} from "node:zlib";
+if(process.env.PLYWAVE_TEMPLATES){
+const templates=JSON.parse(gunzipSync(Buffer.from(process.env.PLYWAVE_TEMPLATES,"base64")));
+for(const {slug} of products){
+  if(!templates[slug])throw Error("Missing template: "+slug);
+  write("paid/templates/"+slug+".tsx",templates[slug]);
+}
+write("paid/templates/README.md","Import any template TSX file into a React app with TypeScript and CSS support. Keep starters and registry alongside templates. Set the style prop to a preset ID. Each view uses local demo data.");
+execFileSync("zip",["-qr","kit.zip","templates"],{cwd:"paid"});
 execFileSync("zip", [
   "-qr",
-  "dist/plywave-kit.zip",
+  "paid/kit.zip",
   "registry",
   "public/r",
   "lib",
@@ -124,6 +140,7 @@ execFileSync("zip", [
   "llms.txt",
   "tsconfig.json",
 ]);
+}
 console.log(
   Object.keys(routes).length,
   "pages;",
@@ -150,3 +167,27 @@ for (const [idx, match] of [
       "</text></svg>",
   );
 }
+
+// Only allowlisted items and shared rules enter the free distribution.
+const css=read("registry/looks.css");
+const freeCss=css.match(/^[^\s}][^{}]*\{(?:[^{}]|\{[^{}]*\})*\}/gm)
+  .filter(rule=>[...rule.matchAll(/\[data-ply="([^"]+)"\]/g)].every(m=>freeLooks.includes(m[1])))
+  .join("\n");
+const names=[...new Set(Array.from(freeCss.matchAll(/\[data-ply="([^"]+)"\]/g),m=>m[1]))];
+if(names.sort().join()!==[...freeLooks].sort().join()||!freeCss.includes("[data-ply].pw-stage"))throw Error("Invalid starter styles");
+write("dist/free-styles.css",freeCss);
+const temp=fs.mkdtempSync("starter-");
+try{
+  fs.mkdirSync(temp+"/public/r",{recursive:true});
+  for(const name of ["plywave-foundation","plywave-motion-tokens",...freeItems]){
+    const file="/r/"+name+".json";
+    const item=JSON.parse(read("public"+file));
+    if(name==="plywave-foundation")item.files.find(f=>f.path==="registry/looks.css").content=freeCss;
+    write("dist"+file,JSON.stringify(item));
+    write(temp+"/public"+file,JSON.stringify(item));
+  }
+  for(const file of ["plywave.mjs","LICENSE"])fs.copyFileSync(file,temp+"/"+file);
+  write(temp+"/looks.css",freeCss);
+  write(temp+"/README.md","Extract into plywave-kit in your React project. Run node ./plywave-kit/plywave.mjs add "+freeItems.join(" ")+". Install the dependencies printed by the command. Import foundation.css and looks.css. Set data-ply to original, swiss or terminal.");
+  execFileSync("zip",["-qr",path.resolve("dist/plywave-free.zip"),"."],{cwd:temp});
+}finally{fs.rmSync(temp,{recursive:true,force:true})}
