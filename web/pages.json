@@ -23,7 +23,7 @@
     "Design for both themes",
     "Use data-theme with light or dark. Prefer var(--foreground) and var(--background) for text and surfaces. Review keyboard focus and disabled states in each theme.",
     "Use a style preset",
-    "Import looks.css after foundation.css. Set data-ply on a wrapper to liquid, glass, swiss, brutal, soft, terminal, paper, aurora, graphite, material, bento, cyber, luxe, clay, retro or original. Use pw-stage for the background and pw-panel for a surface. Portals outside the wrapper inherit styles from their own parent."
+    "Import looks.css after foundation.css. Set data-ply on a wrapper to liquid, glass, blueprint, botanica, chrome, quilt, swiss, brutal, soft, terminal, paper, aurora, graphite, material, bento, cyber, luxe, clay, retro or original. Use pw-stage for the background and pw-panel for a surface. Portals outside the wrapper inherit styles from their own parent."
   ],
   "/docs/motion": [
     "Motion",

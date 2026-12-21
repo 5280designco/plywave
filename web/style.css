@@ -2570,8 +2570,8 @@ select {
   .shopPicker .lookStrip,
   .allStyles .lookStrip {
     display: grid;
-    grid-template-columns: repeat(8, minmax(0, 1fr));
-    max-width: 1080px;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    max-width: 1260px;
     flex: 1;
     margin-inline: auto;
   }
@@ -2586,7 +2586,7 @@ select {
     max-width: none;
   }
 }
-@media (max-width: 1100px) and (min-width: 1021px) {
+@media (max-width: 1280px) and (min-width: 1021px) {
   .shopPicker .lookStrip button,
   .allStyles .lookStrip button {
     font-size: 11px;
@@ -2600,7 +2600,7 @@ select {
     overflow-x: auto;
     overflow-y: hidden;
     grid-template-rows: repeat(2, 54px);
-    grid-template-columns: repeat(8, minmax(78px, 23%));
+    grid-template-columns: repeat(10, minmax(78px, 23%));
     justify-content: start;
     gap: 6px;
     scroll-snap-type: x proximity;
@@ -3459,4 +3459,22 @@ select {
   .builder[data-pane="edit"] .layerList {
     max-height: 85px;
   }
+}
+
+.showroom[data-ply="blueprint"] { --second:#82ece6; --third:#ff8d79; }
+.showroom[data-ply="botanica"] { --second:#be603c; --third:#b49327; }
+.showroom[data-ply="chrome"] { --second:#324b6b; --third:#6a839a; }
+.showroom[data-ply="quilt"] { --second:#db7445; --third:#803980; }
+@media (min-width:1021px) and (max-width:1280px) {
+  :is(.shopPicker,.allStyles) .lookStrip button {
+    flex-direction:column; justify-content:center; height:56px;
+  }
+}
+@media (max-width:650px) {
+  .showroom[data-ply="blueprint"] .shopTop strong {font-size:13px}
+}
+@media (min-width:1281px) {
+  :is(.shopPicker,.allStyles) .lookStrip button {font-size:11.5px; gap:5px; padding:5px}
+  :is(.shopPicker,.allStyles) .lookStrip span {width:20px; flex:none}
+  .allStyles .totalBlocks {display:none}
 }

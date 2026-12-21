@@ -35,6 +35,10 @@ export const looks = [
     "Polished edges, cool reflections and translucent layers.",
   ],
   ["glass", "Frosted Glass", "Blur, layered reflections and fine highlights."],
+  ["blueprint", "Blueprint", "Cobalt drafting grids, registration marks and yellow controls."],
+  ["botanica", "Botanica", "Leaf illustrations, sage panels and curved corners."],
+  ["chrome", "Chrome", "Brushed aluminium, bevelled edges and red lacquer."],
+  ["quilt", "Quilt", "Berry gingham, soft cotton and stitched borders."],
   ["swiss", "Minimal", "White surfaces, blue controls and compact geometry."],
   [
     "brutal",
@@ -427,7 +431,7 @@ export function Studio({ look, change }) {
         <div>
           <h1>Style studio</h1>
           <p>
-            Try the same interface in 16 styles. Your choice follows you through
+            Try the same interface in 20 styles. Your choice follows you through
             the library.
           </p>
         </div>

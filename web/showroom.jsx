@@ -184,7 +184,7 @@ export function Showroom({ look, change }) {
     <div className="wrap showroomHome">
       <div className="salesIntro">
         <h1>
-          One library. <span>16 styles.</span>
+          One library. <span>20 styles.</span>
         </h1>
         <p>
           Try a new look on the live dashboard, then take it with you across 126
