@@ -5,9 +5,9 @@ import {plans} from "../web/access.js";
 const origins=new Set(["https://plywave.dev","https://www.plywave.dev"]);
 const token=()=>randomBytes(24).toString("hex");
 const cookie=(value,age)=>"__Host-ply="+value+"; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age="+age;
-async function stripe(path,data){
-  const response=await fetch("https://api.stripe.com/v1/checkout/sessions"+path,{
-    method:data?"POST":"GET",headers:{Authorization:"Bearer "+process.env.STRIPE_SECRET_KEY},
+async function stripe(path,data,resource="checkout/sessions"){
+  const response=await fetch("https://api.stripe.com/v1/"+resource+path,{
+    method:data?"POST":"GET",headers:{"Stripe-Version":"2024-06-20",Authorization:"Bearer "+process.env.STRIPE_SECRET_KEY},
     body:data?new URLSearchParams(data):undefined,signal:AbortSignal.timeout(9000)
   });
   if(!response.ok)throw Error("Stripe unavailable");
@@ -16,17 +16,24 @@ async function stripe(path,data){
 async function verify(code){
   if(typeof code!=="string"||!/^cs_(live|test)_[A-Za-z0-9]{8,200}\.[a-f0-9]{48}$/.test(code))return;
   const [id,key]=code.split(".");
-  const order=await stripe("/"+id+"?expand[]=payment_intent.latest_charge");
-  const meta=order.metadata||{}, plan=meta.plan, payment=order.payment_intent;
-  if(!Object.hasOwn(plans,plan)||meta.product!=="plywave-v1"||order.id!==id||
-     order.mode!=="payment"||order.status!=="complete"||order.payment_status!=="paid"||
-     order.currency!=="usd"||order.amount_total!==plans[plan]||
-     payment?.status!=="succeeded"||payment?.latest_charge?.paid!==true||
-     payment.latest_charge.amount_refunded!==0||payment.latest_charge.disputed!==false||
+  const order=await stripe("/"+id+"?expand[]=payment_intent.latest_charge&expand[]=subscription.latest_invoice.charge");
+  const meta=order.metadata||{}, plan=meta.plan, annual=plan==="Individual";
+  const sub=order.subscription, invoice=sub?.latest_invoice;
+  const charge=annual?invoice?.charge:order.payment_intent?.latest_charge;
+  const prices={...plans,Pro:9900,Agency:24900}; // Honor previous one-time orders only.
+  if(annual){
+    if(sub?.status!=="active"||!(sub.current_period_end>Date.now()/1000)||
+       !invoice?.paid||invoice.currency!=="usd"||invoice.amount_paid!==prices.Individual)return;
+  }else if(order.payment_intent?.status!=="succeeded")return;
+  if(!Object.hasOwn(prices,plan)||meta.product!=="plywave-v1"||order.id!==id||
+     order.mode!==(annual?"subscription":"payment")||order.status!=="complete"||order.payment_status!=="paid"||
+     order.currency!=="usd"||order.amount_total!==prices[plan]||
+     charge?.paid!==true||
+     charge.amount_refunded!==0||charge.disputed!==false||
      (process.env.VERCEL_ENV==="production"&&!order.livemode))return;
-  const codes=Array.from({length:plan==="Agency"?5:1},(_,i)=>[i+1,id+"."+meta["seat"+(i+1)]]);
+  const codes=Array.from({length:(plan==="Team"||plan==="Agency")?5:1},(_,i)=>[i+1,id+"."+meta["seat"+(i+1)]]);
   const seat=codes.find(([n])=>meta["seat"+n]===key)?.[0];
-  if(seat)return {plan,seat,codes:seat===1?codes:[codes[seat-1]]};
+  if(seat)return {plan,seat,sub:annual?sub:null,codes:seat===1?codes:[codes[seat-1]]};
 }
 export default async function access(req,res){
   res.setHeader("Cache-Control","private, no-store, max-age=0");
@@ -34,7 +41,7 @@ export default async function access(req,res){
   res.setHeader("Cross-Origin-Resource-Policy","same-origin");
   const send=(status,data)=>res.status(status).json(data);
   const {action,name}=req.query;
-  const post=["checkout","restore","logout","codes"].includes(action);
+  const post=["cancel","checkout","restore","logout","codes"].includes(action);
   const origin=req.headers.origin;
   if(post?(req.method!=="POST"||!origins.has(origin)||origin!=="https://"+req.headers.host||
     req.headers["content-type"]!=="application/json"):req.method!=="GET")return send(403,{error:"Invalid request"});
@@ -49,14 +56,15 @@ export default async function access(req,res){
       const plan=req.body?.plan;
       if(typeof plan!=="string"||!Object.hasOwn(plans,plan))return send(400,{error:"Invalid plan"});
       const data={
-        mode:"payment",success_url:origin+"/pricing?complete=1",cancel_url:origin+"/pricing",
+        mode:plan==="Individual"?"subscription":"payment",success_url:origin+"/pricing?complete=1",cancel_url:origin+"/pricing",
         "payment_method_types[0]":"card","metadata[product]":"plywave-v1","metadata[plan]":plan,
         "line_items[0][price_data][currency]":"usd",
         "line_items[0][price_data][unit_amount]":plans[plan],
         "line_items[0][price_data][product_data][name]":"Plywave "+plan,
         "line_items[0][quantity]":1
       };
-      for(let i=1;i<=(plan==="Agency"?5:1);i++)data["metadata[seat"+i+"]"]=token();
+      if(plan==="Individual")data["line_items[0][price_data][recurring][interval]"]="year";
+      for(let i=1;i<=((plan==="Team"||plan==="Agency")?5:1);i++)data["metadata[seat"+i+"]"]=token();
       const checkout=await stripe("",data);
       if(new URL(checkout.url).origin!=="https://checkout.stripe.com")throw Error();
       res.setHeader("Set-Cookie",cookie(checkout.id+"."+data["metadata[seat1]"],31536000));
@@ -64,8 +72,13 @@ export default async function access(req,res){
     }
     const code=action==="restore"?req.body?.code:req.headers.cookie?.match(/(?:^|; *)__Host-ply=([^;]+)/)?.[1];
     const license=await verify(code);
-    if(action==="status")return send(200,{ready,plan:license?.plan,seat:license?.seat});
+    if(action==="status")return send(200,{ready,plan:license?.plan,seat:license?.seat,periodEnd:license?.sub?.current_period_end,canceling:license?.sub?.cancel_at_period_end});
     if(!license)return send(403,{error:"Paid access required"});
+    if(action==="cancel"){
+      if(!license.sub?.id)return send(400,{error:"No annual subscription"});
+      const result=await stripe("/"+license.sub.id,{cancel_at_period_end:"true"},"subscriptions");
+      return send(result.cancel_at_period_end?200:503,{canceling:result.cancel_at_period_end});
+    }
     if(action==="restore"){
       res.setHeader("Set-Cookie",cookie(code,31536000));return send(200,{ok:true});
     }
