@@ -79,8 +79,11 @@ export default async function access(req,res){
     }
     if(action==="kit")return file("paid/kit.zip","application/zip","plywave-kit.zip");
     if(action==="styles")return file("registry/looks.css","text/css","looks.css");
-    if(action==="item"&&typeof name==="string"&&/^[a-z0-9-]{1,90}$/.test(name)&&existsSync("public/r/"+name+".json"))
-      return file("public/r/"+name+".json","application/json",name+".json");
+    if(action==="item"&&typeof name==="string"&&/^[a-z0-9-]{1,90}$/.test(name)){
+      const path="public/r/"+name+".json";
+      if(existsSync("paid/"+path))return file("paid/"+path,"application/json",name+".json");
+      if(existsSync(path))return file(path,"application/json",name+".json");
+    }
     return send(404,{error:"Not found"});
   }catch{return send(503,{error:"Verification unavailable"});}
 }
