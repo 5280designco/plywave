@@ -9,11 +9,11 @@
   ],
   "/docs/installation": [
     "Installation",
-    "Start with an existing React project configured for shadcn. You’ll need Node.js and npm.",
-    "Run the local registry",
-    "Download the library, extract it and run npm run registry from its root. Leave that terminal running. In your application directory, run the two commands below.",
+    "Add Plywave to a React project with TypeScript, CSS modules and Node.js 22 or later.",
+    "Install the kit",
+    "Download the kit and extract it into a folder named plywave-kit at your project root. Run the command below from the folder containing your app’s package.json. Follow the printed npm install command for any dependencies.",
     "Use a component",
-    "Import the foundation once in the root layout. Include each component’s CSS module alongside the TSX file. The install commands below use your own local server."
+    "The installer adds the foundation and component files under src/components/plywave or components/plywave. Import foundation.css once in your app. The example assumes @ points to your source directory. Adjust the imports if your project uses relative paths."
   ],
   "/docs/theming": [
     "Theming",
@@ -67,9 +67,9 @@
   ],
   "/license": [
     "MIT license",
-    "The original copyright notice travels with the library.",
-    "Attribution",
-    "Plywave builds on the MIT-licensed React library by Elia Kuratli. Modified files and additional components are distributed in this edition."
+    "Plywave’s open-source component kit is distributed under the MIT license.",
+    "Using the kit",
+    "You can use and modify the components in personal and commercial projects. Include the copyright and permission notice when you distribute copies or substantial portions of the code. The kit includes the full notice in LICENSE."
   ],
   "/privacy": [
     "Privacy",
@@ -94,12 +94,12 @@
     "This site has no paid checkout, subscription or renewal. It cannot charge your card or issue a refund. If another provider billed you, check the merchant on your receipt."
   ],
   "/imprint": [
-    "Site information",
-    "Plywave is the working brand for this independent React library.",
-    "Project credits",
-    "The component foundation is derived from Elia Kuratli’s MIT-licensed work. This edition includes an independent interface, new examples and an additional dial control.",
-    "Publication status",
-    "This private preview has no active sales or customer accounts. Business registration and operator contact details have yet to be supplied."
+    "About Plywave",
+    "Plywave is a React UI library for building interfaces from editable components, blocks and screens.",
+    "How it works",
+    "Try a component in the gallery, switch styles across the collection, or assemble a page in the builder. Export the code and adapt it to your project.",
+    "Source and licensing",
+    "The downloadable kit includes the component source, styles and MIT license."
   ],
   "/blog/react-animation-libraries": [
     "Choosing motion for React",
@@ -121,8 +121,8 @@
     "Review the result",
     "Tab through every control. Repeat with reduced motion, high zoom and an empty dataset. Ask the assistant to fix one reproducible issue at a time."
   ],
-  "/blog/shadcn-blocks": [
-    "A repeatable workflow for shadcn blocks",
+  "/blog/react-blocks": [
+    "A repeatable workflow for React blocks",
     "Bring a block into an existing app without losing track of its dependencies.",
     "Inspect the manifest",
     "Read the registryDependencies field before installation. Identify shared files, check for local changes and commit the working state before adding a new block.",

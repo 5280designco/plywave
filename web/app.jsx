@@ -50,7 +50,7 @@ for (const item of catalog)
 demos.login = demos["sign-in"];
 const kit = "/plywave-kit.zip";
 const install = (name) =>
-  "npx shadcn@latest add http://127.0.0.1:4512/r/" + name + ".json";
+  "node ./plywave-kit/plywave.mjs add " + name;
 function Logo() {
   return (
     <a className="logo" href="/">
@@ -549,9 +549,8 @@ function Detail({ item: i, saved, toggle, look, change }) {
             <>
               <h2>Use in your project</h2>
               <p>
-                Download the library and run <code>npm run registry</code> from
-                the extracted folder. Then run these commands in your shadcn
-                project.
+                Extract the kit into <code>plywave-kit</code> at the root of your React project.
+                Run the command below, then install any packages it lists.
               </p>
               <a className="btn primary" href={kit} download>
                 Download kit ↓
@@ -591,11 +590,7 @@ function Detail({ item: i, saved, toggle, look, change }) {
 function Commands({ name }) {
   return (
     <div className="commands">
-      {["plywave-foundation", name].map((n) => (
-        <Clip key={n} value={install(n)}>
-          {install(n)}
-        </Clip>
-      ))}
+      <Clip value={install(name)}>{install(name)}</Clip>
     </div>
   );
 }
@@ -606,13 +601,6 @@ function Content({ path }) {
   const peers = Object.keys(pages).filter((p) =>
     p.startsWith("/" + group + "/"),
   );
-  const [license, set] = state("");
-  effect(() => {
-    if (path === "/license")
-      fetch("/license.txt")
-        .then((r) => r.text())
-        .then(set);
-  }, [path]);
   return (
     <main className={"wrap reading " + (docs ? "withNav" : "")}>
       {docs && (
@@ -664,7 +652,7 @@ function Content({ path }) {
             </a>
           </>
         )}
-        {path === "/license" && <pre className="license">{license}</pre>}
+        {path === "/license" && <a className="btn" href="/license.txt">Read the full MIT license and copyright notice</a>}
         {docs ? (
           <a
             className="out"
