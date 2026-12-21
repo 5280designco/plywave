@@ -26,7 +26,9 @@ import { Switch } from "@/registry/components/switch/switch";
 import { Slider } from "@/registry/components/slider/slider";
 import { Button } from "@/registry/components/button/button";
 import { LineChart } from "@/registry/components/line-chart/line-chart";
-import css from "../registry/looks.css?raw";
+import "../registry/looks.css";
+import {useAccess,Unlock} from "./access.jsx";
+import {freeLooks} from "./access.js";
 
 export const looks = [
   [
@@ -382,7 +384,7 @@ function StyleOptions({ look, change }) {
             </span>
           </span>
           <span className="specLabel">
-            {name}
+            {name} {freeLooks.includes(id)&&<small>Free</small>}
             {look === id && <Check size={15} />}
           </span>
         </button>
@@ -392,13 +394,21 @@ function StyleOptions({ look, change }) {
 }
 export function GetStyle({ look }) {
   const [msg, set] = useState("Copy CSS");
+  const {plan}=useAccess();
+  const url=plan?"/api/access?action=styles":"/free-styles.css";
+  if(!plan&&!freeLooks.includes(look))return <section className="useLook">
+    <div><h2>Use {title(look)}</h2><p>Unlock all 30 styles with Pro, or copy Plywave, Minimal and Terminal for free.</p></div>
+    <div className="styleTools"><Unlock/></div>
+  </section>;
   const example =
     'import "@/components/plywave/looks.css"\n\n<div data-ply="' +
     look +
     '" className="pw-stage">\n  <section className="pw-panel">\n    <Button>Save changes</Button>\n  </section>\n</div>';
   const copy = async () => {
     try {
-      await writeClipboard(css);
+      const response=await fetch(url,{cache:"no-store"});
+      if(!response.ok)throw Error();
+      await writeClipboard(await response.text());
       set("Copied");
     } catch {
       set("Use download");
@@ -419,9 +429,9 @@ export function GetStyle({ look }) {
             <Copy />
             {msg}
           </button>
-          <a className="btn" href="/plywave-styles.css" download>
+          <a className="btn" href={url} download="looks.css">
             <Download />
-            All styles
+            {plan?"All 30 styles":"3 free styles"}
           </a>
         </div>
       </div>

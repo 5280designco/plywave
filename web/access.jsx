@@ -1,0 +1,64 @@
+import {createContext,useContext,useState,useEffect} from "react";
+import {LockKeyhole,Download} from "lucide-react";
+import {writeClipboard} from "../lib/use-copy-feedback";
+const Access=createContext({});
+export const useAccess=()=>useContext(Access);
+export async function request(action,body){
+  const response=await fetch("/api/access?action="+action,body?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}:{cache:"no-store"});
+  if(!response.ok) throw Error("Access unavailable");
+  return response.json();
+}
+export function AccessProvider({children}){
+  const [value,set]=useState({});
+  useEffect(()=>{
+    let current=true;
+    const check=()=>request("status").then(info=>{if(current)set(info)}).catch(()=>{if(current)set({ready:false})});
+    check();
+    window.addEventListener("focus",check);
+    return ()=>{current=false;window.removeEventListener("focus",check)};
+  },[]);
+  return <Access.Provider value={value}>{children}</Access.Provider>;
+}
+export function Unlock(){
+  return <a className="btn primary" href="/pricing"><LockKeyhole size={16}/>Unlock with Pro</a>
+}
+export function Kit({className="btn",premium=false}){
+  const {plan}=useAccess();
+  if(premium&&!plan)return <Unlock/>;
+  return <a className={className} download href={plan?"/api/access?action=kit":"/plywave-free.zip"}>Download {plan?"full":"free"} kit <Download size={16}/></a>
+}
+export function Checkout({plan}){
+  const {ready,plan:owned}=useAccess();
+  const [wait,set]=useState(false),[error,fail]=useState(false);
+  if(owned)return <Kit/>;
+  async function buy(){
+    set(true);fail(false);
+    try{const {url}=await request("checkout",{plan});location.assign(url)}
+    catch{set(false);fail(true)}
+  }
+  return <><button className={plan==="Pro"?"btn primary":"btn"} disabled={!ready||wait} onClick={buy}>
+    {wait?"Opening Stripe…":ready?"Buy "+plan:ready===false?"Checkout unavailable":"Checking availability…"}
+  </button>{error&&<p role="alert">Couldn’t open Stripe. Please try again.</p>}</>
+}
+export function License(){
+  const {plan,seat,ready}=useAccess();
+  const [note,set]=useState(""),[codes,show]=useState([]);
+  const returned=typeof location!=="undefined"&&new URLSearchParams(location.search).has("complete");
+  async function restore(e){
+    e.preventDefault();
+    try{await request("restore",{code:e.currentTarget.elements.code.value.trim()});location.replace("/pricing")}
+    catch{set("Couldn’t verify that access code. Check it and try again.")}
+  }
+  return <section className="storeFAQ">
+    <h2>{plan?plan+" access · Seat "+seat:"Already purchased?"}</h2>
+    {plan?<><p>Save your access code somewhere private to restore downloads on another device. {plan==="Agency"&&seat===1?"Give each teammate one separate code. Keep seat 1 for yourself.":""}</p>
+      <button className="btn" onClick={async()=>{try{show((await request("codes",{})).codes)}catch{set("Couldn't load codes. Retry in a moment.")}}}>Show access codes</button>{" "}
+      <button className="btn" onClick={async()=>{try{await request("logout",{});location.replace("/pricing")}catch{set("Couldn’t sign out. Try again.")}}}>Sign out</button>
+      {codes.map(([n,code])=><p key={n}><button className="btn" onClick={()=>writeClipboard(code).then(()=>set("Copied seat "+n)).catch(()=>set("Select the code to copy it."))}>Copy seat {n}</button> <code style={{overflowWrap:"anywhere"}}>{code}</code></p>)}
+    </>:<>
+      {returned&&<p role="status">Verifying your order. If access doesn’t appear, refresh this page before attempting another purchase.</p>}
+      <form onSubmit={restore}><input className="btn" type="password" name="code" required aria-label="Access code" placeholder="Enter access code" autoComplete="off"/> <button disabled={!ready} className="btn">Restore access</button></form>
+    </>}
+    <p role="status">{note}</p>
+  </section>
+}

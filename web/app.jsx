@@ -1,3 +1,5 @@
+import {AccessProvider,Kit,Unlock,useAccess} from "./access.jsx";
+import {freeItems} from "./access.js";
 import { Builder } from "./builder";
 import { Collection, Templates, Pricing, Product } from "./store";
 import { products } from "./products";
@@ -48,7 +50,7 @@ for (const item of catalog)
   if (item.screen || item.name === "sidebar")
     demos[item.name] = <Workspace view={item.name} title={item.title} />;
 demos.login = demos["sign-in"];
-const kit = "/plywave-kit.zip";
+
 const install = (name) =>
   "node ./plywave-kit/plywave.mjs add " + name;
 function Logo() {
@@ -224,7 +226,7 @@ function Library({ page, choose, saved, toggle }) {
       page === "Design briefs"
         ? i.concept
         : page === "Free collection"
-          ? !i.concept
+          ? freeItems.includes(i.name)
           : page === "My library"
             ? saved.includes(i.name)
             : !i.concept && i.section === page,
@@ -260,11 +262,11 @@ function Library({ page, choose, saved, toggle }) {
             Blocks:
               "Ready-made sections for forms, navigation and product pages.",
             Screens:
-              "Sixteen interactive starter layouts. Try the sample data and take the source.",
+              "Sixteen interactive starter layouts. Try the sample data and unlock the source with Pro.",
             "My library":
               "Your bookmarked items and notes are stored in this browser.",
             "Free collection":
-              "Downloadable controls, sections and starter screens.",
+              "Six controls with free source and three styles.",
           }[page]
         }
       </p>
@@ -434,6 +436,11 @@ function Accent() {
   );
 }
 function Detail({ item: i, saved, toggle, look, change }) {
+  const {plan}=useAccess();
+  const key=i.name==="login"?"sign-in":i.name;
+  const free=freeItems.includes(key);
+  const allowed=free||!!plan;
+  const url=free?"/r/"+key+".json":"/api/access?action=item&name="+key;
   const live = demos[i.name],
     brief = i.concept,
     starter = i.screen || i.name === "sidebar";
@@ -454,12 +461,13 @@ function Detail({ item: i, saved, toggle, look, change }) {
     );
   }
   effect(() => {
-    if (!brief)
-      fetch("/r/" + (i.name === "login" ? "sign-in" : i.name) + ".json")
-        .then((r) => r.json())
-        .then(load)
-        .catch(() => load(false));
-  }, []);
+    if(brief||!allowed||tab==="Preview")return;
+    const controller=new AbortController();
+    fetch(url,{signal:controller.signal,cache:"no-store"})
+      .then(r=>{if(!r.ok) throw Error();return r.json()})
+      .then(load).catch(()=>{if(!controller.signal.aborted)load(false)});
+    return ()=>controller.abort();
+  },[url,allowed,brief,tab]);
   return (
     <main className="wrap focusPage">
       <a className="crumb" href={sections[i.section]}>
@@ -536,6 +544,11 @@ function Detail({ item: i, saved, toggle, look, change }) {
                 </p>
               )}
             </>
+          ) : !allowed ? (
+            <div className="buyPanel"><h2>{i.title} source</h2>
+              <p>Get the React files, installation instructions and all 30 styles with Pro or Agency.</p>
+              <Unlock/> <a className="btn" href="/components/free">Browse free controls</a>
+            </div>
           ) : tab === "Source" ? (
             data ? (
               <>
@@ -567,9 +580,7 @@ function Detail({ item: i, saved, toggle, look, change }) {
                 Extract the kit into <code>plywave-kit</code> at the root of your React project.
                 Run the command below, then install any packages it lists.
               </p>
-              <a className="btn primary" href={kit} download>
-                Download kit ↓
-              </a>{" "}
+              <Kit className="btn primary"/>{" "}
               <a className="btn" href="/docs/installation">
                 Setup guide
               </a>
@@ -586,9 +597,7 @@ function Detail({ item: i, saved, toggle, look, change }) {
               )}
               <a
                 className="out"
-                href={
-                  "/r/" + (i.name === "login" ? "sign-in" : i.name) + ".json"
-                }
+                href={url}
                 download
               >
                 Download registry JSON ↓
@@ -640,9 +649,7 @@ function Content({ path }) {
           .map((s, i) => (i % 2 ? <p key={i}>{s}</p> : <h2 key={i}>{s}</h2>))}
         {path === "/docs/installation" && (
           <>
-            <a className="btn primary" download href={kit}>
-              Download kit ↓
-            </a>
+            <Kit className="btn primary"/>
             <Commands name="button" />
             <pre>
               {
@@ -732,11 +739,9 @@ function Hub({ path }) {
           <Workspace />
           <div className="actions">
             <a className="btn primary" href={find("crm-contacts").path}>
-              Explore source <ArrowRight />
+              Explore screen <ArrowRight />
             </a>
-            <a className="btn" download href={kit}>
-              Download kit ↓
-            </a>
+            <Kit premium/>
           </div>
         </>
       ) : (
@@ -754,7 +759,8 @@ function Hub({ path }) {
     </main>
   );
 }
-function App() {
+function App(){return <AccessProvider><Site/></AccessProvider>}
+function Site() {
   const [look, change] = useLook();
   effect(() => {
     if (
@@ -948,9 +954,7 @@ function App() {
         <div>
           <Logo />
           <p>React UI library</p>
-          <a className="out" download href={kit}>
-            Download source ↓
-          </a>
+          <Kit className="out"/>
         </div>
         {Object.entries({
           Library: [

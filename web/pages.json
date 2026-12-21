@@ -23,7 +23,7 @@
     "Design for both themes",
     "Use data-theme with light or dark. Prefer var(--foreground) and var(--background) for text and surfaces. Review keyboard focus and disabled states in each theme.",
     "Use a style preset",
-    "Import looks.css after foundation.css. Set data-ply on a wrapper to liquid, glass, arcade, porcelain, outrun, deco, sketch, carbon, terrazzo, prism, eink, topo, blueprint, botanica, chrome, quilt, swiss, brutal, soft, terminal, paper, aurora, graphite, material, bento, cyber, luxe, clay, retro or original. Use pw-stage for the background and pw-panel for a surface. Portals outside the wrapper inherit styles from their own parent."
+    "The free kit includes original, swiss and terminal. Pro and Agency include all presets. Import looks.css after foundation.css. Set data-ply on a wrapper to liquid, glass, arcade, porcelain, outrun, deco, sketch, carbon, terrazzo, prism, eink, topo, blueprint, botanica, chrome, quilt, swiss, brutal, soft, terminal, paper, aurora, graphite, material, bento, cyber, luxe, clay, retro or original. Use pw-stage for the background and pw-panel for a surface. Portals outside the wrapper inherit styles from their own parent."
   ],
   "/docs/motion": [
     "Motion",
@@ -53,7 +53,7 @@
     "Roadmap",
     "What ships today and what is still being explored.",
     "Available now",
-    "The downloadable kit includes the free React registry, a dial control and independent screen starters. You can run the registry locally and change the source.",
+    "Start with six free controls and three styles. Paid downloads include the complete registry, screens, templates and all 30 presets.",
     "Under consideration",
     "Browse Design briefs to review proposed additions. Save briefs to a personal shortlist. These ideas have no committed delivery dates."
   ],
@@ -63,7 +63,9 @@
     "Open source",
     "The included library source is provided under the MIT license. The license allows modification, redistribution and commercial use subject to its notice requirements.",
     "Separate materials",
-    "Keep the relevant third-party notices for fonts and dependencies. A design brief describes a design idea and includes no third-party premium source."
+    "Keep the relevant third-party notices for fonts and dependencies. A design brief describes a design idea and includes no third-party premium source.",
+    "Hosted downloads",
+    "Paid access covers packaging, downloads and exports. Access codes are for individual seats. Existing MIT rights in the included source remain unchanged."
   ],
   "/license": [
     "MIT license",
@@ -77,21 +79,23 @@
     "Browser storage",
     "Theme, bookmarks and saved brief notes use local storage. Screen demos use temporary in-memory state. Use sample information when trying forms.",
     "Hosting",
-    "The hosting service handles access and web requests. This build adds no advertising trackers. Clear this site’s browser storage to remove preferences and saved ideas."
+    "The hosting service handles access and web requests. This build adds no advertising trackers. Clear this site’s browser storage to remove preferences and saved ideas.",
+    "Checkout and access",
+    "Stripe handles payment details and stores order information. An essential cookie keeps your access active on this device. Sign out on Pricing to clear it."
   ],
   "/terms": [
     "Terms of use",
-    "This preview lets you explore and download UI source.",
+    "Preview every design. Paid plans provide access to full downloads and exports for one developer on Pro and five on Agency.",
     "Demo data",
     "Sample users, messages, transactions and metrics are fictional. Forms demonstrate interactions and do not create accounts or process payments.",
     "Source code",
     "The license page covers the open-source library. Review dependencies and accessibility in your application before shipping."
   ],
   "/refund": [
-    "Refund policy",
-    "All available downloads in this edition are free.",
-    "No billing",
-    "This site has no paid checkout, subscription or renewal. It cannot charge your card or issue a refund. If another provider billed you, check the merchant on your receipt."
+    "Payments and refunds",
+    "Paid plans are one-time purchases through Stripe.",
+    "Order questions",
+    "Use the merchant contact on your Stripe receipt for billing questions or refund requests. Include the order reference, never a card number or access code."
   ],
   "/imprint": [
     "About Plywave",

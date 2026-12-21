@@ -38,8 +38,7 @@ import {
 } from "lucide-react";
 import { Canvas } from "./Canvas";
 import base from "./canvas.css?raw";
-import source from "./Canvas.jsx?raw";
-import styles from "../registry/looks.css?raw";
+import {request,useAccess,Unlock} from "./access.jsx";
 import { looks } from "./studio";
 import { writeClipboard } from "../lib/use-copy-feedback";
 const types = {
@@ -220,7 +219,8 @@ function saveFile(name, content) {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 3000);
 }
-export function pageCode(project) {
+export async function pageCode(project) {
+  const {source,styles}=await request("builder");
   return (
     '"use client";\n' +
     source +
@@ -273,6 +273,7 @@ const iconBtn = (Icon, label, fn, disabled = false, active) => (
   </button>
 );
 export function Builder({ look, change }) {
+  const {plan}=useAccess();
   const [p, set] = useState(() => initial(look)),
     [selected, select] = useState(
       () => p.items.find((s) => s.type === "hero")?.id || p.items[0]?.id,
@@ -763,13 +764,14 @@ export function Builder({ look, change }) {
       )}
       {modal === "export" && (
         <Sheet title="Export page" close={() => open("")}>
+          {!plan?<><p>Export React code and editable projects with Pro or Agency.</p><Unlock/></>:<>
           <p>
             Drop the JSX file into a React project. It includes the page layout,
             interactions and styles. Replace sample data before launch.
           </p>
           <button
             className="newChoice"
-            onClick={() => saveFile(filename + ".jsx", pageCode(p))}
+            onClick={async () => {try{saveFile(filename + ".jsx", await pageCode(p))}catch{notice("Check your access on Pricing.")}}}
           >
             Download React page <Download size={16} />
           </button>
@@ -777,7 +779,7 @@ export function Builder({ look, change }) {
             className="newChoice"
             onClick={async () => {
               try {
-                await writeClipboard(pageCode(p));
+                await writeClipboard(await pageCode(p));
                 notice("React code copied");
               } catch {
                 notice("Use Download React page");
@@ -794,7 +796,7 @@ export function Builder({ look, change }) {
           >
             Save editable project <span>JSON</span>
           </button>
-          <small>{hint || "Reopen a saved project from New page."}</small>
+          <small>{hint || "Reopen a saved project from New page."}</small></>}
         </Sheet>
       )}
       {hint && !modal && (
