@@ -21,14 +21,14 @@ export const routes = {
   "/docs": "Documentation",
   "/showcase": "Showcase",
   "/pricing": "Pricing",
-  "/pro": "Design briefs",
+  "/pro": "Pro",
   "/templates": "Templates",
   "/templates/plywave-crm": "Plywave CRM",
   "/blog": "Journal",
   "/compare": "Compare",
   "/account": "My library",
   "/components/free": "Free collection",
-  "/components/pro": "Studio briefs",
+  "/components/pro": "Pro",
 };
 for (const product of products) routes["/templates/" + product.slug] = product.name;
 for (const [path, [title]] of Object.entries(pages)) routes[path] = title;

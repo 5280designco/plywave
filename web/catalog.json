@@ -6,7 +6,8 @@
     "category": "Blocks",
     "section": "Blocks",
     "local": true,
-    "path": "/components/blocks/kpi-drilldown"
+    "path": "/components/blocks/kpi-drilldown",
+    "pro": true
   },
   {
     "name": "precision-dial",
@@ -109,13 +110,14 @@
   },
   {
     "title": "Cart fly",
-    "desc": "An add to cart button that lifts a copy of the product photo off its card and drops it into the cart along an arc. The bag catches it with a squash and a rolling count, and the button confirms in place without changing width.",
+    "desc": "Add a product and watch it travel to the bag as the count updates.",
     "name": "cart-fly",
     "category": "Actions",
     "section": "Components",
     "local": false,
     "path": "/components/cart-fly",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Hold to confirm",
@@ -344,13 +346,14 @@
   },
   {
     "title": "Quantity morph",
-    "desc": "An Add button that grows into a quantity stepper while its plus stays under your finger. Digits roll, minus turns into remove at one, the stepper folds back to Add at zero, and presses past the limit are refused with a gentle shake.",
+    "desc": "Change quantities in a sample lunch order and see the total update. Remove a final serving to collapse the stepper.",
     "name": "quantity-morph",
     "category": "Inputs",
     "section": "Components",
     "local": false,
     "path": "/components/quantity-morph",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Select",
@@ -507,23 +510,25 @@
   },
   {
     "title": "Window range",
-    "desc": "A time window over a live area chart: drag its edges to resize, drag or flick it to pan with momentum, and the dates roll to their new values.",
+    "desc": "Drag either handle to resize the date range or slide the selected window to compare visitor totals. Use the arrow keys for one-day adjustments.",
     "name": "window-range",
     "category": "Inputs",
     "section": "Components",
     "local": false,
     "path": "/components/window-range",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Lens range",
-    "desc": "A range on a fine scale that magnifies like a dock under each thumb, with magnetic presets and value bubbles that fuse into one when they meet.",
+    "desc": "Explore Lens range in the live preview. Try another style or reset the demo to start over.",
     "name": "lens-range",
     "category": "Inputs",
     "section": "Components",
     "local": false,
     "path": "/components/lens-range",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Calendar",
@@ -572,13 +577,14 @@
   },
   {
     "title": "Emoji picker",
-    "desc": "A full emoji picker with instant search, scroll-synced categories, skin tones, recently used emoji, and a virtualized, keyboard-navigable grid.",
+    "desc": "Explore Emoji picker in the live preview. Try another style or reset the demo to start over.",
     "name": "emoji-picker",
     "category": "Inputs",
     "section": "Components",
     "local": false,
     "path": "/components/emoji-picker",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Rich text editor",
@@ -609,13 +615,14 @@
   },
   {
     "title": "Avatar upload",
-    "desc": "Click or drop a photo onto the avatar to crop it in place with drag, pinch and zoom. It uploads through a progress ring and settles, with clear errors and retry.",
+    "desc": "Explore Avatar upload in the live preview. Try another style or reset the demo to start over.",
     "name": "avatar-upload",
     "category": "Inputs",
     "section": "Components",
     "local": false,
     "path": "/components/avatar-upload",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Tabs",
@@ -637,23 +644,25 @@
   },
   {
     "title": "Mega menu morph",
-    "desc": "A site header whose menus share one floating panel. Moving between sections morphs its size, slides the next menu in from that side and glides the caret under the new trigger, with hover intent, a safe triangle and an accordion sheet on narrow screens.",
+    "desc": "Explore Mega menu morph in the live preview. Try another style or reset the demo to start over.",
     "name": "mega-menu-morph",
     "category": "Disclosure",
     "section": "Components",
     "local": false,
     "path": "/components/mega-menu-morph",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Table of contents progress",
-    "desc": "A table of contents that reads along with you: a line bends through the nested headings, fills as you scroll, and carries a marker to the current section, with smooth jumps and a time-left countdown.",
+    "desc": "Explore Table of contents progress in the live preview. Try another style or reset the demo to start over.",
     "name": "toc-progress",
     "category": "Disclosure",
     "section": "Components",
     "local": false,
     "path": "/components/toc-progress",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Scroll area",
@@ -756,23 +765,25 @@
   },
   {
     "title": "Share access",
-    "desc": "A share panel: invite people as validated email chips with suggestions, change roles from a compact menu, remove with undo, switch link access and copy the link, with every change landing in place.",
+    "desc": "Explore Share access in the live preview. Try another style or reset the demo to start over.",
     "name": "share-access",
     "category": "Disclosure",
     "section": "Components",
     "local": false,
     "path": "/components/share-access",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Confirm popover",
-    "desc": "A destructive button that grows into a small confirmation card, with the consequence, optional type-to-confirm, progress on the Confirm button, and a check or error before folding back.",
+    "desc": "Explore Confirm popover in the live preview. Try another style or reset the demo to start over.",
     "name": "confirm-popover",
     "category": "Disclosure",
     "section": "Components",
     "local": false,
     "path": "/components/confirm-popover",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Alert",
@@ -821,13 +832,14 @@
   },
   {
     "title": "Undo toast",
-    "desc": "Archive or delete rows with a second chance: the gap closes, a countdown toast merges repeat actions, and Undo or ⌘Z puts every row back exactly where it was.",
+    "desc": "Explore Undo toast in the live preview. Try another style or reset the demo to start over.",
     "name": "undo-toast",
     "category": "Feedback",
     "section": "Components",
     "local": false,
     "path": "/components/undo-toast",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Progress",
@@ -921,13 +933,14 @@
   },
   {
     "title": "Presence stack",
-    "desc": "Avatars of the people here now: joins pop in as the stack reflows, a counter rolls past the limit, dots show typing and idle, and hover fans it out with a gliding name label.",
+    "desc": "Explore Presence stack in the live preview. Try another style or reset the demo to start over.",
     "name": "presence-stack",
     "category": "Data",
     "section": "Components",
     "local": false,
     "path": "/components/presence-stack",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Kbd",
@@ -976,13 +989,14 @@
   },
   {
     "title": "Metric ticker",
-    "desc": "A strip of live KPIs that roll to new values digit by digit and flash their change; rest on one to pause the strip and open its recent trend as a sparkline.",
+    "desc": "Explore Metric ticker in the live preview. Try another style or reset the demo to start over.",
     "name": "metric-ticker",
     "category": "Data",
     "section": "Components",
     "local": false,
     "path": "/components/metric-ticker",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Line chart",
@@ -1103,103 +1117,113 @@
   },
   {
     "title": "Split bar",
-    "desc": "A single 100% bar split into shares: rest on a segment to widen it and read its exact figures, toggle segments from the legend and the rest reflow, with labels inside when they fit and on leader lines when they don't.",
+    "desc": "Explore Split bar in the live preview. Try another style or reset the demo to start over.",
     "name": "split-bar",
     "category": "Data",
     "section": "Components",
     "local": false,
     "path": "/components/split-bar",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Beeswarm",
-    "desc": "Every item as a dot, packed without overlap, that flows to its new place when the metric or rows change, with a brush to select a range.",
+    "desc": "Explore Beeswarm in the live preview. Try another style or reset the demo to start over.",
     "name": "beeswarm",
     "category": "Data",
     "section": "Components",
     "local": false,
     "path": "/components/beeswarm",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Sunburst",
-    "desc": "A hierarchy in rings: click a segment and every arc swings around it as the new centre, with a breadcrumb back and a rolling total.",
+    "desc": "Explore Sunburst in the live preview. Try another style or reset the demo to start over.",
     "name": "sunburst",
     "category": "Data",
     "section": "Components",
     "local": false,
     "path": "/components/sunburst",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Sankey flow",
-    "desc": "Flows between stages as ribbons with drifting particles; hover any node or ribbon to pour its share through the whole journey.",
+    "desc": "Explore Sankey flow in the live preview. Try another style or reset the demo to start over.",
     "name": "sankey-flow",
     "category": "Data",
     "section": "Components",
     "local": false,
     "path": "/components/sankey-flow",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Funnel chart",
-    "desc": "A tapered conversion funnel with drop-off at every step, a device split that morphs the band, and dots that stream through it.",
+    "desc": "Explore Funnel chart in the live preview. Try another style or reset the demo to start over.",
     "name": "funnel-chart",
     "category": "Data",
     "section": "Components",
     "local": false,
     "path": "/components/funnel-chart",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Radar chart",
-    "desc": "Two or three profiles on one web: shapes morph when you swap a profile, and a sweep across the axes compares values in place.",
+    "desc": "Explore Radar chart in the live preview. Try another style or reset the demo to start over.",
     "name": "radar-chart",
     "category": "Data",
     "section": "Components",
     "local": false,
     "path": "/components/radar-chart",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Realtime stream",
-    "desc": "A live line that scrolls at 60fps as readings arrive, holds still on hover to read, and pops a marker on every anomaly.",
+    "desc": "Explore Realtime stream in the live preview. Try another style or reset the demo to start over.",
     "name": "realtime-stream",
     "category": "Data",
     "section": "Components",
     "local": false,
     "path": "/components/realtime-stream",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Race bar chart",
-    "desc": "A ranking over time: bars overtake each other on springs, values count up, and a timeline you can play or scrub.",
+    "desc": "Explore Race bar chart in the live preview. Try another style or reset the demo to start over.",
     "name": "race-bar-chart",
     "category": "Data",
     "section": "Components",
     "local": false,
     "path": "/components/race-bar-chart",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Chord diagram",
-    "desc": "Flows between groups as ribbons around a ring: hover a group to isolate its chords, switch periods and every arc and ribbon morphs.",
+    "desc": "Explore Chord diagram in the live preview. Try another style or reset the demo to start over.",
     "name": "chord-diagram",
     "category": "Data",
     "section": "Components",
     "local": false,
     "path": "/components/chord-diagram",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Data grid",
-    "desc": "A spreadsheet grid with range selection, inline editing, a fill handle, and animated sorting.",
+    "desc": "Explore Data grid in the live preview. Try another style or reset the demo to start over.",
     "name": "data-grid",
     "category": "Data",
     "section": "Components",
     "local": false,
     "path": "/components/data-grid",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Sortable data table",
@@ -1365,343 +1389,377 @@
   },
   {
     "title": "Share sheet",
-    "desc": "A Share button that opens into a panel with copy link, access level, channels, and people to send to.",
+    "desc": "Explore Share sheet in the live preview. Try another style or reset the demo to start over.",
     "name": "share-sheet",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/share-sheet",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Action morph",
-    "desc": "A floating button that morphs into a quick-action menu, then an inline form, then back with a check.",
+    "desc": "Explore Action morph in the live preview. Try another style or reset the demo to start over.",
     "name": "action-morph",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/action-morph",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Morph nav",
-    "desc": "A navigation bar that morphs into rich menus, search, and a compact state as one surface.",
+    "desc": "Explore Morph nav in the live preview. Try another style or reset the demo to start over.",
     "name": "morph-nav",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/morph-nav",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Dock",
-    "desc": "A floating tool dock with a gliding label, a springy selection, and trays that grow out of it.",
+    "desc": "Explore Dock in the live preview. Try another style or reset the demo to start over.",
     "name": "dock",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/dock",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Liquid tab bar",
-    "desc": "Tabs with a lens selection that slides between them, swaps labels cleanly, and fills in icons as it passes.",
+    "desc": "Explore Liquid tab bar in the live preview. Try another style or reset the demo to start over.",
     "name": "liquid-tab-bar",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/liquid-tab-bar",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Orbit menu",
-    "desc": "Hold a button and its actions orbit out, ready to pick with a drag.",
+    "desc": "Explore Orbit menu in the live preview. Try another style or reset the demo to start over.",
     "name": "orbit-menu",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/orbit-menu",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Gooey menu",
-    "desc": "A floating action button whose actions bud off like liquid and merge back in.",
+    "desc": "Explore Gooey menu in the live preview. Try another style or reset the demo to start over.",
     "name": "gooey-menu",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/gooey-menu",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Glass menu",
-    "desc": "A glass action menu whose trigger morphs into the panel, with a highlight pill that glides between rows, one in-place submenu, and full keyboard support.",
+    "desc": "Explore Glass menu in the live preview. Try another style or reset the demo to start over.",
     "name": "glass-menu",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/glass-menu",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Glass segmented",
-    "desc": "A glass segmented control whose liquid indicator stretches between segments and can be dragged and flung.",
+    "desc": "Explore Glass segmented in the live preview. Try another style or reset the demo to start over.",
     "name": "glass-segmented",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/glass-segmented",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Glass card",
-    "desc": "A glass info panel over a photo whose rim catches a pointer-following highlight while the card tilts; tap to morph it into a detail sheet.",
+    "desc": "Explore Glass card in the live preview. Try another style or reset the demo to start over.",
     "name": "glass-card",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/glass-card",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Glass tab bar",
-    "desc": "A floating Liquid Glass tab bar that refracts what scrolls beneath it, with a glass lens that glides, magnifies and can be dragged between tabs, and an optional search bubble; it compacts on scroll down.",
+    "desc": "Explore Glass tab bar in the live preview. Try another style or reset the demo to start over.",
     "name": "glass-tabbar",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/glass-tabbar",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Sheet stack",
-    "desc": "Nested sheets that stack with depth, drag to dismiss, and become stacked dialogs on wide screens.",
+    "desc": "Explore Sheet stack in the live preview. Try another style or reset the demo to start over.",
     "name": "sheet-stack",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/sheet-stack",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Wallet stack",
-    "desc": "Fan a stack of cards and lift one out to see its activity.",
+    "desc": "Explore Wallet stack in the live preview. Try another style or reset the demo to start over.",
     "name": "wallet-stack",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/wallet-stack",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Control center",
-    "desc": "Workspace quick settings: tiles that morph into detail, a duration dial, and rubber-banded meters.",
+    "desc": "Explore Control center in the live preview. Try another style or reset the demo to start over.",
     "name": "control-center",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/control-center",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Holo card",
-    "desc": "A member card that tilts toward you with a holographic foil and flips to its back.",
+    "desc": "Explore Holo card in the live preview. Try another style or reset the demo to start over.",
     "name": "holo-card",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/holo-card",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Card to article",
-    "desc": "Story cards that open into full articles with one seamless morph and shrink back into their exact slot when dragged down.",
+    "desc": "Explore Card to article in the live preview. Try another style or reset the demo to start over.",
     "name": "card-to-article",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/card-to-article",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Card mirror form",
-    "desc": "A payment form where typing mirrors live onto a realistic card that flips to show the CVV when that field is focused, with brand detection animating the logo.",
+    "desc": "Explore Card mirror form in the live preview. Try another style or reset the demo to start over.",
     "name": "card-mirror-form",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/card-mirror-form",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Link unfurl",
-    "desc": "A composer where pasting a URL shows a loading shimmer on the link, then unfurls it into a rich preview card with title, image and favicon in one morph, which can be collapsed back to the inline link or removed.",
+    "desc": "Explore Link unfurl in the live preview. Try another style or reset the demo to start over.",
     "name": "link-unfurl",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/link-unfurl",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Product gallery",
-    "desc": "A product gallery with a hover magnifier, gliding thumbnails, and color and size variants that crossfade photos.",
+    "desc": "Explore Product gallery in the live preview. Try another style or reset the demo to start over.",
     "name": "product-gallery",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/product-gallery",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Lightbox gallery",
-    "desc": "A masonry grid where photos zoom from their slot into a viewer you can swipe, pinch, and drag away.",
+    "desc": "Explore Lightbox gallery in the live preview. Try another style or reset the demo to start over.",
     "name": "lightbox-gallery",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/lightbox-gallery",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Photo grid",
-    "desc": "Pinch through zoom levels and open any photo straight from its cell.",
+    "desc": "Explore Photo grid in the live preview. Try another style or reset the demo to start over.",
     "name": "photo-grid",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/photo-grid",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Cover flow",
-    "desc": "A depth rail of images you can throw, with soft grounded shadows and a quiet reflection.",
+    "desc": "Explore Cover flow in the live preview. Try another style or reset the demo to start over.",
     "name": "cover-flow",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/cover-flow",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Folder stack",
-    "desc": "A folder that falls open and fans its photos out like a hand of cards, with a fly-out preview.",
+    "desc": "Explore Folder stack in the live preview. Try another style or reset the demo to start over.",
     "name": "folder-stack",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/folder-stack",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Infinite moodboard",
-    "desc": "An endless board of photos you can throw around with momentum, where a click grows any photo to fill the frame.",
+    "desc": "Explore Infinite moodboard in the live preview. Try another style or reset the demo to start over.",
     "name": "infinite-moodboard",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/infinite-moodboard",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Gradient mesh",
-    "desc": "A mesh gradient editor. You drag colour points around a live WebGL canvas and they blend smoothly. You can add points with a double click or remove them, recolour a point or the base from a floating glass inspector, add grain, and switch on a drift animation that loops without a seam. It exports as CSS that renders the same image, or as a 2400px PNG.",
+    "desc": "Explore Gradient mesh in the live preview. Try another style or reset the demo to start over.",
     "name": "gradient-mesh",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/gradient-mesh",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Voice orb",
-    "desc": "A voice mode orb that listens, thinks, and speaks, with a live transcript and call controls.",
+    "desc": "Explore Voice orb in the live preview. Try another style or reset the demo to start over.",
     "name": "voice-orb",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/voice-orb",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Now playing",
-    "desc": "Grow a mini player into the full player in one continuous morph.",
+    "desc": "Explore Now playing in the live preview. Try another style or reset the demo to start over.",
     "name": "now-playing",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/now-playing",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Voice recorder",
-    "desc": "Record with a live waveform, review and scrub, then send the take into the thread.",
+    "desc": "Explore Voice recorder in the live preview. Try another style or reset the demo to start over.",
     "name": "voice-recorder",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/voice-recorder",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Booking pill",
-    "desc": "One pill that reshapes through party size, date, time, and a ticket.",
+    "desc": "Explore Booking pill in the live preview. Try another style or reset the demo to start over.",
     "name": "booking-pill",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/booking-pill",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Activity rings",
-    "desc": "Daily goals as tick rings that sweep, count up, and trace a second lap past 100%.",
+    "desc": "Explore Activity rings in the live preview. Try another style or reset the demo to start over.",
     "name": "activity-rings",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/activity-rings",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Time dial",
-    "desc": "Spin a dial to pick an hour and see which team cities are at work.",
+    "desc": "Explore Time dial in the live preview. Try another style or reset the demo to start over.",
     "name": "time-dial",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/time-dial",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Date reel",
-    "desc": "A 3D wheel date and time picker (like iOS reels) with momentum scrolling, snapping, curved perspective, and full keyboard support.",
+    "desc": "Explore Date reel in the live preview. Try another style or reset the demo to start over.",
     "name": "date-reel",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/date-reel",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Server rack",
-    "desc": "An infrastructure status view drawn as a rack of brushed metal servers whose activity lights blink with live load. Click or drag a unit and it slides out like a drawer on telescopic rails, showing live CPU, memory and network sparklines on its lid. A faulty unit pulses amber and restarts with a full power cycle, ending in a light sweep when it is back online.",
+    "desc": "Explore Server rack in the live preview. Try another style or reset the demo to start over.",
     "name": "server-rack",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/server-rack",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Keycap keyboard",
-    "desc": "Mechanical keycaps that sink and light up as you type, with the text above the board.",
+    "desc": "Explore Keycap keyboard in the live preview. Try another style or reset the demo to start over.",
     "name": "keycap-keyboard",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/keycap-keyboard",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Slot text",
@@ -1714,893 +1772,982 @@
   },
   {
     "title": "Sand text",
-    "desc": "A headline made of sand that pours into the letters, crumbles where the cursor digs, and heals itself.",
+    "desc": "Explore Sand text in the live preview. Try another style or reset the demo to start over.",
     "name": "sand-text",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/sand-text",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Code magic move",
-    "desc": "A code block that animates between versions of a snippet: unchanged tokens glide to their new line and column, removed tokens fade and lift out, added tokens type in behind an accent caret. Step dots, arrow keys, and a sideways drag walk a tutorial or changelog through each change.",
+    "desc": "Explore Code magic move in the live preview. Try another style or reset the demo to start over.",
     "name": "code-magic-move",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/code-magic-move",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Typewriter terminal",
-    "desc": "A terminal that types a scripted CLI session with a seeded human cadence, colors the shell syntax, and streams output lines, progress bars and spinners, with a scrubber, play/pause and replay controls.",
+    "desc": "Explore Typewriter terminal in the live preview. Try another style or reset the demo to start over.",
     "name": "typewriter-terminal",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/typewriter-terminal",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Stretch refresh",
-    "desc": "Pull a feed down and a line stretches to tell you when to let go.",
+    "desc": "Explore Stretch refresh in the live preview. Try another style or reset the demo to start over.",
     "name": "stretch-refresh",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/stretch-refresh",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Feedback morph",
-    "desc": "A feedback button that becomes a form, then a thank-you, in one shape.",
+    "desc": "Explore Feedback morph in the live preview. Try another style or reset the demo to start over.",
     "name": "feedback-morph",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/feedback-morph",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Morph loader",
-    "desc": "Tiny loaders that morph between shapes and fold into a check or a cross when done.",
+    "desc": "Explore Morph loader in the live preview. Try another style or reset the demo to start over.",
     "name": "morph-loader",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/morph-loader",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Skeleton morph",
-    "desc": "Loading skeletons that grow into the real content, block by block, instead of swapping.",
+    "desc": "Explore Skeleton morph in the live preview. Try another style or reset the demo to start over.",
     "name": "skeleton-morph",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/skeleton-morph",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Celebrate button",
-    "desc": "A button that bursts confetti from its own edges on success while the label morphs to done.",
+    "desc": "Explore Celebrate button in the live preview. Try another style or reset the demo to start over.",
     "name": "celebrate-button",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/celebrate-button",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Shatter button",
-    "desc": "A delete button that breaks its row into falling glass shards, closes the gap, and reassembles on undo.",
+    "desc": "Explore Shatter button in the live preview. Try another style or reset the demo to start over.",
     "name": "shatter-button",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/shatter-button",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Black hole",
-    "desc": "A delete transition that pulls the chosen items into a tiny singularity while the rest of the list bends around it; undo spins them back out.",
+    "desc": "Explore Black hole in the live preview. Try another style or reset the demo to start over.",
     "name": "black-hole",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/black-hole",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Slide to confirm",
-    "desc": "A slide-to-confirm control. The thumb pulls a liquid fill behind it and makes the track swell. It snaps back on a spring if released early. Past the threshold, the track draws into the thumb and the chevron morphs into a success check, with pending and error states.",
+    "desc": "Explore Slide to confirm in the live preview. Try another style or reset the demo to start over.",
     "name": "slide-to-confirm",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/slide-to-confirm",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Charge session",
-    "desc": "An EV or device charging card. Energy packets flow from a charger along the cable into the battery pack, which fills toward a draggable charge limit. The charge curve tapers near full, and power, energy, time to limit and cost update live. Stop charging drains the flow.",
+    "desc": "Explore Charge session in the live preview. Try another style or reset the demo to start over.",
     "name": "charge-session",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/charge-session",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Arming switch",
-    "desc": "An aircraft style guarded switch for dangerous actions such as a production deploy. Lift the translucent red cover on its hinge, throw the chrome bat toggle until it snaps over center and the lamp flickers on, then press and hold the lamp to run the action. Closing the cover throws an armed switch back to safe.",
+    "desc": "Explore Arming switch in the live preview. Try another style or reset the demo to start over.",
     "name": "arming-switch",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/arming-switch",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Padlock toggle",
-    "desc": "A privacy switch drawn as a polished steel padlock. Push the shackle down or tap it: the shackle snaps into the body, the body bounces, the keyhole lights up in the accent and the label rolls from Public to Private. Unlocking pops the shackle against its collar and swivels it open.",
+    "desc": "Explore Padlock toggle in the live preview. Try another style or reset the demo to start over.",
     "name": "padlock-toggle",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/padlock-toggle",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Dot matrix loader",
-    "desc": "Six dot grid loaders that play a pattern while waiting, fill in their own order as progress arrives and resolve into a check or cross drawn in dots.",
+    "desc": "Explore Dot matrix loader in the live preview. Try another style or reset the demo to start over.",
     "name": "dot-matrix-loader",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/dot-matrix-loader",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Sticker peel",
-    "desc": "Peel stickers off a surface with a real curl, move them around, and stick them back down.",
+    "desc": "Explore Sticker peel in the live preview. Try another style or reset the demo to start over.",
     "name": "sticker-peel",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/sticker-peel",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Ticket tear",
-    "desc": "Pull a ticket stub and it tears along the perforation hole by hole, then drops away.",
+    "desc": "Explore Ticket tear in the live preview. Try another style or reset the demo to start over.",
     "name": "ticket-tear",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/ticket-tear",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Page curl",
-    "desc": "A small magazine you read by dragging page corners, with a real fold, lit curl, and flick to turn.",
+    "desc": "Explore Page curl in the live preview. Try another style or reset the demo to start over.",
     "name": "page-curl",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/page-curl",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Orbit logos",
-    "desc": "An integrations showcase with brand logos orbiting your product mark on tilted rings. Hover or focus one to rest the orbit, draw a connection, and see what it does.",
+    "desc": "Explore Orbit logos in the live preview. Try another style or reset the demo to start over.",
     "name": "orbit-logos",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/orbit-logos",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Prize wheel",
-    "desc": "A referral or promo prize wheel you flick to spin, with real angular momentum, a flexible pointer that ticks against each peg, weighted segments set by the host, a slow suspenseful settle, and the won segment lifting into a reward card with a copyable code.",
+    "desc": "Explore Prize wheel in the live preview. Try another style or reset the demo to start over.",
     "name": "prize-wheel",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/prize-wheel",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Spoiler dust",
-    "desc": "Hidden text and photos in chat and reviews sit under shimmering particle dust that drifts. A tap blows the dust away from the touch point to reveal the content, and tapping again hides it.",
+    "desc": "Explore Spoiler dust in the live preview. Try another style or reset the demo to start over.",
     "name": "spoiler-dust",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/spoiler-dust",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Dot grid",
-    "desc": "A dot field that bulges around the cursor like a lens and ripples from every click.",
+    "desc": "Explore Dot grid in the live preview. Try another style or reset the demo to start over.",
     "name": "dot-grid",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/dot-grid",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Image trail",
-    "desc": "Moving the pointer leaves a curated trail of photos that pop in, lean, and fade away.",
+    "desc": "Explore Image trail in the live preview. Try another style or reset the demo to start over.",
     "name": "image-trail",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/image-trail",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Gravity well",
-    "desc": "A grid of tiles that bends toward the cursor like spacetime, with a click that sends a shockwave through it.",
+    "desc": "Explore Gravity well in the live preview. Try another style or reset the demo to start over.",
     "name": "gravity-well",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/gravity-well",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Ink fluid",
-    "desc": "A real time fluid simulation behind your hero: the cursor stirs soft ink that swirls, settles and fades; calm when left alone.",
+    "desc": "Explore Ink fluid in the live preview. Try another style or reset the demo to start over.",
     "name": "ink-fluid",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/ink-fluid",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Gesture onboarding",
-    "desc": "An onboarding carousel where each slide teaches a gesture (swipe, press and hold, double tap, pull to refresh). A hand shows each gesture on a real piece of interface, and the slide completes when you do the gesture yourself.",
+    "desc": "Explore Gesture onboarding in the live preview. Try another style or reset the demo to start over.",
     "name": "gesture-onboarding",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/gesture-onboarding",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Cursor trail draw",
-    "desc": "A whiteboard where ink is smoothed and shaped by pressure, a laser pointer leaves a fading trail, and rough circles, boxes, triangles and lines snap to clean shapes on a small spring when the pen lifts.",
+    "desc": "Explore Cursor trail draw in the live preview. Try another style or reset the demo to start over.",
     "name": "cursor-trail-draw",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/cursor-trail-draw",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Agent status",
-    "desc": "A compact live status pill for a running AI agent: the agent's mark in a live ring, the current activity and an elapsed timer, opening into the steps so far.",
+    "desc": "Explore Agent status in the live preview. Try another style or reset the demo to start over.",
     "name": "agent-status",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/agent-status",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Tool call",
-    "desc": "A tool call row for agent transcripts: the tool's mark and the call in plain words, a live state while it runs, and the input and output a click away, with approval and retry when needed.",
+    "desc": "Explore Tool call in the live preview. Try another style or reset the demo to start over.",
     "name": "tool-call",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/tool-call",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Agent plan",
-    "desc": "The plan an agent writes before it acts: edit, reorder or add steps while it is a draft, then watch it work through them as a live checklist.",
+    "desc": "Explore Agent plan in the live preview. Try another style or reset the demo to start over.",
     "name": "agent-plan",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/agent-plan",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Agent timeline",
-    "desc": "A compact timeline of one orchestrated agent run: the orchestrator and its subagents share a time axis, handoffs draw in between rows, and a playhead replays thinking, tool calls and waiting while the header counts time, tokens and cost. Hover a span for what it did, or click it to trace its handoff path.",
+    "desc": "Explore Agent timeline in the live preview. Try another style or reset the demo to start over.",
     "name": "agent-timeline",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/agent-timeline",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Context window",
-    "desc": "An AI context window as a grid of 200 cells: the system prompt, tools, files, summary and messages fill it in order, a threshold row marks where compaction starts, and sending a message, attaching a file or compacting shows exactly how much still fits.",
+    "desc": "Explore Context window in the live preview. Try another style or reset the demo to start over.",
     "name": "context-window",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/context-window",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Reasoning block",
-    "desc": "The collapsible thinking block of an AI reply. While the model thinks, a shimmering label counts the seconds and the latest reasoning streams underneath. When it finishes, it folds to \"Thought for 7s\" and opens to show the full reasoning as calm steps with headings.",
+    "desc": "Explore Reasoning block in the live preview. Try another style or reset the demo to start over.",
     "name": "reasoning-block",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/reasoning-block",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Source cards",
-    "desc": "A row of cited sources under an AI answer where cards stream in with real site marks while the model searches, the overflow collapses into a stack of favicons, hovering lifts a preview with the passage, and an inline [n] citation highlights its card.",
+    "desc": "Explore Source cards in the live preview. Try another style or reset the demo to start over.",
     "name": "source-cards",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/source-cards",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Model card",
-    "desc": "A model details card where switching models rolls every price, limit and score in place, a token slider estimates monthly cost live, and benchmark bars show each model's rank on hover. Compare crossfades to a side-by-side table against any rival with the better values marked, and the card never changes size.",
+    "desc": "Explore Model card in the live preview. Try another style or reset the demo to start over.",
     "name": "model-card",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/model-card",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "AI workflow",
-    "desc": "A Linear-style AI workflow card where a Gmail trigger, a Claude step, a branch and Slack and Linear actions sit on one hairline rail, and a test run glides down it, opening each step's output inline. Steps are added from a compact command menu with real app marks.",
+    "desc": "Explore AI workflow in the live preview. Try another style or reset the demo to start over.",
     "name": "ai-workflow",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/ai-workflow",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Code suggestion",
-    "desc": "An AI code edit suggestion where the model's proposed changes stream into a small editor panel as inline diff hunks, and you accept or reject each one, or all at once with Cmd+Enter. Accepted hunks fold into the file with a smooth height change.",
+    "desc": "Explore Code suggestion in the live preview. Try another style or reset the demo to start over.",
     "name": "code-suggestion",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/code-suggestion",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Ghost text",
-    "desc": "An inline AI autocomplete where muted ghost text continues your sentence exactly at the caret and Tab turns it solid in place. Cmd+Right takes it one word at a time, Escape fades it away, and a calm chip shows the model behind it.",
+    "desc": "Explore Ghost text in the live preview. Try another style or reset the demo to start over.",
     "name": "ghost-text",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/ghost-text",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Image generation",
-    "desc": "An image studio where each image forms on a dot matrix: a soft halftone wave breathes across the grid, the dots take the colours of the coming photo and grow into a coloured halftone, then blur away into the sharp photo. One large canvas with a mono size label, a filmstrip of four variations, a prompt bar with model and ratio, and upscale with a sweeping dot band, vary or download, with real provider marks and a built-in simulation.",
+    "desc": "Explore Image generation in the live preview. Try another style or reset the demo to start over.",
     "name": "image-generation",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/image-generation",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Dictation button",
-    "desc": "A chat composer with voice input, where the mic springs into a recording pill with a smooth live waveform, a timer, and cancel and insert buttons. Words stream into the field as you speak, muted until the recognizer settles them.",
+    "desc": "Explore Dictation button in the live preview. Try another style or reset the demo to start over.",
     "name": "dictation-button",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/dictation-button",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Speech player",
-    "desc": "A read-aloud player for AI replies. The Read aloud button in the message's action row turns into a compact player with play, a scrubbable progress bar, speed and a voice picker, and a highlight follows the spoken word through the reply, karaoke style.",
+    "desc": "Explore Speech player in the live preview. Try another style or reset the demo to start over.",
     "name": "speech-player",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/speech-player",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Meeting summary",
-    "desc": "An AI meeting notes card: the header shows the Google Meet or Zoom mark, the attendees and the duration. Summary, Decisions and Action items stream in after a short summarizing pass. Hover any line to see the transcript quote it came from, then check off action items or send them to Linear or Notion.",
+    "desc": "Explore Meeting summary in the live preview. Try another style or reset the demo to start over.",
     "name": "meeting-summary",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/meeting-summary",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Reply draft",
-    "desc": "An AI email reply drafter where Claude streams a reply under a received Gmail message. Quick replies steer a fresh draft, tone and length rewrite it with a single crossfade, and you can edit the finished draft before you insert it.",
+    "desc": "Explore Reply draft in the live preview. Try another style or reset the demo to start over.",
     "name": "reply-draft",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/reply-draft",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Agent handoff",
-    "desc": "A support conversation where an AI assistant hands off to a person. When it transfers, a card shows the summary it passes to the team and the typical wait. The person then joins and takes over, and a thin timeline on the left marks each step.",
+    "desc": "Explore Agent handoff in the live preview. Try another style or reset the demo to start over.",
     "name": "agent-handoff",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/agent-handoff",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "PII redaction",
-    "desc": "A guardrail card where personal data is redacted before the prompt reaches the model. Scan marks each name, email, phone number and card with its type and swaps it for a placeholder like [EMAIL_1]. The safe prompt travels to Claude, and the reply comes back with the original values put back for the person.",
+    "desc": "Explore PII redaction in the live preview. Try another style or reset the demo to start over.",
     "name": "pii-redaction",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/pii-redaction",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Response feedback",
-    "desc": "A feedback control for AI replies where thumbs down opens an inline panel with reason chips and an optional note, thumbs up fills and asks what was good, and a submit shows a short thank-you before folding back into the row.",
+    "desc": "Explore Response feedback in the live preview. Try another style or reset the demo to start over.",
     "name": "response-feedback",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/response-feedback",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "LLM cost calculator",
-    "desc": "A pricing calculator for LLM workloads. Set tokens per request, requests per day and prompt caching, and eight current models re-rank by monthly cost. Bars glide and prices roll as you drag.",
+    "desc": "Explore LLM cost calculator in the live preview. Try another style or reset the demo to start over.",
     "name": "llm-cost-calculator",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/llm-cost-calculator",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Provider keys",
-    "desc": "A settings card for bring-your-own-key AI products. Each provider row shows its real mark, the masked key, a status and when the key was last used. You can reveal a key for five seconds, copy, rotate or remove it with undo. Adding or rotating a key opens an inline form that checks the format as you type, then tests the connection before saving.",
+    "desc": "Explore Provider keys in the live preview. Try another style or reset the demo to start over.",
     "name": "provider-keys",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/provider-keys",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Generation stats",
-    "desc": "A live stats strip for a streaming LLM response where time to first token, speed with a sparkline, output tokens and cost count up in tabular numerals beside the model's real mark, then settle and open into a latency and token cost breakdown.",
+    "desc": "Explore Generation stats in the live preview. Try another style or reset the demo to start over.",
     "name": "generation-stats",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/generation-stats",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "AI translate",
-    "desc": "A message card where picking a language streams the AI translation in place, sentence by sentence over the dimmed original, with a detected-language chip, a Show original toggle and a status line credited to the model's mark.",
+    "desc": "Explore AI translate in the live preview. Try another style or reset the demo to start over.",
     "name": "ai-translate",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/ai-translate",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "TL;DR toggle",
-    "desc": "An article card with a Full, Summary and Key points switch and a length slider. Switching streams an AI summary in place of the article as the card's height springs to fit, and each key point links back to the paragraph it came from, which gets scrolled to and highlighted.",
+    "desc": "Explore TL;DR toggle in the live preview. Try another style or reset the demo to start over.",
     "name": "tldr-toggle",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/tldr-toggle",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Connector setup",
-    "desc": "A \"Connect your tools\" card for an AI assistant. Each app connects inline: it redirects, authorizes and runs a first sync with a progress hairline, then lists the scopes it was granted and offers Disconnect with an inline confirm.",
+    "desc": "Explore Connector setup in the live preview. Try another style or reset the demo to start over.",
     "name": "connector-setup",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/connector-setup",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Smart form fill",
-    "desc": "A paste-to-fill form card where AI reads an email signature or messy notes and fills a contact field by field. Each value flashes in with a confidence dot, its source lights up in the pasted text, low-confidence guesses ask for review, and Undo puts the old values back.",
+    "desc": "Explore Smart form fill in the live preview. Try another style or reset the demo to start over.",
     "name": "smart-form-fill",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/smart-form-fill",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Enrich column",
-    "desc": "An AI enrichment column for a data table, where one prompt runs down every row and each cell shimmers while it works, then settles into a value with its source or a failure you can retry.",
+    "desc": "Explore Enrich column in the live preview. Try another style or reset the demo to start over.",
     "name": "enrich-column",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/enrich-column",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Ticket router",
-    "desc": "A support ticket router where messages from Gmail, Intercom, Slack and Zendesk come in one at a time. An AI classifier labels each one with intent, sentiment and confidence, and the ticket moves into a team lane with an assignee. Low confidence tickets wait in a review lane, and one click there routes them to the suggested team.",
+    "desc": "Explore Ticket router in the live preview. Try another style or reset the demo to start over.",
     "name": "ticket-router",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/ticket-router",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Ask your data",
-    "desc": "A natural language to chart card: you ask a question, PostgreSQL streams into a collapsible, syntax highlighted panel, the query runs with a rolling row count, and the answer builds as stacked bars, lines or a table, with a one line insight streamed in underneath.",
+    "desc": "Explore Ask your data in the live preview. Try another style or reset the demo to start over.",
     "name": "ask-your-data",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/ask-your-data",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Agent cursor",
-    "desc": "A live document where Claude edits like a collaborator. Its labeled cursor comes out of its avatar, selects a paragraph and streams in a rewrite, adds a heading and fixes a typo, while a teammate's cursor reads along. Changes stay tinted until someone accepts or undoes them from a floating review bar.",
+    "desc": "Explore Agent cursor in the live preview. Try another style or reset the demo to start over.",
     "name": "agent-cursor",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/agent-cursor",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Provider status",
-    "desc": "A status card for the AI providers your product depends on. Each row shows the provider's real mark, its health as an icon and label, p50 latency and a 30-day uptime bar with a tooltip for each day. An incident row expands into its timeline of updates, and the card checks again on a visible countdown.",
+    "desc": "Explore Provider status in the live preview. Try another style or reset the demo to start over.",
     "name": "provider-status",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/provider-status",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Training run",
-    "desc": "A fine-tuning job card where a live train and validation loss curve draws across a fixed step axis that doubles as the epoch progress bar. It shows the learning rate, elapsed time, ETA and the latest evals and checkpoints, has Pause and Cancel while it runs, and ends in results with a Deploy button.",
+    "desc": "Explore Training run in the live preview. Try another style or reset the demo to start over.",
     "name": "training-run",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/training-run",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "AI command",
-    "desc": "A Cmd+K command palette with an AI mode. Search pages and actions, or press Tab to ask a question: the answer streams inside the palette with numbered sources, and the next steps it suggests, like filing a Linear issue or opening a Notion doc, run straight from the list.",
+    "desc": "Explore AI command in the live preview. Try another style or reset the demo to start over.",
     "name": "ai-command",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/ai-command",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Starter prompts",
-    "desc": "A greeting and a grid of starter cards for the empty state of an AI app. The cards are grouped into Write, Code, Analyze and Plan tabs, and a shuffle swaps them with a short staggered crossfade. Picking a card fills the composer, and cards that use a connected app show its mark (Gmail, GitHub, Notion, Linear, Google Calendar).",
+    "desc": "Explore Starter prompts in the live preview. Try another style or reset the demo to start over.",
     "name": "starter-prompts",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/starter-prompts",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "AI mascot",
-    "desc": "A small assistant character, a soft pebble with pill eyes and a companion dot, that shows what the AI is doing. It breathes and glances when idle, leans in to listen, looks up while the dot orbits its head, reads along the line it writes, squints with a sparkle when done and shakes once with worried brows on an error.",
+    "desc": "Explore AI mascot in the live preview. Try another style or reset the demo to start over.",
     "name": "ai-mascot",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/ai-mascot",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Image reveal",
-    "desc": "An image generation canvas where a soft, blurred preview made from the image's own colors sharpens top to bottom behind a soft-edged band. It works the way ChatGPT, Midjourney and Gemini show images forming, with fine film grain, a translucent progress pill and calm queued and error states.",
+    "desc": "Explore Image reveal in the live preview. Try another style or reset the demo to start over.",
     "name": "image-reveal",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/image-reveal",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "AI spark",
-    "desc": "A brand-quality animated spark mark. Four tapered rays and four lighter diagonals breathe at rest, ripple while thinking, pulse like a heartbeat while writing, then gather and settle when done. Every status change blends from the pose the mark is already in.",
+    "desc": "Explore AI spark in the live preview. Try another style or reset the demo to start over.",
     "name": "ai-spark",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/ai-spark",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Pixel mascot",
-    "desc": "A pixel-art robot that shows what an AI assistant is doing. It idles, thinks, types, celebrates and errors in frame-stepped sprite animations, and stays crisp at every integer size from 24px to 192px.",
+    "desc": "Explore Pixel mascot in the live preview. Try another style or reset the demo to start over.",
     "name": "pixel-mascot",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/pixel-mascot",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Ghost mascot",
-    "desc": "A floating ghost mascot whose soft sheet ripples at the hem while it hovers. It blinks when idle, turns toward you to listen, fades a little translucent while thinking, draws a tiny pen line while writing, smiles with a sparkle when done and wobbles once on an error.",
+    "desc": "Explore Ghost mascot in the live preview. Try another style or reset the demo to start over.",
     "name": "ghost-mascot",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/ghost-mascot",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Cube mascot",
-    "desc": "An isometric cube mascot where three shaded faces and a painted-on face show what the assistant is doing. It turns a quarter turn in eased steps while thinking, prints lines onto the floor while writing, settles with a sparkle when done, and shakes once on error.",
+    "desc": "Explore Cube mascot in the live preview. Try another style or reset the demo to start over.",
     "name": "cube-mascot",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/cube-mascot",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Tone tuner",
-    "desc": "A brand voice card where two sliders (formality and detail) and Friendly, Confident and Empathetic chips rewrite a customer reply. Each changed sentence crossfades in place, new words can be highlighted against the original, and Copy takes the current version.",
+    "desc": "Explore Tone tuner in the live preview. Try another style or reset the demo to start over.",
     "name": "tone-tuner",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/tone-tuner",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Upgrade prompt",
-    "desc": "An upgrade nudge for the moment someone hits a limit. It shows a usage meter at 50 of 50 AI credits, a rolling price with a monthly and yearly toggle, three concrete unlocks with real model marks, and Upgrade or Maybe later. Upgrading leads into a success state with the new limits, and the card never changes size between states.",
+    "desc": "Explore Upgrade prompt in the live preview. Try another style or reset the demo to start over.",
     "name": "upgrade-prompt",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/upgrade-prompt",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Referral card",
-    "desc": "A give-and-get referral card where people copy or share their invite link, invite friends by email as chips, and watch invites move from invited to signed up to earned, with the credit total counting up and a milestone reward unlocking.",
+    "desc": "Explore Referral card in the live preview. Try another style or reset the demo to start over.",
     "name": "referral-card",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/referral-card",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Trial banner",
-    "desc": "A trial status banner where a ring counts down the days left, the copy names what the workspace loses, and the upgrade path is one click away. It comes as a slim banner, a sidebar card or a header pill. It shifts to a warning tone in the last days, has expired and upgraded states, and folds into the pill when dismissed or snoozed.",
+    "desc": "Explore Trial banner in the live preview. Try another style or reset the demo to start over.",
     "name": "trial-banner",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/trial-banner",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Team switcher",
-    "desc": "A workspace switcher like Linear, Vercel or Slack. The trigger shows the current workspace's logo and plan. The menu has search, your role in each workspace and a Cmd+1 to 9 shortcut for each, and lets you create or join a workspace inline. A highlight glides between rows, and switching crossfades the trigger through a short loading state.",
+    "desc": "Explore Team switcher in the live preview. Try another style or reset the demo to start over.",
     "name": "team-switcher",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/team-switcher",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Live visitors",
-    "desc": "A realtime visitors card where the live count rolls digit by digit, new arrivals ping in on a dotted world map, the top pages reorder with bars, and signups and upgrades tick in with country flags.",
+    "desc": "Explore Live visitors in the live preview. Try another style or reset the demo to start over.",
     "name": "live-visitors",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/live-visitors",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Social proof toast",
-    "desc": "A stack of social proof notifications for landing and pricing pages, where recent trials, upgrades and verified purchases from people and companies arrive every few seconds. The stack pauses and fans out on hover, and visitors can dismiss any toast.",
+    "desc": "Explore Social proof toast in the live preview. Try another style or reset the demo to start over.",
     "name": "social-proof-toast",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/social-proof-toast",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Install snippet",
-    "desc": "A \"get started in 30 seconds\" card where framework tabs, three numbered steps and highlighted snippets take a developer from install to first event. Generate key wipes a fresh API key into the placeholder in place.",
+    "desc": "Explore Install snippet in the live preview. Try another style or reset the demo to start over.",
     "name": "install-snippet",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/install-snippet",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Data flow",
-    "desc": "Data flow illustration. Sources (app, database, events) are on the left, a processing core with a live count sits in the middle, and destinations (warehouse, dashboard, alerts) are on the right. Records leave as hollow dots and travel curved paths. In the core they turn into solid accent squares, then fan out to each destination; alerts receives about every third record.",
+    "desc": "Explore Data flow in the live preview. Try another style or reset the demo to start over.",
     "name": "data-flow",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/data-flow",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Payment flow",
-    "desc": "A card tap goes to a processor, then the network, then the bank and back with authorization, then settlement; each hop lights up with a status label and the amount travels as a chip.",
+    "desc": "Explore Payment flow in the live preview. Try another style or reset the demo to start over.",
     "name": "payment-flow",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/payment-flow",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "DNS resolution",
-    "desc": "A browser asks for a domain and the query hops from the resolver to a root server, the TLD server and the authoritative nameserver, each pointing to the next, until an IP address comes back and the page connects. The resolver keeps the answer with a TTL ring that drains, and a second lookup is answered straight from that cache in one short hop.",
+    "desc": "Explore DNS resolution in the live preview. Try another style or reset the demo to start over.",
     "name": "dns-resolution",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/dns-resolution",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Model training",
-    "desc": "Training data batches feed a small neural net diagram whose connections strengthen, a loss curve descends beside it, and an evaluation check turns green at the end.",
+    "desc": "Explore Model training in the live preview. Try another style or reset the demo to start over.",
     "name": "model-training",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/model-training",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Observability trace",
-    "desc": "A distributed trace waterfall builds itself span by span as a playhead sweeps the trace. A slow span is highlighted with its duration, an error span shows a badge, and the linked services light up in a small service map beside it.",
+    "desc": "Explore Observability trace in the live preview. Try another style or reset the demo to start over.",
     "name": "observability-trace",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/observability-trace",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Multi-region failover",
-    "desc": "Animated multi-region failover on a 2.5D stage: users stream requests through a global load balancer to two regions; the primary degrades, fails three health checks, traffic shifts smoothly to the healthy region, then it recovers, passes three checks and traffic ramps back to an even split.",
+    "desc": "Explore Multi-region failover in the live preview. Try another style or reset the demo to start over.",
     "name": "multi-region-failover",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/multi-region-failover",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Vector search",
-    "desc": "Documents drop onto a tilted embedding plane and fold into points that cluster by topic; the index links neighbours, a query is typed, embedded and lowered onto the plane, a signal hops along the graph toward it, and a widening ring lights the nearest documents with connecting lines, similarity scores and a ranked list.",
+    "desc": "Explore Vector search in the live preview. Try another style or reset the demo to start over.",
     "name": "vector-search",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/vector-search",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Branch graph",
-    "desc": "A git commit graph where branches draw in as colored lanes, merge commits join lines, a rebase lifts commits and replays them onto main, a squash folds them into one, and hovering a commit shows its message, author and diff stats.",
+    "desc": "Explore Branch graph in the live preview. Try another style or reset the demo to start over.",
     "name": "branch-graph",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/branch-graph",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Agent loop",
-    "desc": "An illustration of the agent loop: gather context, take action, verify, repeat, with a bright head circling three stations around the model.",
+    "desc": "Explore Agent loop in the live preview. Try another style or reset the demo to start over.",
     "name": "agent-loop",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/agent-loop",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Mixture of experts",
-    "desc": "An illustration of mixture of experts routing: each token is scored by a router, travels to its top experts, and their outputs merge into the token's result.",
+    "desc": "Explore Mixture of experts in the live preview. Try another style or reset the demo to start over.",
     "name": "mixture-of-experts",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/mixture-of-experts",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Speculative decoding",
-    "desc": "An illustration of speculative decoding: a fast draft model guesses a few tokens, the target model checks them in one pass, and accepted guesses join the answer.",
+    "desc": "Explore Speculative decoding in the live preview. Try another style or reset the demo to start over.",
     "name": "speculative-decoding",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/speculative-decoding",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Prompt cache",
-    "desc": "An animated explainer for prompt caching: the shared prefix of each request is cached once, later requests read it back, and the cost and time saved add up.",
+    "desc": "Explore Prompt cache in the live preview. Try another style or reset the demo to start over.",
     "name": "prompt-cache",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/prompt-cache",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Reasoning tree",
-    "desc": "An illustration of tree search over thoughts: candidates are scored, weak branches fade, the best expand, and the winning path from question to answer draws in.",
+    "desc": "Explore Reasoning tree in the live preview. Try another style or reset the demo to start over.",
     "name": "reasoning-tree",
     "category": "Special",
     "section": "Components",
     "local": false,
     "path": "/components/reasoning-tree",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Release readiness",
-    "desc": "A launch checklist that keeps prerequisites, progress, and the final action together.",
+    "desc": "Explore Release readiness in the live preview. Try another style or reset the demo to start over.",
     "name": "release-readiness",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/release-readiness",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Sign up form",
@@ -2613,13 +2760,14 @@
   },
   {
     "title": "Wallet card",
-    "desc": "A compact account view with balance, recent activity, and focused money actions.",
+    "desc": "Explore Wallet card in the live preview. Try another style or reset the demo to start over.",
     "name": "wallet-card",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/wallet-card",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Logo marquee",
@@ -2641,23 +2789,25 @@
   },
   {
     "title": "Availability picker",
-    "desc": "Find a meeting time across people and see the choice come together.",
+    "desc": "Explore Availability picker in the live preview. Try another style or reset the demo to start over.",
     "name": "availability-picker",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/availability-picker",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Media player",
-    "desc": "An audio player with a living playlist and complete playback controls.",
+    "desc": "Explore Media player in the live preview. Try another style or reset the demo to start over.",
     "name": "media-player",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/media-player",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Command palette",
@@ -2679,13 +2829,14 @@
   },
   {
     "title": "Selection toolbar",
-    "desc": "A contextual batch action surface that appears when items are selected.",
+    "desc": "Explore Selection toolbar in the live preview. Try another style or reset the demo to start over.",
     "name": "selection-toolbar",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/selection-toolbar",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "File upload",
@@ -2707,33 +2858,36 @@
   },
   {
     "title": "Multi-step form",
-    "desc": "A guided form that presents one decision at a time and preserves progress.",
+    "desc": "Explore Multi-step form in the live preview. Try another style or reset the demo to start over.",
     "name": "multi-step-form",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/multi-step-form",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Team showcase",
-    "desc": "An image led team introduction with profiles that open in place.",
+    "desc": "Explore Team showcase in the live preview. Try another style or reset the demo to start over.",
     "name": "team-showcase",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/team-showcase",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Studio perspectives",
-    "desc": "Portrait led editorial stories with a focused reading state.",
+    "desc": "Explore Studio perspectives in the live preview. Try another style or reset the demo to start over.",
     "name": "testimonial-stage",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/testimonial-stage",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Changelog feed",
@@ -2746,33 +2900,36 @@
   },
   {
     "title": "Usage pricing",
-    "desc": "A pricing calculator that finds your plan as you drag seats and traffic.",
+    "desc": "Explore Usage pricing in the live preview. Try another style or reset the demo to start over.",
     "name": "usage-pricing",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/usage-pricing",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Delivery tracker",
-    "desc": "A live order tracker whose marker glides between stops while the arrival time rolls.",
+    "desc": "Explore Delivery tracker in the live preview. Try another style or reset the demo to start over.",
     "name": "delivery-tracker",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/delivery-tracker",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "AI composer",
-    "desc": "The prompt box at the bottom of an AI app: files upload in place, / opens commands, @ inserts mentions, a model and effort menu sits in the toolbar, and the send button turns into a stop control ringed by the reply's progress.",
+    "desc": "Explore AI composer in the live preview. Try another style or reset the demo to start over.",
     "name": "ai-composer",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/ai-composer",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Sign in",
@@ -2785,103 +2942,109 @@
   },
   {
     "title": "Workspace sidebar",
-    "desc": "A product sidebar with a workspace switcher, live search, draggable favorites, and inline projects.",
+    "desc": "Explore Workspace sidebar in the live preview. Try another style or reset the demo to start over.",
     "name": "workspace-sidebar",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/workspace-sidebar",
-    "concept": true
+    "premium": true
   },
   {
     "title": "Settings page",
-    "desc": "Account settings with a gliding section nav and a save bar that morphs in as you edit.",
+    "desc": "Explore Settings page in the live preview. Try another style or reset the demo to start over.",
     "name": "settings-page",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/settings-page",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Sidebar rail",
-    "desc": "An app shell whose sidebar folds into an icon rail and slides in as a sheet on phones.",
+    "desc": "Explore Sidebar rail in the live preview. Try another style or reset the demo to start over.",
     "name": "sidebar-rail",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/sidebar-rail",
-    "concept": true
+    "premium": true
   },
   {
     "title": "Onboarding illustration",
-    "desc": "A compact onboarding card whose line illustration morphs from folder to files, team, and badge.",
+    "desc": "Explore Onboarding illustration in the live preview. Try another style or reset the demo to start over.",
     "name": "onboarding-illustration",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/onboarding-illustration",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Docs sidebar",
-    "desc": "A docs layout with a live filtering nav tree, version switcher, and a gliding on this page outline.",
+    "desc": "Explore Docs sidebar in the live preview. Try another style or reset the demo to start over.",
     "name": "docs-sidebar",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/docs-sidebar",
-    "concept": true
+    "premium": true
   },
   {
     "title": "Integrations",
-    "desc": "An integrations directory where Connect morphs to Connected and the filters recount as you go.",
+    "desc": "Explore Integrations in the live preview. Try another style or reset the demo to start over.",
     "name": "integrations",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/integrations",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Billing overview",
-    "desc": "A billing page where the plan card morphs into a picker and usage, invoices, and card follow.",
+    "desc": "Explore Billing overview in the live preview. Try another style or reset the demo to start over.",
     "name": "billing-overview",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/billing-overview",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "API keys",
-    "desc": "API key management where Create key unfolds into its form and each secret is shown once.",
+    "desc": "Explore API keys in the live preview. Try another style or reset the demo to start over.",
     "name": "api-keys",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/api-keys",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Inbox sidebar",
-    "desc": "A mail sidebar whose Compose button grows into a composer and whose folders take dropped mail.",
+    "desc": "Explore Inbox sidebar in the live preview. Try another style or reset the demo to start over.",
     "name": "inbox-sidebar",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/inbox-sidebar",
-    "concept": true
+    "premium": true
   },
   {
     "title": "Team members",
-    "desc": "A members list where typed emails turn into chips and fly into pending invites as seats roll.",
+    "desc": "Explore Team members in the live preview. Try another style or reset the demo to start over.",
     "name": "team-members",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/team-members",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Page header",
@@ -2894,23 +3057,25 @@
   },
   {
     "title": "Revenue explorer",
-    "desc": "A SaaS revenue chart you zoom with a brush while paths, axes and figures glide to the range.",
+    "desc": "Explore Revenue explorer in the live preview. Try another style or reset the demo to start over.",
     "name": "revenue-explorer",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/revenue-explorer",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Journey flow",
-    "desc": "A Sankey of user journeys whose flows morph by channel and trace a cohort on hover.",
+    "desc": "Explore Journey flow in the live preview. Try another style or reset the demo to start over.",
     "name": "journey-flow",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/journey-flow",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Empty states",
@@ -2932,253 +3097,276 @@
   },
   {
     "title": "Immersive login",
-    "desc": "A glass magic link card over dusk photography that folds its envelope shut once sent.",
+    "desc": "Explore Immersive login in the live preview. Try another style or reset the demo to start over.",
     "name": "login-immersive",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/login-immersive",
-    "concept": true
+    "premium": true
   },
   {
     "title": "Security settings",
-    "desc": "An account security page with guided two-factor setup, password change and active sessions.",
+    "desc": "Explore Security settings in the live preview. Try another style or reset the demo to start over.",
     "name": "security-settings",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/security-settings",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Cancel flow",
-    "desc": "A cancellation flow that answers each reason with a tailored offer and a calm hold-to-cancel.",
+    "desc": "Explore Cancel flow in the live preview. Try another style or reset the demo to start over.",
     "name": "cancel-flow",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/cancel-flow",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Login split",
-    "desc": "A full screen split login: an email-first form that morphs into a password step beside a photo.",
+    "desc": "Explore Login split in the live preview. Try another style or reset the demo to start over.",
     "name": "login-split",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/login-split",
-    "concept": true
+    "premium": true
   },
   {
     "title": "Cohort retention",
-    "desc": "A cohort retention triangle that morphs into retention curves and rewashes by segment.",
+    "desc": "Explore Cohort retention in the live preview. Try another style or reset the demo to start over.",
     "name": "cohort-retention",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/cohort-retention",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Support widget",
-    "desc": "An in-app help launcher that grows into live article search, reading, and a chat with your team.",
+    "desc": "Explore Support widget in the live preview. Try another style or reset the demo to start over.",
     "name": "support-widget",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/support-widget",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Uptime status",
-    "desc": "A status page with 90 day uptime bars, a morphing latency chart and an incident timeline.",
+    "desc": "Explore Uptime status in the live preview. Try another style or reset the demo to start over.",
     "name": "uptime-status",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/uptime-status",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Usage forecast",
-    "desc": "A billing period usage chart with a forecast cone and a draggable budget that dates the crossing.",
+    "desc": "Explore Usage forecast in the live preview. Try another style or reset the demo to start over.",
     "name": "usage-forecast",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/usage-forecast",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "MRR waterfall",
-    "desc": "An MRR bridge whose floating bars morph by period and open the accounts behind each move.",
+    "desc": "Explore MRR waterfall in the live preview. Try another style or reset the demo to start over.",
     "name": "mrr-waterfall",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/mrr-waterfall",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Webhooks",
-    "desc": "A webhooks console with delivery history, a payload inspector and retries that roll the rate.",
+    "desc": "Explore Webhooks in the live preview. Try another style or reset the demo to start over.",
     "name": "webhooks",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/webhooks",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Roles and permissions",
-    "desc": "A permissions matrix with group toggles that ripple, role duplication and a review bar.",
+    "desc": "Explore Roles and permissions in the live preview. Try another style or reset the demo to start over.",
     "name": "roles-permissions",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/roles-permissions",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Metric explorer",
-    "desc": "KPI cards that open into a scrubbable chart and morph between metrics and ranges.",
+    "desc": "Explore Metric explorer in the live preview. Try another style or reset the demo to start over.",
     "name": "metric-explorer",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/metric-explorer",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Activity terrain",
-    "desc": "A 3D terrain of hourly activity you can orbit, zoom, fly into and flatten into a heatmap.",
+    "desc": "Explore Activity terrain in the live preview. Try another style or reset the demo to start over.",
     "name": "activity-terrain",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/activity-terrain",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Revenue globe",
-    "desc": "A dotted globe where live payments arc home to headquarters, with a replayable day.",
+    "desc": "Explore Revenue globe in the live preview. Try another style or reset the demo to start over.",
     "name": "revenue-globe",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/revenue-globe",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Customer galaxy",
-    "desc": "2,400 accounts as a drifting galaxy that spirals into clusters by plan, region or health.",
+    "desc": "Explore Customer galaxy in the live preview. Try another style or reset the demo to start over.",
     "name": "customer-galaxy",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/customer-galaxy",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Semantic zoom",
-    "desc": "An infinite-zoom map of a company that reveals teams, projects, tasks and people as you fly in.",
+    "desc": "Explore Semantic zoom in the live preview. Try another style or reset the demo to start over.",
     "name": "semantic-zoom",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/semantic-zoom",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Layout morph",
-    "desc": "A 24 card gallery that flies between grid, masonry, list, fan, carousel and a 3D helix.",
+    "desc": "Explore Layout morph in the live preview. Try another style or reset the demo to start over.",
     "name": "layout-morph",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/layout-morph",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Agent run",
-    "desc": "A single card that follows one AI coding agent through a task: steps stream in with the live one shimmering, tool calls open in place, and the agent stops on a two-file diff for you to approve or send back before it writes. When the run ends, the steps fold into one line and a result shows the files changed, the checks that passed and a pull request button.",
+    "desc": "Explore Agent run in the live preview. Try another style or reset the demo to start over.",
     "name": "agent-run",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/agent-run",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Scroll story",
-    "desc": "A feature section where scrolling the copy drives a pinned product view through each step.",
+    "desc": "Explore Scroll story in the live preview. Try another style or reset the demo to start over.",
     "name": "scroll-story",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/scroll-story",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Spotlight grid",
-    "desc": "A feature grid where light follows the pointer, cards play live demos, and a click morphs a card into its detail.",
+    "desc": "Explore Spotlight grid in the live preview. Try another style or reset the demo to start over.",
     "name": "spotlight-grid",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/spotlight-grid",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Invite people",
-    "desc": "Invite teammates with roles, bulk paste validation, a seat meter, and avatars that fly into a pending list.",
+    "desc": "Explore Invite people in the live preview. Try another style or reset the demo to start over.",
     "name": "invite-people",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/invite-people",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Cart drawer",
-    "desc": "Products fly into the cart, counts roll, and a drawer handles quantities, shipping progress, and checkout.",
+    "desc": "Explore Cart drawer in the live preview. Try another style or reset the demo to start over.",
     "name": "cart-drawer",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/cart-drawer",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Pricing calculator",
-    "desc": "A seat slider and billing toggle drive plan cards with rolling prices and a moving recommended badge.",
+    "desc": "Explore Pricing calculator in the live preview. Try another style or reset the demo to start over.",
     "name": "pricing-calculator",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/pricing-calculator",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "AI chat",
-    "desc": "A full-screen AI chat where answers stream in as markdown with folding reasoning, tool chips and cited sources. People can switch chats and models, edit or retry a message into versions, rate replies and stop a reply mid-stream.",
+    "desc": "Explore AI chat in the live preview. Try another style or reset the demo to start over.",
     "name": "ai-chat",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/ai-chat",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Checkout summary",
-    "desc": "An order summary with a promo code that becomes a chip, discount and tax lines, and pay button states.",
+    "desc": "Explore Checkout summary in the live preview. Try another style or reset the demo to start over.",
     "name": "checkout-summary",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/checkout-summary",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Site header",
@@ -3227,113 +3415,124 @@
   },
   {
     "title": "Settings command",
-    "desc": "Workspace settings where a search field grows into a palette that flies you to any setting.",
+    "desc": "Explore Settings command in the live preview. Try another style or reset the demo to start over.",
     "name": "settings-command",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/settings-command",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Live checkout",
-    "desc": "A subscription checkout whose summary recomputes as you edit, then glides to the centre and unfolds into a receipt.",
+    "desc": "Explore Live checkout in the live preview. Try another style or reset the demo to start over.",
     "name": "checkout-live",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/checkout-live",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Usage billing",
-    "desc": "A usage based billing dashboard with a projected spend line, meters against limits, alerts, and an upgrade that morphs into a confirm sheet.",
+    "desc": "Explore Usage billing in the live preview. Try another style or reset the demo to start over.",
     "name": "usage-billing",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/usage-billing",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Activity feed",
-    "desc": "A team activity feed grouped by day on a quiet avatar timeline, with a type filter, a live new updates button, expandable details, and a mark all read sweep.",
+    "desc": "Explore Activity feed in the live preview. Try another style or reset the demo to start over.",
     "name": "activity-feed",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/activity-feed",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "AI side panel",
-    "desc": "An assistant docked beside a page that reads it and edits it: ask about the page or a selected passage, review each edit as a word diff, and apply it with a tint sweep on the page and one-click undo.",
+    "desc": "Explore AI side panel in the live preview. Try another style or reset the demo to start over.",
     "name": "ai-side-panel",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/ai-side-panel",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Research run",
-    "desc": "Deep research that plans searches, reads sources with their marks, and streams a cited answer where every chip lights up the sentence it supports.",
+    "desc": "Explore Research run in the live preview. Try another style or reset the demo to start over.",
     "name": "research-run",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/research-run",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "AI inline edit",
-    "desc": "A document you edit with AI in place: ⌘K on a selection, watch the rewrite stream in as a diff, accept each change, and Tab through ghost text.",
+    "desc": "Explore AI inline edit in the live preview. Try another style or reset the demo to start over.",
     "name": "ai-inline-edit",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/ai-inline-edit",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Code review",
-    "desc": "A pull request review in one card: file tabs with viewed progress, a syntax tinted diff with a comment mark on every line, threads that fold away when resolved, suggestions that rewrite the diff in place, and an approve button that morphs into the approved state.",
+    "desc": "Explore Code review in the live preview. Try another style or reset the demo to start over.",
     "name": "code-review",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/code-review",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Import wizard",
-    "desc": "A CSV import that maps columns with confidence, highlights bad cells, rolls the issue counts down as you fix them, and imports in batches.",
+    "desc": "Explore Import wizard in the live preview. Try another style or reset the demo to start over.",
     "name": "import-wizard",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/import-wizard",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Offices map",
-    "desc": "A dotted world map shaded by daylight, with pulsing offices, local times, arcs between them and a card that glides from city to city.",
+    "desc": "Explore Offices map in the live preview. Try another style or reset the demo to start over.",
     "name": "offices-map",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/offices-map",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Zoom into UI",
-    "desc": "A scroll section that flies into a live product screen, from the whole dashboard down to one data point, with captions per level.",
+    "desc": "Explore Zoom into UI in the live preview. Try another style or reset the demo to start over.",
     "name": "zoom-into-ui",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/zoom-into-ui",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Blog grid",
@@ -3355,13 +3554,14 @@
   },
   {
     "title": "Feature bento",
-    "desc": "A six cell feature bento where small, real product UI acts each feature out on hover.",
+    "desc": "Explore Feature bento in the live preview. Try another style or reset the demo to start over.",
     "name": "feature-bento",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/feature-bento",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Stats band",
@@ -3392,563 +3592,619 @@
   },
   {
     "title": "Footer marquee",
-    "desc": "A footer with a giant wordmark marquee that speeds up and leans with scroll, scrubs and throws under a drag, and slows to a crawl on hover.",
+    "desc": "Explore Footer marquee in the live preview. Try another style or reset the demo to start over.",
     "name": "footer-marquee",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/footer-marquee",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Manifesto scroll",
-    "desc": "A manifesto in large type whose words slide into place and light up as you scroll, lock sentence by sentence, and end with a signature that draws itself.",
+    "desc": "Explore Manifesto scroll in the live preview. Try another style or reset the demo to start over.",
     "name": "manifesto-scroll",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/manifesto-scroll",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Feedback board",
-    "desc": "A feature request board with a submit form that finds similar requests, upvotes, top and new sorting, status filters, and comments.",
+    "desc": "Explore Feedback board in the live preview. Try another style or reset the demo to start over.",
     "name": "feedback-board",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/feedback-board",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Profile page",
-    "desc": "A user profile with cover, bio, stats, activity and project tabs, and an edit sheet that writes back into the page.",
+    "desc": "Explore Profile page in the live preview. Try another style or reset the demo to start over.",
     "name": "profile-page",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/profile-page",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Logo field",
-    "desc": "A customer logo wall in real brand colors that parts around the pointer, springs back, and opens a case study from any logo.",
+    "desc": "Explore Logo field in the live preview. Try another style or reset the demo to start over.",
     "name": "logo-field",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/logo-field",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Hero signup",
-    "desc": "A full screen waitlist hero on a soft, drifting mesh gradient: the email field validates as you type and its button grows into the confirmation with your place in line.",
+    "desc": "Explore Hero signup in the live preview. Try another style or reset the demo to start over.",
     "name": "hero-signup",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/hero-signup",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Aurora hero",
-    "desc": "A cinematic full screen hero where slow aurora light rises behind the headline and catches the rim of a glass product window, whose live triage list routes a new issue to its team as you watch.",
+    "desc": "Explore Aurora hero in the live preview. Try another style or reset the demo to start over.",
     "name": "hero-aurora",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/hero-aurora",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Pivot builder",
-    "desc": "A pivot table builder where you drag dimensions and measures into Rows, Columns, Values and Filters wells, with a live preview while you hover, per value aggregation, subtotals, a grand total, heat shading, collapsible row groups, swap and CSV export.",
+    "desc": "Explore Pivot builder in the live preview. Try another style or reset the demo to start over.",
     "name": "pivot-builder",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/pivot-builder",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Search results",
-    "desc": "A faceted workspace search page with suggestions, facet counts that follow the query, filter chips, mixed doc, person and file results with highlighted matches, a gliding keyboard cursor and a preview pane.",
+    "desc": "Explore Search results in the live preview. Try another style or reset the demo to start over.",
     "name": "search-results",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/search-results",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Notification preferences",
-    "desc": "A notification routing matrix of events by channel with column ripple toggles, per-row mute, autosave ticks with undo, a project overrides drawer, and a live preview of every enabled channel.",
+    "desc": "Explore Notification preferences in the live preview. Try another style or reset the demo to start over.",
     "name": "notification-preferences",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/notification-preferences",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Environment variables",
-    "desc": "An environment variables and secrets manager with masked values, per-environment scope toggles, .env paste import with duplicate and invalid key warnings, write-only sensitive values, an environment diff by fingerprint, and a redeploy banner.",
+    "desc": "Explore Environment variables in the live preview. Try another style or reset the demo to start over.",
     "name": "env-variables",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/env-variables",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Budget variance",
-    "desc": "Budget against actual operating spend by department as aligned bullet charts, with favorable and unfavorable variance, a month, quarter and year to date switch that springs every bar, in-place drill-down into budget lines, and a total row.",
+    "desc": "Explore Budget variance in the live preview. Try another style or reset the demo to start over.",
     "name": "budget-variance",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/budget-variance",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Choropleth explorer",
-    "desc": "A filled-region map that shades every state or region by revenue, growth or penetration on a stepped scale, with a country switch (United States, Canada, Brazil, United Kingdom, France, Germany, Italy, Australia), a hoverable legend, a synced ranked list and a camera zoom into local detail.",
+    "desc": "Explore Choropleth explorer in the live preview. Try another style or reset the demo to start over.",
     "name": "choropleth-explorer",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/choropleth-explorer",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Small multiples",
-    "desc": "A trellis of small line charts that reads as one chart, with a synced crosshair, a shared or independent y scale that springs the axes, sorting with a FLIP reorder, a ghost of the overall total behind every panel and dimming for flat trends.",
+    "desc": "Explore Small multiples in the live preview. Try another style or reset the demo to start over.",
     "name": "small-multiples",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/small-multiples",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Connected scatter",
-    "desc": "A connected scatterplot of monthly CAC against LTV where the path draws itself in, a scrubber moves a head along the curve, and a channel switch morphs the path against a shaded 3x target line.",
+    "desc": "Explore Connected scatter in the live preview. Try another style or reset the demo to start over.",
     "name": "connected-scatter",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/connected-scatter",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Horizon chart",
-    "desc": "A horizon chart that stacks fourteen daily series as compact folded rows, with a synced crosshair, a sort by name, peak or latest, a band count setting that folds every row on one spring, and a legend that explains how to read the bands.",
+    "desc": "Explore Horizon chart in the live preview. Try another style or reset the demo to start over.",
     "name": "horizon-chart",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/horizon-chart",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Line replay",
-    "desc": "A time replay line chart that draws a day of traffic with a moving playhead, a value label on the tip, a scrubber, speed control and key moments annotated as the playhead passes them.",
+    "desc": "Explore Line replay in the live preview. Try another style or reset the demo to start over.",
     "name": "line-replay",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/line-replay",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Exploded view",
-    "desc": "A scroll driven exploded view where a live phone screen built from five CSS 3D layers lies back, separates in depth with labels that follow each layer, takes each layer into focus, and then reassembles.",
+    "desc": "Explore Exploded view in the live preview. Try another style or reset the demo to start over.",
     "name": "exploded-view",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/exploded-view",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Seat map",
-    "desc": "An event seat picker with a curved concert hall map, price tiers, zoom and pan, sold, held and wheelchair seats, and a live summary with fees and a hold countdown.",
+    "desc": "Explore Seat map in the live preview. Try another style or reset the demo to start over.",
     "name": "seat-map",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/seat-map",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "AI answer",
-    "desc": "One AI answer set like a clean article: it thinks, shows its sources as small cards with colored marks, and streams a formatted answer where every citation lights the sentence it supports. Copy, regenerate with options, rate, share, page through versions and ask a related question in place.",
+    "desc": "Explore AI answer in the live preview. Try another style or reset the demo to start over.",
     "name": "ai-answer",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/ai-answer",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Model picker",
-    "desc": "A model picker in one quiet pill: open it to choose from featured models with a one line note each, set the reasoning effort, or browse every other model by provider, and the pill swaps to your choice in place.",
+    "desc": "Explore Model picker in the live preview. Try another style or reset the demo to start over.",
     "name": "model-picker",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/model-picker",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Model arena",
-    "desc": "A blind side by side model comparison in one card: send one prompt to two models, watch both answers stream at the same pace, vote for the better one, then reveal which model wrote each.",
+    "desc": "Explore Model arena in the live preview. Try another style or reset the demo to start over.",
     "name": "model-arena",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/model-arena",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Prompt studio",
-    "desc": "One card for editing, testing and shipping a prompt template: variables as chips with sample values, a test run against the chosen model, and versions you can compare and promote to production.",
+    "desc": "Explore Prompt studio in the live preview. Try another style or reset the demo to start over.",
     "name": "prompt-studio",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/prompt-studio",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Document extraction",
-    "desc": "Turns a document into typed data with a model and shows where every value came from: fields fill in as the page is read, and hovering a value lights its source on the PDF.",
+    "desc": "Explore Document extraction in the live preview. Try another style or reset the demo to start over.",
     "name": "document-extract",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/document-extract",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Agent memory",
-    "desc": "One card for what an assistant remembers about you: filter and search memories, edit or forget one in place, and turn saved memories and chat history on or off.",
+    "desc": "Explore Agent memory in the live preview. Try another style or reset the demo to start over.",
     "name": "agent-memory",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/agent-memory",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Agent tasks",
-    "desc": "A home for background coding agents: start a task on a repository and branch, watch each card move from queued to running to ready for review, and open a pull request from the result.",
+    "desc": "Explore Agent tasks in the live preview. Try another style or reset the demo to start over.",
     "name": "agent-tasks",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/agent-tasks",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Agent approvals",
-    "desc": "One approval card for agents: the waiting tool call reads like a permission prompt with the tool's mark, the agent's reason and its arguments, and you approve, deny or allow it from now on.",
+    "desc": "Explore Agent approvals in the live preview. Try another style or reset the demo to start over.",
     "name": "agent-approvals",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/agent-approvals",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Agent routines",
-    "desc": "Scheduled agents in one card: each routine reads as a sentence with its schedule, next run countdown, connectors and destination, and opens smoothly to edit or run it now.",
+    "desc": "Explore Agent routines in the live preview. Try another style or reset the demo to start over.",
     "name": "agent-routines",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/agent-routines",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Agent orchestrator",
-    "desc": "A lead agent splits a goal into a plan, fans the subtasks out to parallel worker lanes and merges what comes back, with each lane's model, progress and result in view.",
+    "desc": "Explore Agent orchestrator in the live preview. Try another style or reset the demo to start over.",
     "name": "agent-orchestrator",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/agent-orchestrator",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "MCP servers",
-    "desc": "Manage the MCP servers that give an agent its tools: see what the enabled tools cost in context, connect or pause a server, and switch single tools on or off.",
+    "desc": "Explore MCP servers in the live preview. Try another style or reset the demo to start over.",
     "name": "mcp-servers",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/mcp-servers",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Knowledge base",
-    "desc": "A retrieval knowledge base in one card: add sources and watch them parse, chunk, embed and index, then test a question and see which chunks come back and why.",
+    "desc": "Explore Knowledge base in the live preview. Try another style or reset the demo to start over.",
     "name": "knowledge-base",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/knowledge-base",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Eval suite",
-    "desc": "Run an evaluation suite on a new version of an LLM feature against its baseline: results stream in case by case, and regressions and fixes are called out with the cases behind them.",
+    "desc": "Explore Eval suite in the live preview. Try another style or reset the demo to start over.",
     "name": "eval-suite",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/eval-suite",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Agent builder",
-    "desc": "A card for setting up an AI agent: an inline editable name, a model picker, instructions, tool toggles with real app marks, and knowledge files with upload progress. A Configure / Test switch opens a compact chat that answers with the tools you turned on, and Publish ships the setup with a saved or unsaved state.",
+    "desc": "Explore Agent builder in the live preview. Try another style or reset the demo to start over.",
     "name": "agent-builder",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/agent-builder",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "AI insight card",
-    "desc": "A KPI card that explains itself. Explain streams a short reason for the change and ranks three drivers with contribution bars. A numbered annotation lights up on the sparkline as each driver is read, and follow-up chips ask the next question in place.",
+    "desc": "Explore AI insight card in the live preview. Try another style or reset the demo to start over.",
     "name": "ai-insight-card",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/ai-insight-card",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Catch up",
-    "desc": "A catch me up digest for when you return, where one button reads Slack, Linear, GitHub and Gmail for the range you pick and streams back a short ranked summary: Needs you, Decisions made, Shipped and FYI. Each item is one sentence with its source mark, people and a jump link, and marking items as read clears them with a smooth collapse.",
+    "desc": "Explore Catch up in the live preview. Try another style or reset the demo to start over.",
     "name": "catch-up",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/catch-up",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Agent gallery",
-    "desc": "A marketplace card of AI agent templates where you filter by team, search by agent or app, preview a sample run and install an agent inline: choose a workspace, grant access app by app, and the card confirms with a check.",
+    "desc": "Explore Agent gallery in the live preview. Try another style or reset the demo to start over.",
     "name": "agent-gallery",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/agent-gallery",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "AI feature launch",
-    "desc": "An in-product launch card for an AI feature. A looping mini demo plays above a three-step tour (inline rewrite, thread summary, ask your workspace), with benefit rows, an admin-gated \"Enable for my workspace\" switch, and Try it now and Learn more actions.",
+    "desc": "Explore AI feature launch in the live preview. Try another style or reset the demo to start over.",
     "name": "ai-feature-launch",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/ai-feature-launch",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "AI search bar",
-    "desc": "A search card for an app or docs, where typing lists grouped results right away (Docs, Customers, Issues) and pressing Tab streams a short AI answer on top. The answer's numbered citations point to the results below it.",
+    "desc": "Explore AI search bar in the live preview. Try another style or reset the demo to start over.",
     "name": "ai-search-bar",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/ai-search-bar",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "AI setup wizard",
-    "desc": "A three-step setup card for turning on an AI feature. You connect Notion, Google Drive, Confluence or Zendesk and watch each one sync. Then you pick the model, tone and guardrails, and ask a test question whose answer streams with numbered citations before you go live.",
+    "desc": "Explore AI setup wizard in the live preview. Try another style or reset the demo to start over.",
     "name": "ai-setup-wizard",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/ai-setup-wizard",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Smart scheduler",
-    "desc": "A scheduling card where one sentence like \"Find 30 min with Maya and Leo next week, mornings\" is read into chips. The three best slots are then ranked across everyone's Google Calendar and Outlook calendars, with an availability strip per person and conflicts called out. Picking a slot opens a draft invite with a Google Meet link, ready to send.",
+    "desc": "Explore Smart scheduler in the live preview. Try another style or reset the demo to start over.",
     "name": "smart-scheduler",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/smart-scheduler",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Task breakdown",
-    "desc": "A goal input where AI breaks one sentence into a plan: tasks stream in with estimates, owners and dependencies, and a live timeline shows whether the deadline holds. Reorder, edit or regenerate any task, then send the plan to Linear or Jira with progress for each issue and links.",
+    "desc": "Explore Task breakdown in the live preview. Try another style or reset the demo to start over.",
     "name": "task-breakdown",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/task-breakdown",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Call insights",
-    "desc": "A sales call insights card where talk time, flagged pricing, competitor and objection moments, an AI summary and owned next steps sit in one view. Selecting a moment plays its quote, and checking off next steps lowers the deal risk.",
+    "desc": "Explore Call insights in the live preview. Try another style or reset the demo to start over.",
     "name": "call-insights",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/call-insights",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Lead scoring",
-    "desc": "A lead scoring card where inbound B2B leads are ranked by an AI fit score, each with a score ring and a one-line reason. Open a lead to see its signals and score breakdown, then push it to HubSpot or Salesforce.",
+    "desc": "Explore Lead scoring in the live preview. Try another style or reset the demo to start over.",
     "name": "lead-scoring",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/lead-scoring",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Domain verify",
-    "desc": "A custom domain setup card where customers add a domain and copy the DNS records. A live checker then polls resolvers, marks each record valid, not found or misconfigured with a one-line fix, and finishes with the domain verified and the SSL certificate issued.",
+    "desc": "Explore Domain verify in the live preview. Try another style or reset the demo to start over.",
     "name": "domain-verify",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/domain-verify",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Two-factor setup",
-    "desc": "A two-factor setup card where you scan a real, working authenticator QR code, type the 6-digit code into slots that move to the next box on their own, and save your backup codes before it turns on. Every step shares one fixed-size card, so it moves between steps with a short slide and never changes size.",
+    "desc": "Explore Two-factor setup in the live preview. Try another style or reset the demo to start over.",
     "name": "two-factor-setup",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/two-factor-setup",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Onboarding survey",
-    "desc": "A post-signup onboarding survey where each question gets its own step of large option cards, picked with keys 1 to 4 and Enter. A short personalization checklist then ticks off and lands on an editable \"You're all set\" summary.",
+    "desc": "Explore Onboarding survey in the live preview. Try another style or reset the demo to start over.",
     "name": "onboarding-survey",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/onboarding-survey",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Webhook tester",
-    "desc": "A developer webhook tester where you pick an event, edit its JSON payload and send a signed test event. You watch it go from signed to sent to 200 OK in 184 ms, then read the response body, headers and exact request, and retry failed deliveries from a recent list.",
+    "desc": "Explore Webhook tester in the live preview. Try another style or reset the demo to start over.",
     "name": "webhook-tester",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/webhook-tester",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Seat manager",
-    "desc": "A team seats and billing card where avatars and a seat meter show members, invites and open seats against what you pay for, a stepper rolls the prorated charge for today and the new monthly total live, and changes go through a confirm step before anyone is charged. Pending invites can be resent or revoked with undo, and when every seat is taken the card says so and offers to add one.",
+    "desc": "Explore Seat manager in the live preview. Try another style or reset the demo to start over.",
     "name": "seat-manager",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/seat-manager",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Account health",
-    "desc": "A customer success card where a health score gauge, a renewal countdown and five sourced signals with sparklines lead into an AI risk summary and one recommended next step, like scheduling a QBR before usage slips further.",
+    "desc": "Explore Account health in the live preview. Try another style or reset the demo to start over.",
     "name": "account-health",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/account-health",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Magic link",
-    "desc": "A passwordless sign in card where an email with inline validation and typo fixes sends a magic link, and the card crossfades in place to a check your inbox step with a sealing envelope, Gmail and Outlook shortcuts and a resend countdown. Google and GitHub sign in sit above, with their real marks.",
+    "desc": "Explore Magic link in the live preview. Try another style or reset the demo to start over.",
     "name": "magic-link",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/magic-link",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Feature voting",
-    "desc": "A public feature request board where votes roll digit by digit and the button fills with the accent. Top, New and Trending reorder the rows with one smooth move. A built-in composer suggests similar requests as you type, so people vote instead of posting duplicates.",
+    "desc": "Explore Feature voting in the live preview. Try another style or reset the demo to start over.",
     "name": "feature-voting",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/feature-voting",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Credit top-up",
-    "desc": "A card for buying AI credits. It shows the balance with a 14 day usage chart and how many days are left, three preset packs with bonus badges, a custom amount slider with a live price, auto top-up with a threshold and the saved Visa or Mastercard. When you buy, the new balance rolls in like an odometer.",
+    "desc": "Explore Credit top-up in the live preview. Try another style or reset the demo to start over.",
     "name": "credit-topup",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/credit-topup",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Goal tracker",
-    "desc": "A team goals card where objectives open into key results with owners, confidence and progress bars. A weekly check-in updates a value, confidence and note in place, fills the bar and recalculates the objective, and a quarter selector steps from last quarter's final scores to next quarter's planning.",
+    "desc": "Explore Goal tracker in the live preview. Try another style or reset the demo to start over.",
     "name": "goal-tracker",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/goal-tracker",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Spend alert",
-    "desc": "A budget and spend alert card where the threshold is set right on the live spend bar, with forecast, Email, Slack and PagerDuty toggles, a hard stop and a live preview of the Slack message the alert will post.",
+    "desc": "Explore Spend alert in the live preview. Try another style or reset the demo to start over.",
     "name": "spend-alert",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/spend-alert",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Turntable viewer",
-    "desc": "A product card for a glass speaker on a machined aluminium base. Drag, swipe or use the arrow keys to turn a 48-frame Blender turntable that blends between views, with a live side and angle readout; switching between frosted, clear and smoked glass swaps the whole sequence at the same angle with one crossfade.",
+    "desc": "Explore Turntable viewer in the live preview. Try another style or reset the demo to start over.",
     "name": "turntable-viewer",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/turntable-viewer",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Glass split sign in",
-    "desc": "A split sign in card with a high quality Cycles render of fanned clear glass panes over soft blue-violet, coral and amber fields, a testimonial and a complete email, password and provider form.",
+    "desc": "Explore Glass split sign in in the live preview. Try another style or reset the demo to start over.",
     "name": "glass-split-signin",
     "category": "Blocks",
     "section": "Blocks",
     "local": false,
     "path": "/components/blocks/glass-split-signin",
-    "concept": true
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Team directory",
@@ -3958,7 +4214,8 @@
     "section": "Screens",
     "local": true,
     "path": "/components/screens/team-directory",
-    "screen": true
+    "screen": true,
+    "pro": true
   },
   {
     "title": "Project board",
@@ -3968,7 +4225,8 @@
     "section": "Screens",
     "local": true,
     "path": "/components/screens/project-board",
-    "screen": true
+    "screen": true,
+    "pro": true
   },
   {
     "title": "Invoice studio",
@@ -3978,7 +4236,8 @@
     "section": "Screens",
     "local": true,
     "path": "/components/screens/invoice-studio",
-    "screen": true
+    "screen": true,
+    "pro": true
   },
   {
     "title": "Metrics dashboard",
@@ -3988,7 +4247,8 @@
     "section": "Screens",
     "local": true,
     "path": "/components/screens/metrics-dashboard",
-    "screen": true
+    "screen": true,
+    "pro": true
   },
   {
     "title": "Support conversation",
@@ -3998,7 +4258,8 @@
     "section": "Screens",
     "local": true,
     "path": "/components/screens/support-conversation",
-    "screen": true
+    "screen": true,
+    "pro": true
   },
   {
     "title": "Inbox triage",
@@ -4008,7 +4269,8 @@
     "section": "Screens",
     "local": true,
     "path": "/components/screens/inbox-triage",
-    "screen": true
+    "screen": true,
+    "pro": true
   },
   {
     "title": "Week calendar",
@@ -4018,7 +4280,8 @@
     "section": "Screens",
     "local": true,
     "path": "/components/screens/week-calendar",
-    "screen": true
+    "screen": true,
+    "pro": true
   },
   {
     "title": "Gantt timeline",
@@ -4028,7 +4291,8 @@
     "section": "Screens",
     "local": true,
     "path": "/components/screens/gantt-timeline",
-    "screen": true
+    "screen": true,
+    "pro": true
   },
   {
     "title": "Kanban board",
@@ -4038,7 +4302,8 @@
     "section": "Screens",
     "local": true,
     "path": "/components/screens/kanban-board",
-    "screen": true
+    "screen": true,
+    "pro": true
   },
   {
     "title": "CRM contacts",
@@ -4048,7 +4313,8 @@
     "section": "Screens",
     "local": true,
     "path": "/components/screens/crm-contacts",
-    "screen": true
+    "screen": true,
+    "pro": true
   },
   {
     "title": "Product listing",
@@ -4058,7 +4324,8 @@
     "section": "Screens",
     "local": true,
     "path": "/components/screens/product-listing",
-    "screen": true
+    "screen": true,
+    "pro": true
   },
   {
     "title": "Product detail",
@@ -4068,7 +4335,8 @@
     "section": "Screens",
     "local": true,
     "path": "/components/screens/product-detail",
-    "screen": true
+    "screen": true,
+    "pro": true
   },
   {
     "title": "Help center",
@@ -4078,7 +4346,8 @@
     "section": "Screens",
     "local": true,
     "path": "/components/screens/help-center",
-    "screen": true
+    "screen": true,
+    "pro": true
   },
   {
     "title": "Month calendar",
@@ -4088,7 +4357,8 @@
     "section": "Screens",
     "local": true,
     "path": "/components/screens/month-calendar",
-    "screen": true
+    "screen": true,
+    "pro": true
   },
   {
     "title": "Market terminal",
@@ -4098,7 +4368,8 @@
     "section": "Screens",
     "local": true,
     "path": "/components/screens/market-terminal",
-    "screen": true
+    "screen": true,
+    "pro": true
   },
   {
     "title": "Docs site",
@@ -4108,7 +4379,8 @@
     "section": "Screens",
     "local": true,
     "path": "/components/screens/docs-site",
-    "screen": true
+    "screen": true,
+    "pro": true
   },
   {
     "path": "/components/blocks/sidebar",
@@ -4117,7 +4389,8 @@
     "section": "Blocks",
     "title": "Workspace sidebar",
     "desc": "Switch between a team overview, work queue and archive.",
-    "local": true
+    "local": true,
+    "pro": true
   },
   {
     "path": "/components/blocks/login",
@@ -4126,6 +4399,18 @@
     "section": "Blocks",
     "title": "Login",
     "desc": "Try a local sign-in flow with an email address and a demo code.",
-    "local": true
+    "local": true,
+    "pro": true
+  },
+  {
+    "name": "onboarding-tour",
+    "path": "/components/blocks/onboarding-tour",
+    "title": "Onboarding tour",
+    "section": "Blocks",
+    "category": "Onboarding",
+    "local": false,
+    "desc": "Walk through a new workspace one step at a time.",
+    "pro": true,
+    "premium": true
   }
 ]

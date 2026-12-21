@@ -1,3 +1,4 @@
+import {freeItems} from "./access.js";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Bookmark, Search, ChevronDown } from "lucide-react";
 import { LayoutGroup } from "motion/react";
@@ -61,7 +62,7 @@ const order = [
 ];
 const blocks = catalog
   .filter((i) => i.section === "Blocks" && !i.concept)
-  .sort((a, b) => order.indexOf(a.name) - order.indexOf(b.name));
+  .sort((a, b) => (order.indexOf(a.name) >>> 0) - (order.indexOf(b.name) >>> 0));
 const firstScreens = [
   "metrics-dashboard",
   "project-board",
@@ -86,7 +87,7 @@ function Preview({ item, look, children }) {
   const stage = useRef(null),
     surface = useRef(null);
   const control = item.section === "Components";
-  const width = control ? (wide.has(item.name) ? 540 : 350) : item.screen ? 760 : sizes[item.name] || 720;
+  const width = item.premium ? (control ? 370 : 490) : control ? (wide.has(item.name) ? 540 : 350) : item.screen ? 760 : sizes[item.name] || 720;
   useEffect(() => {
     const outer = stage.current,
       inner = surface.current;
@@ -124,8 +125,11 @@ export function Gallery({ section, demos, look, change, saved, toggle }) {
   const isScreens = section === "Screens";
   const controls = section === "Components";
   const [category, setCategory] = useState("");
-  const items = controls ? components : isScreens ? screens : blocks;
-  const plural = section.toLowerCase(),
+  const combined=section==="Pro";
+  const [tier,choose]=useState(()=>combined?"Pro":new URLSearchParams(location.search).get("filter")==="pro"?"Pro":"All");
+  const [group,selectGroup]=useState("All");
+  const items = combined ? [...components,...blocks,...screens].filter(i=>i.pro) : controls ? components : isScreens ? screens : blocks;
+  const plural = combined?"patterns":section.toLowerCase(),
     singular = plural.slice(0, -1);
   const [q, query] = useState(""),
     [only, showSaved] = useState(false);
@@ -135,7 +139,8 @@ export function Gallery({ section, demos, look, change, saved, toggle }) {
   }, [look]);
   const filtered = items.filter(
     (i) =>
-      (!only || saved.includes(i.name)) && (!category || category === i.category) &&
+      (tier==="All"||(tier==="Free"?freeItems.includes(i.name):i.pro)) &&
+      (group==="All"||group===i.section)&&(!only || saved.includes(i.name)) && (!category || category === i.category) &&
       q
         .trim()
         .toLowerCase()
@@ -184,6 +189,17 @@ export function Gallery({ section, demos, look, change, saved, toggle }) {
           </button>
         </div>
       </div>
+      <div className="proTabs" role="group" aria-label="Filter library">
+          {(combined?["All","Components","Blocks","Screens"]:controls?["All","Free","Pro"]:["All","Pro"]).map(v=>
+            <button key={v} aria-pressed={(combined?group:tier)===v} onClick={()=>{
+              if(combined)selectGroup(v);else choose(v);
+              setCategory("");
+              const url=new URL(location.href);
+              if(!combined&&v==="Pro")url.searchParams.set("filter","pro");else url.searchParams.delete("filter");
+              history.replaceState({}, "", url);
+            }}>{v} <small>{items.filter(i=>v==="All"||(combined?i.section===v:v==="Pro"?i.pro:freeItems.includes(i.name))).length}</small></button>)}
+          {!combined&&<a href="/pro">All Pro previews <ArrowUpRight size={14}/></a>}
+        </div>
       <div className="allStyles">
         <div
           className="lookStrip"
@@ -228,11 +244,11 @@ export function Gallery({ section, demos, look, change, saved, toggle }) {
         {filtered.map((i) => (
           <article className="blockItem" key={i.name} aria-label={i.title}>
             <Preview item={i} look={current}>
-              {demos[i.name]}
+              {demos[i.name]||<div className="pw-panel">Hosted preview · {i.title}</div>}
             </Preview>
             <div className="blockCaption">
               <a href={i.path}>
-                {i.title}
+                {i.title} {i.pro?<small className="pwProTag">Pro</small>:freeItems.includes(i.name)?<small>Free</small>:null}
                 <ArrowUpRight size={16} />
               </a>
               <button
@@ -268,7 +284,7 @@ export function Gallery({ section, demos, look, change, saved, toggle }) {
             onClick={() => {
               query("");
               setCategory("");
-              showSaved(false);
+              showSaved(false);selectGroup("All");choose(combined?"Pro":"All");
             }}
           >
             Show all {plural}

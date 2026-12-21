@@ -44,7 +44,9 @@ import Workspace from "../starters/Workspace";
 import pages from "./pages.json";
 import { sections, routes, aliases } from "./routes";
 import { extras } from "./extras";
+import patterns,{style as patternStyle} from "../paid/previews.jsx";
 Object.assign(demos, extras);
+for(const [name,Demo] of Object.entries(patterns)) demos[name]=<Demo/>;
 demos["kpi-drilldown"] = <KpiDrilldown />;
 for (const item of catalog)
   if (item.screen || item.name === "sidebar")
@@ -158,7 +160,7 @@ function Results({ items, choose, saved, toggle }) {
                 <b>{i.title}</b>
                 <small>{i.desc}</small>
               </span>
-              <em>{i.concept ? "Brief" : demos[i.name] ? "Live" : "Free"}</em>
+              <em>{i.pro ? "Pro" : freeItems.includes(i.name) ? "Free" : "Kit"}</em>
             </a>
             {toggle && (
               <button
@@ -442,7 +444,7 @@ function Detail({ item: i, saved, toggle, look, change }) {
   const allowed=free||!!plan;
   const url=free?"/r/"+key+".json":"/api/access?action=item&name="+key;
   const live = demos[i.name],
-    brief = i.concept,
+    brief = i.premium && !live,
     starter = i.screen || i.name === "sidebar";
   const [tab, set] = state(live ? "Preview" : "Source"),
     [data, load] = state(),
@@ -474,18 +476,21 @@ function Detail({ item: i, saved, toggle, look, change }) {
         ← {i.section}
       </a>
       <div className="between">
-        <h1>{i.title}</h1>
+        <h1>{i.title} {i.pro&&<small className="pwProTag">Pro</small>}</h1>
         <button className="btn" onClick={() => toggle(i.name)}>
           <Bookmark fill={saved.includes(i.name) ? "currentColor" : "none"} />
           {saved.includes(i.name) ? "Saved" : "Save"}
         </button>
       </div>
       <p>{i.desc}</p>
+      {["sidebar","login"].includes(i.name)&&<div className="tabs" style={{flexWrap:"wrap"}}>
+        {(i.name==="sidebar"?["workspace-sidebar","sidebar-rail","docs-sidebar","inbox-sidebar"]:["login-centered","login-immersive","login-split","glass-split-signin","sign-in"]).map(id=><a className="btn" key={id} href={find(id).path}>{find(id).title}</a>)}
+      </div>}
       {brief ? (
         <section className="brief">
-          <h2>Design brief</h2>
+          <h2>Hosted preview</h2>
           <p>
-            This is a proposed pattern. Implementation and source are pending.
+            This preview is available on the hosted version of Plywave.
           </p>
           <label>
             What should this {i.section.slice(0, -1).toLowerCase()} do in your
@@ -759,7 +764,7 @@ function Hub({ path }) {
     </main>
   );
 }
-function App(){return <AccessProvider><Site/></AccessProvider>}
+function App(){return <AccessProvider><style>{patternStyle}</style><Site/></AccessProvider>}
 function Site() {
   const [look, change] = useLook();
   effect(() => {
@@ -922,12 +927,12 @@ function Site() {
         <Product key={page} {...{ product, look, change }} />
       ) : page === "/styles" ? (
         <Studio {...{ look, change }} />
-      ) : ["/components", "/components/blocks", "/components/screens"].includes(
+      ) : ["/components", "/components/blocks", "/components/screens","/pro","/components/pro"].includes(
           page,
         ) ? (
         <Gallery
           key={page}
-          section={routes[page]}
+          section={page==="/pro"||page==="/components/pro"?"Pro":routes[page]}
           {...{ demos, look, change, saved, toggle }}
         />
       ) : item ? (

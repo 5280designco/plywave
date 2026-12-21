@@ -95,12 +95,14 @@ export function useLook() {
       [
         "/",
         "/styles",
+        "/pro",
+        "/components/pro",
         "/components",
         "/components/blocks",
         "/components/screens",
       ].includes(path)
     )
-      history.replaceState({}, "", path + "?style=" + v);
+      {const url=new URL(location.href);url.searchParams.set("style",v);history.replaceState({}, "", url);}
     localStorage.plyLook = v;
     set(v);
   }

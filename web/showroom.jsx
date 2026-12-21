@@ -187,8 +187,8 @@ export function Showroom({ look, change }) {
           One library. <span>30 styles.</span>
         </h1>
         <p>
-          Try a new look on the live dashboard, then take it with you across 126
-          React components, 25 blocks and 16 screens.
+          Try a new look on the live dashboard, then take it with you across 271
+          React components, 142 blocks and 16 screens.
         </p>
         <div className="actions">
           <a className="btn primary" href="/components">
@@ -208,10 +208,10 @@ export function Showroom({ look, change }) {
           [
             Boxes,
             "Components",
-            "126 controls and visualizations",
+            "271 controls and visualizations",
             "/components",
           ],
-          [Layers, "Blocks", "25 ready-made sections", "/components/blocks"],
+          [Layers, "Blocks", "142 ready-made sections", "/components/blocks"],
           [
             PanelsTopLeft,
             "Screens",

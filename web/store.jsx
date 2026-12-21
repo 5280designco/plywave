@@ -72,7 +72,7 @@ export function Product({product:p,look,change}){
 }
 const plans=[
   ["Free",0,"Try every design.",["All 30 live previews","Plywave, Minimal and Terminal CSS","Six React controls","Local installer"]],
-  ["Pro",prices.Pro/100,"For one developer.",["All 30 CSS styles","126 components, 25 blocks and 16 screens","Five React starter templates","Builder exports and full source"]],
+  ["Pro",prices.Pro/100,"For one developer.",["All 30 CSS styles","271 components, 142 blocks and 16 screens","Five React starter templates","Builder exports and full source"]],
   ["Agency",prices.Agency/100,"For teams.",["Everything in Pro","Five developer seats","Individual access codes","Client projects"]]
 ];
 export function Pricing(){
