@@ -7,30 +7,44 @@ async function call(action,body,cookie="",name,host="plywave.dev"){
  return res;
 }
 delete process.env.STRIPE_SECRET_KEY;
-assert.equal((await call("checkout",{plan:"Pro"})).code,503);
+assert.equal((await call("checkout",{plan:"Individual"})).code,503);
 process.env.STRIPE_SECRET_KEY="mock";
 for(const action of ["kit","styles","item","builder"])assert.equal((await call(action)).code,403);
-assert.equal((await call("checkout",{plan:"Pro"},"",null,"bad.example")).code,403);
+assert.equal((await call("checkout",{plan:"Individual"},"",null,"bad.example")).code,403);
 assert.equal((await call("checkout",{plan:"bad"})).code,400);
 let session;
 global.fetch=async(url,opts)=>{
+ if(url.endsWith("/subscriptions/sub_example")){
+   assert.equal(opts.body.get("cancel_at_period_end"),"true");
+   return {ok:true,json:async()=>({cancel_at_period_end:true})};
+ }
  if(opts.body){
  const data=Object.fromEntries(opts.body);
- session={id:"cs_test_123456789",url:"https://checkout.stripe.com/example",mode:"payment",currency:"usd",amount_total:Number(data["line_items[0][price_data][unit_amount]"]),metadata:Object.fromEntries(Object.entries(data).filter(([k])=>k.startsWith("metadata[")).map(([k,v])=>[k.slice(9,-1),v]))};
+ assert.equal(data["line_items[0][price_data][recurring][interval]"],data.mode==="subscription"?"year":undefined);
+ session={id:"cs_test_123456789",url:"https://checkout.stripe.com/example",mode:data.mode,currency:"usd",amount_total:Number(data["line_items[0][price_data][unit_amount]"]),metadata:Object.fromEntries(Object.entries(data).filter(([k])=>k.startsWith("metadata[")).map(([k,v])=>[k.slice(9,-1),v]))};
  }
  return {ok:true,json:async()=>session}
 };
-for(const plan of ["Pro","Agency"]){
+for(const plan of ["Individual","Lifetime","Team"]){
  const checkout=await call("checkout",{plan,price:1});
- assert.equal(session.amount_total,plan==="Pro"?9900:24900);
+ assert.equal(session.amount_total,({Individual:9900,Lifetime:17900,Team:49900})[plan]);
  const cookie=checkout.headers["Set-Cookie"].split(";")[0];
  assert.equal((await call("kit",null,cookie)).code,403);
  Object.assign(session,{status:"complete",payment_status:"paid",payment_intent:{status:"succeeded",latest_charge:{amount_refunded:0,paid:true,disputed:false}}});
+ assert.equal(session.mode,plan==="Individual"?"subscription":"payment");
+ if(plan==="Individual"){
+   session.subscription={id:"sub_example",status:"active",current_period_end:Date.now()/1000+4000,latest_invoice:{paid:true,amount_paid:9900,currency:"usd",charge:session.payment_intent.latest_charge}};
+   assert.equal((await call("cancel",{},cookie)).code,200);
+   session.subscription.status="canceled";
+   assert.equal((await call("kit",null,cookie)).code,403);
+   session.subscription.status="active";
+   session.subscription.cancel_at_period_end=true;
+ }else assert.equal((await call("cancel",{},cookie)).code,400);
  const codes=(await call("codes",{},cookie)).body.codes;
- assert.equal(codes.length,plan==="Pro"?1:5);
+ assert.equal(codes.length,plan==="Team"?5:1);
  const seat=await call("restore",{code:codes.at(-1)[1]});
  assert.equal(seat.code,200);
- if(plan==="Agency")assert.equal((await call("codes",{},seat.headers["Set-Cookie"])).body.codes.length,1);
+ if(plan==="Team")assert.equal((await call("codes",{},seat.headers["Set-Cookie"])).body.codes.length,1);
  for(const action of ["kit","styles","item","builder"])assert.equal((await call(action,null,cookie,"crm-contacts")).code,200);
  assert.equal((await call("item",null,cookie,"../package")).code,404);
  session.payment_intent.latest_charge.amount_refunded=100;
