@@ -29,7 +29,11 @@ import { LineChart } from "@/registry/components/line-chart/line-chart";
 import css from "../registry/looks.css?raw";
 
 export const looks = [
-  ["liquid", "Liquid Glass", "Polished edges, cool reflections and translucent layers."],
+  [
+    "liquid",
+    "Liquid Glass",
+    "Polished edges, cool reflections and translucent layers.",
+  ],
   ["glass", "Frosted Glass", "Blur, layered reflections and fine highlights."],
   ["swiss", "Minimal", "White surfaces, blue controls and compact geometry."],
   [
@@ -42,7 +46,11 @@ export const looks = [
   ["paper", "Editorial", "Serif headlines, warm paper and thin rules."],
   ["aurora", "Aurora", "Violet glow and luminous gradient accents."],
   ["original", "Plywave", "Charcoal surfaces and orange accents."],
-  ["graphite", "Graphite", "Compact controls, cool gray panels and violet details."],
+  [
+    "graphite",
+    "Graphite",
+    "Compact controls, cool gray panels and violet details.",
+  ],
   ["material", "Material", "Tonal layers, pill buttons and deep teal accents."],
   ["bento", "Bento", "Rounded modules with bright citrus highlights."],
   ["cyber", "Cyberpunk", "Electric cyan, hot pink and angular controls."],
@@ -65,7 +73,17 @@ export function useLook() {
   }, [look]);
   function choose(v) {
     const path = location.pathname.replace(/\/$/, "") || "/";
-    if (path.startsWith("/templates") || ["/", "/styles", "/components", "/components/blocks", "/components/screens"].includes(path))
+    if (
+      path === "/builder" ||
+      path.startsWith("/templates") ||
+      [
+        "/",
+        "/styles",
+        "/components",
+        "/components/blocks",
+        "/components/screens",
+      ].includes(path)
+    )
       history.replaceState({}, "", path + "?style=" + v);
     localStorage.plyLook = v;
     set(v);
@@ -409,8 +427,8 @@ export function Studio({ look, change }) {
         <div>
           <h1>Style studio</h1>
           <p>
-            Try the same interface in 16 styles. Your choice follows you
-            through the library.
+            Try the same interface in 16 styles. Your choice follows you through
+            the library.
           </p>
         </div>
         <a className="btn primary" href="/components">

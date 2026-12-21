@@ -6,6 +6,7 @@ export const sections = {
   Styles: "/styles",
   Blocks: "/components/blocks",
   Screens: "/components/screens",
+  Builder: "/builder",
   Docs: "/docs/introduction",
   Templates: "/templates",
   Pricing: "/pricing",
@@ -13,6 +14,7 @@ export const sections = {
 export const routes = {
   "/": "React UI library",
   "/styles": "Style studio",
+  "/builder": "Page builder",
   "/components": "Components",
   "/components/blocks": "Blocks",
   "/components/screens": "Screens",

@@ -1,5 +1,6 @@
-import {Collection,Templates,Pricing,Product} from "./store";
-import {products} from "./products";
+import { Builder } from "./builder";
+import { Collection, Templates, Pricing, Product } from "./store";
+import { products } from "./products";
 import { Gallery } from "./gallery";
 import "../registry/foundation.css";
 import { createRoot } from "react-dom/client";
@@ -315,7 +316,9 @@ function Home({ choose, look, change }) {
   return (
     <main>
       <Showroom look={current} change={change} />
-      <div className="wrap"><Collection home/></div>
+      <div className="wrap">
+        <Collection home />
+      </div>
       <section className="wrap featured">
         <div className="between">
           <h2>Featured components</h2>
@@ -323,7 +326,7 @@ function Home({ choose, look, change }) {
             View all <ArrowRight />
           </a>
         </div>
-        <Strip look={current} change={v => v && change(v)} />
+        <Strip look={current} change={(v) => v && change(v)} />
         <div className="grid">
           {featured.map((n) => (
             <article className="tile" key={n}>
@@ -357,7 +360,11 @@ function Home({ choose, look, change }) {
 function Mini({ item, look }) {
   return (
     <a className="mini" href={item.path}>
-      <div inert={true} className={look ? "pw-stage" : undefined} data-ply={look}>
+      <div
+        inert={true}
+        className={look ? "pw-stage" : undefined}
+        data-ply={look}
+      >
         <Workspace view={item.name} title={item.title} />
       </div>
       <span className="between">
@@ -747,16 +754,27 @@ function Hub({ path }) {
 function App() {
   const [look, change] = useLook();
   effect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce), (pointer: coarse)").matches) return;
+    if (
+      matchMedia("(prefers-reduced-motion: reduce), (pointer: coarse)").matches
+    )
+      return;
     function reflect(e) {
-      const panel = e.target.closest('[data-ply="liquid"] .pw-panel, [data-ply="liquid"] .pw, [data-ply="liquid"] .alerts, [data-ply="liquid"] [data-ply-panel]');
+      const panel = e.target.closest(
+        '[data-ply="liquid"] .pw-panel, [data-ply="liquid"] .pw, [data-ply="liquid"] .alerts, [data-ply="liquid"] [data-ply-panel]',
+      );
       if (!panel) return;
       const r = panel.getBoundingClientRect();
-      panel.style.setProperty("--gleam-x", ((e.clientX-r.left)/r.width*100)+"%");
-      panel.style.setProperty("--gleam-y", ((e.clientY-r.top)/r.height*100)+"%");
+      panel.style.setProperty(
+        "--gleam-x",
+        ((e.clientX - r.left) / r.width) * 100 + "%",
+      );
+      panel.style.setProperty(
+        "--gleam-y",
+        ((e.clientY - r.top) / r.height) * 100 + "%",
+      );
     }
-    document.addEventListener("pointermove",reflect);
-    return () => document.removeEventListener("pointermove",reflect);
+    document.addEventListener("pointermove", reflect);
+    return () => document.removeEventListener("pointermove", reflect);
   }, [look]);
   const route = () => {
     const path = location.pathname.replace(/\/$/, "") || "/";
@@ -771,7 +789,7 @@ function App() {
     choose = (i) => navigate(i.path),
     toggle = (n) =>
       save(saved.includes(n) ? saved.filter((v) => v !== n) : [...saved, n]);
-  const product = products.find(p => "/templates/"+p.slug === page);
+  const product = products.find((p) => "/templates/" + p.slug === page);
   const item = catalog.find((i) => i.path === page);
   const index = Object.keys(sections).find((s) => sections[s] === page);
   function navigate(path) {
@@ -811,6 +829,7 @@ function App() {
         e.shiftKey ||
         e.altKey ||
         a.target ||
+        a.getAttribute("href")?.startsWith("#") ||
         a.hasAttribute("download") ||
         a.origin !== location.origin ||
         !(routes[a.pathname] || aliases[a.pathname])
@@ -838,7 +857,8 @@ function App() {
               <a
                 key={s}
                 className={
-                  index === s || (s === "Templates" && page.startsWith("/templates/")) ||
+                  index === s ||
+                  (s === "Templates" && page.startsWith("/templates/")) ||
                   item?.section === s ||
                   (s === "Docs" && page.startsWith("/docs/"))
                     ? "active"
@@ -883,15 +903,19 @@ function App() {
 
       {page === "/" ? (
         <Home {...{ choose, look, change }} />
+      ) : page === "/builder" ? (
+        <Builder {...{ look, change }} />
       ) : page === "/pricing" ? (
-        <Pricing/>
+        <Pricing />
       ) : page === "/templates" ? (
-        <Templates/>
+        <Templates />
       ) : product ? (
-        <Product key={page} {...{product,look,change}}/>
+        <Product key={page} {...{ product, look, change }} />
       ) : page === "/styles" ? (
         <Studio {...{ look, change }} />
-      ) : ["/components", "/components/blocks", "/components/screens"].includes(page) ? (
+      ) : ["/components", "/components/blocks", "/components/screens"].includes(
+          page,
+        ) ? (
         <Gallery
           key={page}
           section={routes[page]}
@@ -901,12 +925,9 @@ function App() {
         <Detail key={page} {...{ item, saved, toggle, look, change }} />
       ) : pages[page] ? (
         <Content key={page} path={page} />
-      ) : [
-          "/account",
-          "/pro",
-          "/components/free",
-          "/components/pro",
-        ].includes(page) ? (
+      ) : ["/account", "/pro", "/components/free", "/components/pro"].includes(
+          page,
+        ) ? (
         <Library
           key={page}
           page={page === "/components/pro" ? "Design briefs" : routes[page]}

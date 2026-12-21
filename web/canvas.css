@@ -1,0 +1,309 @@
+.px-page {
+  container-type: inline-size;
+  min-height: 100%;
+  font-size: 15px;
+  line-height: 1.5;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+.px-page * {
+  box-sizing: border-box;
+}
+.px-page .px-stack,
+.px-page .px-board {
+  width: min(92%, 1190px);
+  margin: auto;
+  padding: 12px 0 28px;
+}
+.px-page :is(h2, p) {
+  margin: 0;
+}
+.px-page h2 {
+  font: var(--pw-weight, 600) clamp(21px, 3.6cqw, 42px) / 1.13
+    var(--font-display);
+  letter-spacing: -0.045em;
+  margin-bottom: 18px;
+}
+.px-page p {
+  white-space: pre-line;
+  color: var(--pw-sub);
+  line-height: 1.6;
+}
+.px-page a,
+.px-page button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font: inherit;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.px-page a:hover,
+.px-page button:hover {
+  opacity: 0.8;
+}
+.px-page .px-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.px-head b {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 21px;
+  letter-spacing: -0.04em;
+}
+.px-head b i {
+  height: 22px;
+  width: 22px;
+  border: 6px solid;
+  border-radius: 60% 35%;
+  transform: rotate(26deg);
+}
+.px-head > div {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.px-page .pw-primary {
+  padding: 11px 19px;
+  font-size: 14px;
+  color: var(--pw-contrast);
+  font-weight: 600;
+}
+.px-page .px-head .pw-primary {
+  font-size: 13px;
+  padding: 8px 15px;
+}
+.px-page .px-center {
+  text-align: center;
+}
+.px-page .px-center p {
+  max-width: 540px;
+  margin: 0 auto;
+  text-wrap: balance;
+}
+.px-page .px-center .pw-primary,
+.px-page .px-grid .pw-primary {
+  margin-top: 22px;
+}
+.px-page .px-hero h2 {
+  font-size: clamp(37px, 8.2cqw, 92px);
+  max-width: 14em;
+  text-wrap: balance;
+  line-height: 1.02;
+  margin: 0 auto 20px;
+  letter-spacing: -0.062em;
+  white-space: pre-line;
+}
+.px-page .px-hero p {
+  font-size: clamp(15px, 2.2cqw, 20px);
+}
+.px-page .px-logos {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-evenly;
+  font-size: clamp(16px, 2.8cqw, 30px);
+  letter-spacing: -0.06em;
+}
+.px-logos b:nth-child(even) {
+  font-family: Georgia, serif;
+  font-style: italic;
+}
+.px-page .pw-panel,
+.px-page dialog {
+  padding: clamp(16px, 3cqw, 34px);
+  min-width: 0;
+}
+.px-page .px-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr));
+  gap: 14px;
+}
+.px-page .px-grid strong {
+  font: var(--pw-weight, 600) 20px var(--font-display);
+  display: block;
+  letter-spacing: -0.04em;
+  margin: 6px 0;
+}
+.px-page .px-grid small {
+  display: block;
+  margin-top: 10px;
+}
+.px-page .px-metrics strong,
+.px-page .px-pricing strong {
+  font-size: clamp(25px, 4cqw, 44px);
+}
+.px-page em {
+  font: 12px monospace;
+  padding: 5px 9px;
+  display: inline-block;
+  background: var(--pw-field);
+  border-radius: var(--pw-edge);
+}
+.px-page form {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+.px-page :is(input:not([type="checkbox"]), textarea) {
+  font: inherit;
+  display: block;
+  width: 100%;
+  background: var(--pw-field);
+  color: inherit;
+  border: 1px solid var(--pw-line);
+  padding: 12px;
+  border-radius: var(--pw-edge);
+}
+.px-page :is(input, textarea)::placeholder {
+  color: var(--pw-sub);
+}
+.px-page textarea {
+  min-height: 100px;
+}
+.px-page label,
+.px-page details {
+  display: block;
+  padding: 14px 0;
+  border-top: 1px solid var(--pw-line);
+  cursor: pointer;
+}
+.px-page summary {
+  cursor: pointer;
+}
+.px-page label input {
+  margin-right: 12px;
+  accent-color: var(--pw-mark, var(--pw-action));
+}
+.px-page label:has(input:checked) {
+  opacity: 0.7;
+}
+.px-page .px-tasks label:has(input:checked) {
+  text-decoration: line-through;
+}
+.px-page .px-plot {
+  display: flex;
+  height: 180px;
+  gap: 2%;
+  align-items: flex-end;
+  padding-top: 22px;
+}
+.px-plot span {
+  flex: 1;
+  background: linear-gradient(
+    var(--pw-action),
+    color-mix(in srgb, var(--pw-action) 25%, transparent)
+  );
+  position: relative;
+  border-radius: min(9px, var(--pw-edge)) min(9px, var(--pw-edge)) 0 0;
+}
+.px-plot small {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+}
+.px-scroll {
+  overflow: auto;
+}
+.px-page table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.px-page th,
+.px-page td {
+  text-align: left;
+  padding: 12px 12px 12px 0;
+  border-bottom: 1px solid var(--pw-line);
+}
+.px-page dialog {
+  color: var(--pw-fg);
+  background: var(--pw-base);
+  border: 1px solid var(--pw-line);
+  border-radius: var(--pw-round);
+  max-width: min(90vw, 420px);
+}
+.px-page dialog::backdrop {
+  background: #0008;
+}
+.px-page dialog p {
+  margin-bottom: 22px;
+}
+.px-page .px-footer {
+  border-top: 1px solid var(--pw-line);
+}
+@container (min-width:740px) {
+  .px-board {
+    display: grid;
+    grid-template-columns: 185px minmax(0, 1fr);
+    gap: 0 24px;
+  }
+  .px-board > * {
+    grid-column: 2;
+    min-width: 0;
+  }
+  .px-board > :is(.px-sidebar, .px-side-editor) {
+    grid-column: 1;
+    grid-row: 1 / span 12;
+  }
+  .px-sidebar .px-head,
+  .px-sidebar .px-head > div {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+  .px-sidebar .px-head {
+    position: sticky;
+    top: 20px;
+  }
+}
+@container (max-width:580px) {
+  .px-head > div {
+    order: 3;
+    width: 100%;
+    gap: 12px;
+  }
+  .px-page .px-grid {
+    grid-template-columns: 1fr;
+  }
+  .px-page .px-hero h2 {
+    font-size: 11cqw;
+  }
+}
+.px-page.pw-stage[data-ply="liquid"] {
+  background-color: #8c9dc3;
+  background-blend-mode: multiply;
+}
+.px-page.pw-stage[data-ply="glass"] {
+  background-color: #b09cc9;
+  background-blend-mode: multiply;
+}
+.px-page .px-head a:not(.pw-primary):hover {
+  text-decoration: underline;
+}
+.px-page .px-unit {
+  scroll-margin-top: 16px;
+}
+.px-page .px-board .px-sidebar .px-head {
+  position: static;
+}
+.px-page.pw-stage {
+  font-family: var(--pw-font, Inter, system-ui, sans-serif);
+}
+.px-page .px-hero h2,
+.px-page .px-center p,
+.px-page .px-head b {
+  color: var(--pw-fg);
+}
