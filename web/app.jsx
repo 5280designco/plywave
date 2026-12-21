@@ -319,7 +319,7 @@ function Home({ choose, look, change }) {
         const index = looks.findIndex(([key]) => key === id);
         return looks[(index + 1) % looks.length][0];
       });
-    }, 3000);
+    }, 2000);
     return () => window.clearInterval(timer.current);
   }, []);
   function selectStyle(id) {
