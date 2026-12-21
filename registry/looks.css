@@ -453,3 +453,133 @@
 [data-ply="soft"] [role="switch"] > span:first-child {
   box-shadow: var(--pw-inset);
 }
+
+/* Blueprint — cyanotype drafting paper with four registration corners. */
+[data-ply="blueprint"] {
+  --pw-canvas:
+    linear-gradient(#d4f5ff26 1px, transparent 1px) center/100px 100px,
+    linear-gradient(90deg,#d4f5ff26 1px, transparent 1px) center/100px 100px,
+    linear-gradient(#d4f5ff12 1px, transparent 1px) center/20px 20px,
+    linear-gradient(90deg,#d4f5ff12 1px, transparent 1px) center/20px 20px,
+    linear-gradient(130deg,#164fac,#0a388b 70%,#0a2a69);
+  --pw-base:#103980;
+  --pw-tick: linear-gradient(#d1f6ff 0 0);
+  --pw-card:
+    var(--pw-tick) left top/14px 2px no-repeat, var(--pw-tick) left top/2px 14px no-repeat,
+    var(--pw-tick) right top/14px 2px no-repeat, var(--pw-tick) right top/2px 14px no-repeat,
+    var(--pw-tick) left bottom/14px 2px no-repeat, var(--pw-tick) left bottom/2px 14px no-repeat,
+    var(--pw-tick) right bottom/14px 2px no-repeat, var(--pw-tick) right bottom/2px 14px no-repeat,
+    radial-gradient(#92c9ff30 0.8px, transparent 1px) center/12px 12px, #0a3281;
+  --pw-field:#144895;
+  --pw-fg:#f4fcff;
+  --pw-sub:#c1ddff;
+  --pw-line:#76afe3;
+  --pw-action:#ffe16b;
+  --pw-mark:#ffe16b;
+  --pw-contrast:#08245d;
+  --pw-thumb:#08245d;
+  --pw-round:1px;
+  --pw-edge:1px;
+  --pw-pill:2px;
+  --pw-font:"IBM Plex Mono",Consolas,"Liberation Mono",monospace;
+  --pw-display:"Arial Narrow",Arial,sans-serif;
+  --pw-weight:700;
+  --pw-lift:0 0 0 3px #123883,0 0 0 4px #b1eaff70;
+  --pw-press:2px 2px 0 #08245d;
+}
+[data-ply="blueprint"] :is(.pw-title,.shopTop strong,.px-page h2) {
+  text-transform:uppercase;
+  letter-spacing:.035em;
+  font-stretch:condensed;
+}
+
+/* Botanica — a herbarium print on pale celadon with leaf-shaped corners. */
+[data-ply="botanica"] {
+  --pw-light:light;
+  --pw-sprig:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 260'%3E%3Cg fill='%23266041' fill-opacity='.32'%3E%3Cpath d='M4 248Q75 183 101 16M41 199Q76 135 181 107M69 144Q61 96 13 68' fill='none' stroke='%2333673b' stroke-width='2' stroke-opacity='.5'/%3E%3Cpath d='M79 120Q34 48 101 6Q116 70 79 120M72 136Q87 49 163 49Q147 103 72 136M47 186Q39 126 2 106Q-6 161 47 186M63 124Q60 61 5 56Q17 101 63 124M78 161Q105 106 191 105Q162 151 78 161M62 174Q149 136 174 187Q108 193 62 174M20 226Q90 176 129 231Q63 252 20 226'/%3E%3C/g%3E%3C/svg%3E");
+  --pw-canvas:var(--pw-sprig) left bottom/auto 86% no-repeat,
+    var(--pw-sprig) right 1% top 16%/auto 58% no-repeat,
+    radial-gradient(ellipse at 60% 5%,#f5f1cb,transparent 69%),#b0cfac;
+  --pw-base:#f6faed;
+  --pw-card:linear-gradient(110deg,#fcfff7 20%,#f8fbeaef 80%,#f6fbe6aa),
+    var(--pw-sprig) right bottom/auto 78% no-repeat,#f4f9e9;
+  --pw-field:#e4edd6;
+  --pw-fg:#163829;
+  --pw-sub:#42604b;
+  --pw-line:#a2b992;
+  --pw-action:#246042;
+  --pw-mark:#226142;
+  --pw-contrast:#fffef1;
+  --pw-round:32px;
+  --pw-edge:16px;
+  --pw-pill:100px;
+  --pw-display:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+  --pw-font:"Trebuchet MS",system-ui,sans-serif;
+  --pw-weight:600;
+  --pw-lift:0 13px 30px -14px #254b3490,inset 0 1px #fff;
+  --pw-press:0 3px 8px #244e3726;
+}
+[data-ply="botanica"] :is(.pw-panel,.pw,.alerts,[data-ply-panel]) { border-radius:32px 9px; }
+[data-ply="botanica"] :is(.pw-primary,[data-ply-primary]) { border-radius:24px 6px; }
+[data-ply="botanica"] :is(.pw-title,.shopTop strong,.px-page h2) { font-style:italic; }
+
+/* Chrome — satin aluminium, machined edges and a lacquered red switch. */
+[data-ply="chrome"] {
+  --pw-light:light;
+  --pw-grain:repeating-linear-gradient(0deg,#fff2 0 1px,#3744560a 1px 2px,transparent 2px 4px);
+  --pw-canvas:var(--pw-grain),linear-gradient(117deg,#8893a1,#f6f8fc 27%,#b0bac5 46%,#eef3f6 61%,#87909d 100%);
+  --pw-base:#dde1e7;
+  --pw-card:var(--pw-grain),linear-gradient(112deg,#d6dce3,#fbfcff 30%,#d0d6de 68%,#f2f5f8);
+  --pw-field:#c4cbd4;
+  --pw-fg:#111921;
+  --pw-sub:#36424e;
+  --pw-line:#838f9e;
+  --pw-action:#b62413;
+  --pw-contrast:#fff;
+  --pw-gradient:linear-gradient(#d73822,#b8200c 46%,#9c1a09 51%,#c82b18);
+  --pw-round:18px;
+  --pw-edge:7px;
+  --pw-pill:20px;
+  --pw-font:Arial,Helvetica,sans-serif;
+  --pw-display:"Arial Black",Impact,system-ui,sans-serif;
+  --pw-weight:800;
+  --pw-lift:inset 0 2px 1px #fff,inset 0 -3px 2px #8f9ba9,0 1px #455364,0 3px #cbd2d9,0 4px #647283,0 14px 24px -8px #18263577;
+  --pw-press:inset 0 1px 1px #fff9,0 2px 0 #661a12,0 4px 6px #231a1a44;
+  --pw-inset:inset 0 2px 4px #26303d50,0 1px #fff;
+}
+[data-ply="chrome"] :is(.pw-title,.shopTop strong,.px-page h2) {
+  text-shadow:0 1px 0 #fff;
+  letter-spacing:-.055em;
+}
+[data-ply="chrome"] .soundBars i { background:linear-gradient(90deg,#861d11,#dc4428,#931a0b); }
+
+/* Quilt — woven berry gingham, padded cotton panels and inset seams. */
+[data-ply="quilt"] {
+  --pw-light:light;
+  --pw-canvas:
+    repeating-linear-gradient(90deg,#b6124530 0 13px,transparent 13px 26px),
+    repeating-linear-gradient(#b6124530 0 13px,transparent 13px 26px),#ffefe8;
+  --pw-base:#fff9f6;
+  --pw-card:repeating-linear-gradient(45deg,#b4516406 0 1px,transparent 1px 3px),#fffaf5;
+  --pw-field:#fce2e8;
+  --pw-fg:#521832;
+  --pw-sub:#773e54;
+  --pw-line:#cd8fa0;
+  --pw-action:#ab1548;
+  --pw-contrast:white;
+  --pw-round:24px;
+  --pw-edge:12px;
+  --pw-font:ui-rounded,"Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;
+  --pw-display:ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;
+  --pw-weight:750;
+  --pw-lift:inset 0 0 6px #e6b0ad88,0 4px #e9aeb2,0 10px 17px -6px #77203b55;
+  --pw-press:0 3px #740e34;
+}
+[data-ply="quilt"] :is(.pw-panel,.pw,.alerts,[data-ply-panel]) {
+  outline:1.5px dashed #c97c92;
+  outline-offset:-7px;
+}
+[data-ply="quilt"] :is(.pw-primary,[data-ply-primary]):not(:focus-visible) {
+  outline:1px dashed #ffcbda;
+  outline-offset:-4px;
+}
