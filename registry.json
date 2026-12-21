@@ -1,5 +1,4 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "plywave",
   "homepage": "http://127.0.0.1:4512",
   "items": [

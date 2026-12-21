@@ -111,6 +111,7 @@ execFileSync("zip", [
   "lib",
   "types",
   "registry.json",
+  "plywave.mjs",
   "starters",
   "scripts/serve-registry.mjs",
   "scripts/check-registry.mjs",
