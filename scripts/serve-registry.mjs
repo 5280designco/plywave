@@ -65,12 +65,6 @@ http
     response.end(JSON.stringify(item));
   })
   .listen(4512, "127.0.0.1", () => {
-    console.log("Local registry running. In your React project run:");
-    console.log(
-      "npx shadcn@latest add " +
-        origin +
-        "/r/plywave-foundation.json " +
-        origin +
-        "/r/precision-dial.json",
-    );
+    console.log("Plywave registry running at " + origin + "/r/registry.json");
+    console.log("From your React project: node ./plywave-kit/plywave.mjs add precision-dial");
   });
