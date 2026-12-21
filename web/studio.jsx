@@ -127,7 +127,7 @@ export function Strip({ look, change }) {
         <button
           key={id}
           aria-pressed={id === look}
-          onClick={() => change(id === look ? "" : id)}
+          onClick={() => change(id)}
         >
           <span data-ply={id} className="pw-stage">
             <i className="pw-primary" />

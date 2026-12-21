@@ -32,7 +32,7 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { KpiDrilldown } from "../registry/blocks/kpi-drilldown/kpi-drilldown";
-import { Studio, Picker, Strip, GetStyle, useLook } from "./studio";
+import { Studio, Picker, Strip, GetStyle, useLook, looks } from "./studio";
 import catalog from "./catalog.json";
 import { Showroom } from "./showroom";
 import { demos } from "./demos";
@@ -309,13 +309,28 @@ function Library({ page, choose, saved, toggle }) {
   );
 }
 function Home({ choose, look, change }) {
-  const current = look || "liquid";
+  // A rotating preview stays local until someone chooses a style.
+  const [preview, setPreview] = state(look || looks[0][0]);
+  const timer = useRef(null);
   effect(() => {
-    if (!look) change("liquid");
-  }, [look]);
+    timer.current = window.setInterval(() => {
+      if (document.hidden) return;
+      setPreview((id) => {
+        const index = looks.findIndex(([key]) => key === id);
+        return looks[(index + 1) % looks.length][0];
+      });
+    }, 3000);
+    return () => window.clearInterval(timer.current);
+  }, []);
+  function selectStyle(id) {
+    window.clearInterval(timer.current);
+    setPreview(null);
+    change(id);
+  }
+  const current = preview ?? look;
   return (
     <main>
-      <Showroom look={current} change={change} />
+      <Showroom look={current} change={selectStyle} />
       <div className="wrap">
         <Collection home />
       </div>
@@ -326,7 +341,7 @@ function Home({ choose, look, change }) {
             View all <ArrowRight />
           </a>
         </div>
-        <Strip look={current} change={(v) => v && change(v)} />
+        <Strip look={current} change={selectStyle} />
         <div className="grid">
           {featured.map((n) => (
             <article className="tile" key={n}>
