@@ -959,6 +959,7 @@ function Site() {
         <div>
           <Logo />
           <p>React UI library</p>
+          <a href="mailto:hello@plywave.dev">hello@plywave.dev</a>
           <Kit className="out"/>
         </div>
         {Object.entries({
