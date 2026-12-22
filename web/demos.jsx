@@ -6,7 +6,6 @@ import {
   ArrowUpRight,
   ChevronDown,
 } from "lucide-react";
-import { PrecisionDial } from "@/registry/components/precision-dial/precision-dial";
 import { Switch } from "@/registry/components/switch/switch";
 import { LineChart } from "@/registry/components/line-chart/line-chart";
 import { ElasticSlider } from "@/registry/components/elastic-slider/elastic-slider";
@@ -124,7 +123,6 @@ function Press() {
 }
 export const demos = {
   "line-chart": <Chart />,
-  "precision-dial": <PrecisionDial />,
   switch: <Alerts />,
   calendar: <DateDemo />,
   "elastic-slider": <ElasticSlider label="Intensity" defaultValue={62} />,

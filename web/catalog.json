@@ -16,7 +16,9 @@
     "section": "Components",
     "desc": "Adjust a percentage by dragging vertically, tapping the scale or using the arrow keys.",
     "local": true,
-    "path": "/components/precision-dial"
+    "path": "/components/precision-dial",
+    "pro": true,
+    "premium": true
   },
   {
     "title": "Button",

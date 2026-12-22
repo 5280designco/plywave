@@ -1,7 +1,0 @@
-.face{position:relative;width:180px;height:180px;touch-action:none;cursor:ns-resize;user-select:none;text-align:center;color:var(--foreground);font:13px system-ui}
-.face i{position:absolute;top:4px;left:89px;width:2px;height:10px;transform-origin:1px 86px;border-radius:2px}
-.face i:nth-child(4n+1){height:15px}
-.wheel{position:absolute;inset:30px;border-radius:100%;background:repeating-radial-gradient(circle,#ffffff0b 0,transparent 1px,transparent 2px),conic-gradient(#39393b,#1b1b1d,#39393b,#161618,#38383a,#232326,#39393b);box-shadow:inset 0 2px 2px #ffffff60,inset 0 -3px 5px #000,0 0 0 4px #101011,0 8px 18px #0009}
-.wheel b{position:absolute;left:58px;top:9px;width:4px;height:19px;border-radius:5px;transform-origin:2px 51px;background:#ff712f;box-shadow:0 0 9px #ff6812aa}
-.face span{position:absolute;bottom:0;left:0;width:100%;color:var(--text-secondary);font-variant-numeric:tabular-nums}
-.face strong{margin-left:4px;color:var(--foreground);font-weight:500}

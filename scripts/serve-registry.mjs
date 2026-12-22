@@ -66,5 +66,5 @@ http
   })
   .listen(4512, "127.0.0.1", () => {
     console.log("Plywave registry running at " + origin + "/r/registry.json");
-    console.log("From your React project: node ./plywave-kit/plywave.mjs add precision-dial");
+    console.log("From your React project: node ./plywave-kit/plywave.mjs add button");
   });

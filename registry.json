@@ -6430,29 +6430,6 @@
       }
     },
     {
-      "name": "precision-dial",
-      "type": "registry:ui",
-      "title": "Precision dial",
-      "description": "Adjust a percentage by dragging vertically, tapping the scale or using the arrow keys.",
-      "categories": [
-        "inputs"
-      ],
-      "dependencies": [],
-      "registryDependencies": [],
-      "files": [
-        {
-          "path": "registry/components/precision-dial/precision-dial.tsx",
-          "type": "registry:component",
-          "target": "@components/plywave/precision-dial/precision-dial.tsx"
-        },
-        {
-          "path": "registry/components/precision-dial/precision-dial.module.css",
-          "type": "registry:component",
-          "target": "@components/plywave/precision-dial/precision-dial.module.css"
-        }
-      ]
-    },
-    {
       "name": "form-field",
       "type": "registry:ui",
       "title": "Form field",
