@@ -71,8 +71,8 @@ export function Product({product:p,look,change}){
   </main>
 }
 const plans=[
-  ["Free",0,"Try every design.",["All 30 live previews","Plywave, Minimal and Terminal CSS","Six React controls","Local installer and MCP server"]],
-  ["Individual",prices.Individual/100,"One developer, billed annually.",["All 30 CSS styles",`${totals.Components} components, ${totals.Blocks} block entries and ${totals.Screens} screens`,"Local MCP access to all kit items","Five React starter templates","Builder exports and full source"]],
+  ["Free",0,"Try every design.",["All 30 live previews","Plywave, Minimal and Terminal CSS","Six React controls","Hosted MCP and local kit"]],
+  ["Individual",prices.Individual/100,"One developer, billed annually.",["All 30 CSS styles",`${totals.Components} components, ${totals.Blocks} block entries and ${totals.Screens} screens`,"Hosted and local MCP access","Five React starter templates","Builder exports and full source"]],
   ["Lifetime",prices.Lifetime/100,"One developer, lifetime access.",["Everything in Individual","Lifetime downloads","Future library updates","No renewal fees"]],
   ["Team",prices.Team/100,"Lifetime access for five.",["Everything in Lifetime","Five developer seats","Separate access codes","Client projects"]]
 ];

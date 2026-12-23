@@ -1,4 +1,11 @@
 {
-  "outputDirectory":"dist",
-  "functions":{"api/access.js":{"includeFiles":"{paid/kit.zip,paid/public/r/*.json,public/r/*.json,registry/looks.css,web/Canvas.jsx}"}}
+  "outputDirectory": "dist",
+  "functions": {
+    "api/access.js": {
+      "includeFiles": "{paid/agent.key,paid/kit.zip,paid/public/r/*.json,public/r/*.json,registry/looks.css,web/Canvas.jsx}"
+    },
+    "api/mcp.js": {
+      "includeFiles": "{paid/agent.key,paid/free-index.json,paid/agent-index.json,paid/public/r/*.json,public/r/*.json}"
+    }
+  }
 }

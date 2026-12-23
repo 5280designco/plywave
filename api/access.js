@@ -1,3 +1,4 @@
+import {issueAgentToken} from "../server/agent-token.js";
 import {randomBytes} from "node:crypto";
 import {readFileSync,existsSync} from "node:fs";
 import {plans} from "../web/access.js";
@@ -41,7 +42,7 @@ export default async function access(req,res){
   res.setHeader("Cross-Origin-Resource-Policy","same-origin");
   const send=(status,data)=>res.status(status).json(data);
   const {action,name}=req.query;
-  const post=["cancel","checkout","restore","logout","codes"].includes(action);
+  const post=["agent-token","cancel","checkout","restore","logout","codes"].includes(action);
   const origin=req.headers.origin;
   if(post?(req.method!=="POST"||!origins.has(origin)||origin!=="https://"+req.headers.host||
     req.headers["content-type"]!=="application/json"):req.method!=="GET")return send(403,{error:"Invalid request"});
@@ -74,6 +75,7 @@ export default async function access(req,res){
     const license=await verify(code);
     if(action==="status")return send(200,{ready,plan:license?.plan,seat:license?.seat,periodEnd:license?.sub?.current_period_end,canceling:license?.sub?.cancel_at_period_end});
     if(!license)return send(403,{error:"Paid access required"});
+    if(action==="agent-token")return send(200,issueAgentToken(license.sub?.current_period_end));
     if(action==="cancel"){
       if(!license.sub?.id)return send(400,{error:"No annual subscription"});
       const result=await stripe("/"+license.sub.id,{cancel_at_period_end:"true"},"subscriptions");

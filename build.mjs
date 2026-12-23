@@ -1,3 +1,4 @@
+import {randomBytes} from "node:crypto";
 import {packageAgent} from "./scripts/agent-kit.mjs";
 import { rawStyles } from "./scripts/style-import.mjs";
 import fs from "node:fs";
@@ -23,6 +24,8 @@ await import("./scripts/audio.mjs");
 // Compile only the live preview. Keep the installable sources out of dist.
 fs.rmSync("paid",{recursive:true,force:true});
 fs.mkdirSync("paid/public/r",{recursive:true});
+// Fresh deployment-scoped key. Never include it in dist or either downloadable archive.
+fs.writeFileSync("paid/agent.key",randomBytes(32),{mode:0o600});
 const bundle=process.env.PLYWAVE_PRO?JSON.parse(brotliDecompressSync(Buffer.from(process.env.PLYWAVE_PRO,"base64"))):null;
 const previews=[];
 for(const item of catalog.filter(i=>i.premium)){
@@ -136,7 +139,7 @@ for(const {slug} of products){
 }
 write("paid/templates/README.md","Import any template TSX file into a React app with TypeScript and CSS support. Keep starters and registry alongside templates. Set the style prop to a preset ID. Each view uses local demo data.");
 packageAgent("paid",true);
-execFileSync("zip",["-qr","kit.zip","templates","public/r","agent-index.json","plywave-mcp.mjs","MCP.md"],{cwd:"paid"});
+execFileSync("zip",["-qr","kit.zip","templates","public/r","agent-index.json","plywave-mcp.mjs","mcp-tools.mjs","MCP.md"],{cwd:"paid"});
 execFileSync("zip", [
   "-qr",
   "paid/kit.zip",
@@ -206,6 +209,7 @@ try{
   }
   for(const file of ["plywave.mjs","LICENSE"])fs.copyFileSync(file,temp+"/"+file);
   packageAgent(temp,false);
+  fs.copyFileSync(temp+"/agent-index.json","paid/free-index.json");
   write(temp+"/looks.css",freeCss);
   write(temp+"/README.md","Extract into plywave-kit in your React project. Run node ./plywave-kit/plywave.mjs add "+freeItems.join(" ")+". Install the dependencies printed by the command. Import foundation.css and looks.css. Set data-ply to original, swiss or terminal. For local MCP setup see MCP.md.");
   execFileSync("zip",["-qr",path.resolve("dist/plywave-free.zip"),"."],{cwd:temp});

@@ -14,6 +14,7 @@ export function packageAgent(directory, full) {
     return {name:i.name,title:i.title,section:i.section,category:i.category,description:i.desc,id};
   });
   const styles=looks.filter(([id])=>full || freeLooks.includes(id));
+  fs.copyFileSync("mcp-tools.mjs",directory+"/mcp-tools.mjs");
   fs.copyFileSync("MCP.md",directory+"/MCP.md");
   fs.copyFileSync("plywave-mcp.mjs",directory+"/plywave-mcp.mjs");
   fs.writeFileSync(directory+"/agent-index.json",JSON.stringify({items,styles}));

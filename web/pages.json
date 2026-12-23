@@ -43,7 +43,7 @@
   ],
   "/docs/ai": [
     "AI & MCP",
-    "Connect your coding agent to the Plywave kit with Model Context Protocol (MCP). Search the library, inspect real React files and follow your chosen style directly in your editor."
+    "Use Model Context Protocol (MCP) to give your coding agent access to real React source and style rules. Connect online or run the kit locally."
   ],
   "/roadmap": [
     "Roadmap",

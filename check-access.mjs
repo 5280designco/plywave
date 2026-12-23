@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import {validAgentToken} from "./server/agent-token.js";
 import access from "./api/access.js";
 const origin="https://plywave.dev";
 async function call(action,body,cookie="",name,host="plywave.dev"){
@@ -40,6 +41,12 @@ for(const plan of ["Individual","Lifetime","Team"]){
    session.subscription.status="active";
    session.subscription.cancel_at_period_end=true;
  }else assert.equal((await call("cancel",{},cookie)).code,400);
+ const issued=await call("agent-token",{},cookie);
+ assert.equal(issued.code,200);
+ assert(validAgentToken("Bearer "+issued.body.token));
+ assert(!issued.body.token.includes(session.id));
+ assert.equal((await call("agent-token",{})).code,403);
+ assert.equal((await call("agent-token",null,cookie)).code,403);
  const codes=(await call("codes",{},cookie)).body.codes;
  assert.equal(codes.length,plan==="Team"?5:1);
  const seat=await call("restore",{code:codes.at(-1)[1]});
@@ -48,6 +55,7 @@ for(const plan of ["Individual","Lifetime","Team"]){
  for(const action of ["kit","styles","item","builder"])assert.equal((await call(action,null,cookie,"crm-contacts")).code,200);
  assert.equal((await call("item",null,cookie,"../package")).code,404);
  session.payment_intent.latest_charge.amount_refunded=100;
+ assert.equal((await call("agent-token",{},cookie)).code,403);
  assert.equal((await call("kit",null,cookie)).code,403);
 }
 console.log("Mock Stripe checks passed");

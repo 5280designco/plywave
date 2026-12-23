@@ -1,3 +1,4 @@
+import {Hosted} from "./hosted";
 import {useState} from "react";
 import {Kit} from "./access.jsx";
 import {freeLooks} from "./access.js";
@@ -7,6 +8,17 @@ import {totals} from "./inventory.js";
 const sample="Use Plywave’s list_styles and search_components tools. Find button and switch, inspect both with get_component, then use get_design_rules for terminal. Build a keyboard-accessible preferences form with a Save button. Show me the planned changes first.";
 
 export function AgentSetup({Clip}){
+  const [local,setLocal]=useState(false);
+  return <>
+    <div className="agentClients connectMode" role="group" aria-label="Connection method">
+      <button aria-pressed={!local} onClick={()=>setLocal(false)}>Hosted</button>
+      <button aria-pressed={local} onClick={()=>setLocal(true)}>Local kit</button>
+    </div>
+    {local?<LocalSetup Clip={Clip}/>:<Hosted Clip={Clip}/>}
+  </>;
+}
+
+function LocalSetup({Clip}){
   const [client,setClient]=useState("Cursor");
   const [folder,setFolder]=useState("");
   const path=folder.trim().replaceAll("\\","/").replace(/\/+$/,"");
