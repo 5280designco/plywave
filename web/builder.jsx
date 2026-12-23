@@ -1,3 +1,5 @@
+import {BuilderAI} from "./builder-ai";
+import {Sparkles} from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 import {
   PanelTop,
@@ -33,7 +35,6 @@ import {
   Download,
   ArrowLeft,
   Search,
-  SquarePen,
   Layers,
 } from "lucide-react";
 import { Canvas } from "./Canvas";
@@ -241,7 +242,7 @@ function Sheet({ close, children, title }) {
     ref.current.showModal();
   }, []);
   return (
-    <dialog className="buildSheet" ref={ref} onCancel={close}>
+    <dialog className={title==="AI builder"?"buildSheet assistSheet":"buildSheet"} aria-label={title} ref={ref} onCancel={close}>
       <div className="between">
         <h2>{title}</h2>
         <button aria-label="Close" onClick={close}>
@@ -558,6 +559,7 @@ export function Builder({ look, change }) {
       <div className="buildBody">
         {!preview && (
           <aside className="palette">
+            <button className="buildAction assistOpen" onClick={()=>open("assist")}><Sparkles/> AI builder</button>
             <button className="buildAction" onClick={() => open("new")}>
               <Plus /> New page
             </button>
@@ -649,7 +651,7 @@ export function Builder({ look, change }) {
             {s && (
               <>
                 <div className="propTools">
-                  <SquarePen size={16} />
+                  {iconBtn(Sparkles,"Edit with AI",()=>open("assist"))}
                   {iconBtn(
                     ArrowUp,
                     "Move up",
@@ -713,6 +715,18 @@ export function Builder({ look, change }) {
           </aside>
         )}
       </div>
+      {modal==="assist"&&(
+        <Sheet title="AI builder" close={()=>open("")}>
+          <BuilderAI source={p} selected={s} make={make} hints={hints} commit={({project,focus})=>{
+            apply(project);
+            select(focus);
+            target.current=focus;
+            tab("page");
+            open("");
+            notice("Changes applied · Use Undo to revert");
+          }}/>
+        </Sheet>
+      )}
       {modal === "new" && (
         <Sheet title="New page" close={() => open("")}>
           <p>

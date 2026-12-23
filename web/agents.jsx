@@ -10,7 +10,7 @@ const sample="Use Plywave’s list_styles and search_components tools. Find butt
 export function AgentSetup({Clip}){
   const [local,setLocal]=useState(false);
   return <>
-    <a className="btn" href="/playground">Try the AI Playground ↗</a>
+    <a className="btn" href="/playground">Try the AI Playground ↗</a>{" "}<a className="btn" href="/builder">Open AI builder ↗</a>
     <div className="agentClients connectMode" role="group" aria-label="Connection method">
       <button aria-pressed={!local} onClick={()=>setLocal(false)}>Hosted</button>
       <button aria-pressed={local} onClick={()=>setLocal(true)}>Local kit</button>
@@ -47,7 +47,7 @@ function LocalSetup({Clip}){
     <h2>3. Try your first prompt</h2>
     <blockquote>{sample}</blockquote>
     <Clip value={sample}>Copy prompt</Clip>
-    <p>Look for five tools in your client. If none appear, confirm that Node is on your PATH and that <code>agent-index.json</code> is beside <code>plywave-mcp.mjs</code>.</p>
+    <p>Look for six tools in your client. If none appear, confirm that Node is on your PATH and that <code>agent-index.json</code> is beside <code>plywave-mcp.mjs</code>.</p>
     <h2>What your agent can read</h2>
     <p>The local server reads the kit you downloaded. It cannot edit your project or call a hosted Plywave service. Your agent may send tool results to its model provider. Keep licensed source private and review edits before applying them.</p>
     <a className="btn" href="/llms.txt" download>Download catalog instead</a>

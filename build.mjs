@@ -139,7 +139,7 @@ for(const {slug} of products){
 }
 write("paid/templates/README.md","Import any template TSX file into a React app with TypeScript and CSS support. Keep starters and registry alongside templates. Set the style prop to a preset ID. Each view uses local demo data.");
 packageAgent("paid",true);
-execFileSync("zip",["-qr","kit.zip","templates","public/r","agent-index.json","plywave-mcp.mjs","mcp-tools.mjs","MCP.md"],{cwd:"paid"});
+execFileSync("zip",["-qr","kit.zip","templates","public/r","agent-index.json","plywave-mcp.mjs","mcp-tools.mjs","edit-plan.mjs","MCP.md"],{cwd:"paid"});
 execFileSync("zip", [
   "-qr",
   "paid/kit.zip",

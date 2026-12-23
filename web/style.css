@@ -3609,3 +3609,21 @@ select {
   .pgPart button {min-height:40px;min-width:36px}
   .pgView {overscroll-behavior:auto}
 }
+
+.builder .assistOpen {background:var(--ink);color:var(--bg);justify-content:center}
+.builder .assistOpen svg {color:var(--orange)}
+.buildSheet.assistSheet {width:min(780px,95vw);max-height:90dvh;overscroll-behavior:contain}
+.assistForm .agentClients {margin-top:20px}
+.assistForm label {display:block;font-weight:550;margin-top:18px;font-size:14px}
+.assistForm textarea {display:block;resize:vertical;border:1px solid var(--line);border-radius:12px;line-height:1.5;padding:14px;font-size:16px;width:100%;margin-top:9px;color:var(--ink);background:var(--bg);font-family:inherit}
+.assistForm textarea:focus {outline:2px solid var(--orange)}
+.assistForm [role=alert] {color:var(--orange)}
+.assistExamples,.assistActions {display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.assistExamples button {border-radius:16px;border:1px solid var(--line);padding:7px 11px;font-size:12px;text-align:left}
+.assistExamples button:hover {background:var(--soft);border-color:var(--secondary)}
+.assistActions {gap:14px;margin-top:20px}
+.assistActions button:disabled {opacity:.45;cursor:default}
+.assistPreview {max-height:49dvh;overflow:auto;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+.assistChanges {padding-left:20px;max-height:110px;overflow:auto;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+.assistChanges li::marker {color:var(--orange)}
+@media(max-width:600px){.buildSheet.assistSheet{padding:16px}.assistForm label small{display:block;margin-top:4px}}

@@ -21,7 +21,7 @@ Run one command from the project root. It prints configuration without editing a
 | VS Code | `node ./plywave-kit/plywave-mcp.mjs --config vscode` | `.vscode/mcp.json` |
 | Codex | `node ./plywave-kit/plywave-mcp.mjs --config codex` | `~/.codex/config.toml` |
 
-Preserve existing server entries. Restart your client, enable Plywave and check the five tools. If startup fails, check that Node is on the client’s PATH and that agent-index.json is next to plywave-mcp.mjs. Run the command again if you move the folder.
+Preserve existing server entries. Restart your client, enable Plywave and check the six tools. If startup fails, check that Node is on the client’s PATH and that agent-index.json is next to plywave-mcp.mjs. Run the command again if you move the folder.
 
 ## Try this prompt
 
@@ -36,3 +36,11 @@ The server reads files in this kit. Your agent may transmit tool results to its 
 Ask your agent to call `compose_page` with an available style ID, an optional public title and up to 12 distinct section names in order. A free example uses `{"id":"terminal","sections":["sidebar","metrics","chart","table"],"title":"Sales report"}`. Open the returned preview link to try the layout in the playground. The link contains the public title, style and section IDs. Avoid private titles. Example content is illustrative. Source access still follows your kit.
 
 The playground also matches keywords locally without contacting an AI service. Use Copy AI prompt to continue in your editor or Edit in builder for a separate draft in this browser tab.
+
+## Edit an existing page
+
+In Builder, open AI builder and choose AI agent. Copy the brief into your client. Ask it to call `edit_page` and return the resulting JSON. Paste the plan into Builder, review the proposed changes and apply them together. Undo restores the previous layout. This tool prepares a proposal and cannot modify a browser draft remotely.
+
+An example request to the tool is `{"mode":"edit","style":"terminal","changes":[{"op":"add","type":"faq","title":"Questions","text":"How do I start?|Open the setup guide."}]}`. Use existing IDs from the brief to move, remove or update sections. The brief omits existing section content and links. Keep sensitive information out of your requests.
+
+Quick edit uses local commands without a model. On device appears when the browser reports a ready LanguageModel. It runs the brief locally.

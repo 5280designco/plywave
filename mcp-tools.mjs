@@ -1,10 +1,11 @@
+import {planProperties,validatePlan,sections} from "./edit-plan.mjs";
 const string={type:"string"};
 const tool=(name,description,properties={},required=[])=>({
   name,description,inputSchema:{type:"object",properties,required,additionalProperties:false},
   annotations:{readOnlyHint:true,openWorldHint:false}
 });
-const sections="header hero logos features metrics pricing quote faq cta contact footer sidebar chart table tasks settings dialog".split(" ");
 export const tools=[
+  tool("edit_page","Prepare an edit for review in Plywave Builder. Return the JSON to the user. Use mode edit to preserve existing sections, new to replace the page. Add requires type. Update, move and remove require the section id. Use before for placement or omit it to append. Fields are plain text. Do not include URLs or private data.",planProperties,["mode","changes"]),
   tool("compose_page","Create a shareable Plywave playground preview from ordered section IDs, a style ID from list_styles and an optional short public page title. Use sidebar for dashboards. Keep private data out of the URL.",{
     sections:{type:"array",items:{type:"string",enum:sections},uniqueItems:true,minItems:1,maxItems:12},
     id:string,title:{type:"string",maxLength:60}
@@ -15,6 +16,10 @@ export const tools=[
   tool("get_design_rules","Get project instructions for a style ID.",{id:string},["id"])
 ];
 export function call(name,args,{items,styles},read){
+  if(name==="edit_page"){
+    if(args?.style&&!styles.some(([id])=>id===args.style))throw Error("Choose a style ID from list_styles.");
+    return validatePlan(args);
+  }
   if(name==="compose_page"){
     const parts=args?.sections;
     if(!Array.isArray(parts)||!parts.length||parts.length>12||new Set(parts).size!==parts.length||

@@ -1,0 +1,34 @@
+import assert from "node:assert/strict";
+import {quickPlan,instructions} from "../web/builder-commands.js";
+import {applyPlan,validatePlan} from "../edit-plan.mjs";
+import {call} from "../mcp-tools.mjs";
+import {looks as styles} from "../web/looks.js";
+const make=(type,id)=>({type,id,title:type,text:"private",target:"",label:type,space:12,action:""});
+const source={name:"Original",look:"swiss",items:["header","hero","pricing","faq","footer"].map((t,i)=>make(t,"section-"+i))};
+const reference=structuredClone(source);
+const run=q=>applyPlan(source,quickPlan(q,source,source.items[1],make),make,styles).project;
+const a=run("Add a chart after hero and switch to Terminal");
+assert.equal(a.items[2].type,"chart");
+assert.equal(a.look,"terminal");
+assert.equal(new Set(a.items.map(i=>i.id)).size,6);
+assert.equal(run('Change hero title to "My studio"').items[1].title,"My studio");
+assert.equal(run('Change selected button to "Try free"').items[1].action,"Try free");
+assert.equal(run("Move pricing before hero").items[1].type,"pricing");
+assert.equal(run("Remove FAQ").items.length,4);
+assert.equal(run("Build a CRM dashboard in Blueprint").items[0].type,"sidebar");
+const service=run('Build a landing page for an insulation company called "North" in Minimal');
+assert(service.items.some(i=>i.type==="contact"));
+assert(service.items.find(i=>i.type==="hero").text.includes("insulation"));
+assert.equal(service.name,"North");
+assert.equal(run("Set hero spacing to 32").items[1].space,32);
+assert(!instructions("Change the hero",source,source.items[1],{}).includes("private"));
+const plan={mode:"edit",changes:[{op:"update",id:"section-1",title:"Updated"}]};
+assert.deepEqual(call("edit_page",plan,{styles}),plan);
+assert.equal(applyPlan(source,plan,make,styles).project.items[1].title,"Updated");
+for(const change of [{op:"update",id:"section-1",target:"https://example.org"},{op:"add",type:"__proto__"},{op:"remove",id:"section-99"},{op:"add",type:"hero",space:200},{op:"update",id:"section-0",text:3}]){
+ assert.throws(()=>applyPlan(source,{mode:"edit",changes:[change]},make,styles));
+}
+assert.throws(()=>validatePlan({mode:"new",changes:[]}));
+assert.throws(()=>run("Add sidebar then add sidebar"));
+assert.deepEqual(source,reference);
+console.log("Builder edits, preservation, input validation and agent handoff passed");
