@@ -31,7 +31,7 @@ for(const plan of ["Individual","Lifetime","Team"]){
  assert.equal(session.amount_total,({Individual:9900,Lifetime:17900,Team:49900})[plan]);
  const cookie=checkout.headers["Set-Cookie"].split(";")[0];
  assert.equal((await call("kit",null,cookie)).code,403);
- Object.assign(session,{status:"complete",payment_status:"paid",payment_intent:{status:"succeeded",latest_charge:{amount_refunded:0,paid:true,disputed:false}}});
+ Object.assign(session,{created:1750000000,status:"complete",payment_status:"paid",payment_intent:{status:"succeeded",latest_charge:{amount_refunded:0,paid:true,disputed:false}}});
  assert.equal(session.mode,plan==="Individual"?"subscription":"payment");
  if(plan==="Individual"){
    session.subscription={id:"sub_example",status:"active",current_period_end:Date.now()/1000+4000,latest_invoice:{paid:true,amount_paid:9900,currency:"usd",charge:session.payment_intent.latest_charge}};
@@ -41,6 +41,10 @@ for(const plan of ["Individual","Lifetime","Team"]){
    session.subscription.status="active";
    session.subscription.cancel_at_period_end=true;
  }else assert.equal((await call("cancel",{},cookie)).code,400);
+ const info=(await call("status",null,cookie)).body;
+ assert.deepEqual(info.purchase,{amount:session.amount_total,created:session.created});
+ assert.equal(info.seat,1);
+ assert(!JSON.stringify(info).includes(session.id));
  const issued=await call("agent-token",{},cookie);
  assert.equal(issued.code,200);
  assert(validAgentToken("Bearer "+issued.body.token));
@@ -51,7 +55,13 @@ for(const plan of ["Individual","Lifetime","Team"]){
  assert.equal(codes.length,plan==="Team"?5:1);
  const seat=await call("restore",{code:codes.at(-1)[1]});
  assert.equal(seat.code,200);
- if(plan==="Team")assert.equal((await call("codes",{},seat.headers["Set-Cookie"])).body.codes.length,1);
+ if(plan==="Team"){
+   const member=seat.headers["Set-Cookie"];
+   assert.deepEqual((await call("codes",{},member)).body.codes,[codes.at(-1)]);
+   const status=(await call("status",null,member)).body;
+   assert.equal(status.seat,5);
+   assert.equal(status.purchase,undefined);
+ }
  for(const action of ["kit","styles","item","builder"])assert.equal((await call(action,null,cookie,"crm-contacts")).code,200);
  assert.equal((await call("item",null,cookie,"../package")).code,404);
  session.payment_intent.latest_charge.amount_refunded=100;

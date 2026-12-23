@@ -1,4 +1,4 @@
-import {useState} from "react";
+import {useState,useEffect} from "react";
 import {PlugZap,CheckCircle,KeyRound} from "lucide-react";
 import {request,useAccess} from "./access.jsx";
 
@@ -11,13 +11,25 @@ function configuration(client,paid){
   return JSON.stringify({[client==="VS Code"?"servers":"mcpServers"]:{plywave:server}},null,2);
 }
 
-export function Hosted({Clip}){
+export function Hosted({Clip,dashboard=false}){
+  const {plan,seat}=useAccess();
+  return <Connection key={plan+"-"+seat} Clip={Clip} initialPaid={dashboard&&!!plan}/>
+}
+function Connection({Clip,initialPaid}){
   const {plan}=useAccess();
   const [client,select]=useState("Cursor");
   const [credential,setCredential]=useState(null);
   const [status,report]=useState("");
   const [busy,wait]=useState(false);
-  const [paid,choose]=useState(false);
+  const [paid,choose]=useState(initialPaid);
+  useEffect(()=>{
+    if(!credential)return;
+    const timer=setTimeout(()=>{
+      setCredential(null);
+      report("Token expired. Generate a new one.");
+    },Math.max(0,credential.expires*1000-Date.now()));
+    return ()=>clearTimeout(timer);
+  },[credential]);
   async function issue(){
     wait(true);report("");
     try{setCredential(await request("agent-token",{}))}

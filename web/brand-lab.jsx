@@ -5,7 +5,7 @@ import {freeLooks} from "./access.js";
 import {fonts,cleanBrand,brandTokens,emptyBrand,activeKey} from "./brand";
 const shelf="plywave.brand.saved.v1";
 const label=id=>looks.find(([v])=>id===v)?.[1];
-function readSaved(){
+export function readSaved(){
   try{return JSON.parse(localStorage.getItem(shelf)).map(cleanBrand).filter(Boolean).slice(0,24)}catch{return []}
 }
 function Swatch({name,value,defaultColor,set}){

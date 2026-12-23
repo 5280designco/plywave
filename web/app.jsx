@@ -1,3 +1,5 @@
+import {Dashboard} from "./dashboard";
+import {UserRound} from "lucide-react";
 import {activeBrand,brandCSS} from "./brand";
 import {CompareStudio} from "./studio";
 import {AgentSetup,ItemPrompt} from "./agents";
@@ -67,10 +69,10 @@ function Logo() {
     </a>
   );
 }
-function SavedLink() {
+function DashboardLink() {
   return (
-    <a aria-label="Saved library" href="/account">
-      <Bookmark size={19} />
+    <a aria-label="Dashboard" title="Dashboard and saved items" href="/account">
+      <UserRound size={19} />
     </a>
   );
 }
@@ -263,6 +265,7 @@ function Library({ page, choose, saved, toggle }) {
   );
   return (
     <main className="wrap library">
+      {page==="My library"&&<a href="/account">← Dashboard</a>}
       <h1>{page}</h1>
       <p>
         {
@@ -516,7 +519,7 @@ function Detail({ item: i, saved, toggle, look, change }) {
             />
           </label>
           <Clip value={[i.title, i.desc, note].join("\n")}>Copy brief</Clip>{" "}
-          <a className="btn" href="/account">
+          <a className="btn" href="/account/saved">
             Saved items
           </a>
         </section>
@@ -909,7 +912,7 @@ function Site() {
                 {/Mac|iPhone|iPad/.test(navigator.platform) ? "⌘ K" : "Ctrl K"}
               </kbd>
             </button>
-            <SavedLink />
+            <DashboardLink />
             <button
               aria-label="Toggle theme"
               onClick={() => set(theme === "dark" ? "light" : "dark")}
@@ -955,7 +958,9 @@ function Site() {
         <Detail key={page} {...{ item, saved, toggle, look, change }} />
       ) : pages[page] ? (
         <Content key={page} path={page} />
-      ) : ["/account", "/pro", "/components/free", "/components/pro"].includes(
+      ) : page === "/account" ? (
+        <Dashboard {...{saved,active,setActive,change,look,Clip}}/>
+      ) : ["/account/saved", "/pro", "/components/free", "/components/pro"].includes(
           page,
         ) ? (
         <Library

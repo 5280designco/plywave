@@ -3714,3 +3714,27 @@ select {
 .brandPalette button:hover {border-color:var(--secondary)}
 .brandPalette i {width:14px;height:14px;border:1px solid #8885;border-radius:50%}
 .brandPalette i+i {margin-left:-11px}
+
+.dash {max-width:1080px;padding-block:clamp(32px,6vw,76px);overflow-wrap:anywhere}
+.dash h1 {font-size:clamp(38px,5vw,64px);letter-spacing:-.055em;margin:0 0 28px}
+.dash h1 span,.dashGrid h2 svg,.dash summary svg:first-child {color:var(--orange)}
+.dashGrid {display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:start}
+.dashGrid>section,.dash details {min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,32px)}
+.dashGrid h2,.dash summary {display:flex;align-items:center;gap:10px;font-size:21px;font-weight:600;letter-spacing:-.035em;margin:0}
+.dash p,.dash [role=status],.dashChoice small {color:var(--secondary);font-size:14px;line-height:1.6}
+.dash p {margin:12px 0 16px}
+.dash p:empty {margin:0}
+.dash .btn {max-width:100%;margin:4px 0}
+.dash .storeFAQ,.dashGrid .dashDesigns {padding-top:24px;margin:24px 0 8px;border-top:1px solid var(--line)}
+.dash form {display:flex;flex-wrap:wrap;gap:6px}
+.dash form input {min-width:0;flex:1 1 170px}
+.dashChoice {width:100%;display:flex;align-items:center;gap:10px;padding:12px;text-align:left;border-radius:10px;font-size:14px}
+.dashChoice span {flex:1}
+.dashChoice i {width:16px;height:16px;border-radius:50%}
+.dashChoice:hover,.dashChoice[aria-pressed=true] {background:var(--soft)}
+.dash details {margin-top:16px}
+.dash summary {cursor:pointer;list-style:none}
+.dash summary svg:last-child {margin-left:auto}
+.dash details[open] summary svg:last-child {transform:rotate(180deg)}
+.dash .agentSetup {margin-bottom:0}
+@media(max-width:800px){.dashGrid {grid-template-columns:1fr}}

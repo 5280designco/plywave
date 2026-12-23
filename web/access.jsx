@@ -40,28 +40,35 @@ export function Checkout({plan}){
     {wait?"Opening Stripe…":ready?"Buy "+plan:ready===false?"Checkout unavailable":"Checking availability…"}
   </button>{error&&<p role="alert">Couldn’t open Stripe. Please try again.</p>}</>
 }
-export function License(){
+export function License({dashboard=false}){
+  const {plan,seat}=useAccess();
+  return <LicensePanel key={plan+"-"+seat} dashboard={dashboard}/>
+}
+function LicensePanel({dashboard}){
+  const destination=dashboard?"/account":"/pricing";
   const {plan,seat,ready,periodEnd,canceling}=useAccess();
   const [note,set]=useState(""),[codes,show]=useState([]);
   const returned=typeof location!=="undefined"&&new URLSearchParams(location.search).has("complete");
   async function restore(e){
     e.preventDefault();
-    try{await request("restore",{code:e.currentTarget.elements.code.value.trim()});location.replace("/pricing")}
+    try{await request("restore",{code:e.currentTarget.elements.code.value.trim()});location.replace(destination)}
     catch{set("Couldn’t verify that access code. Check it and try again.")}
   }
   return <section className="storeFAQ">
     <h2>{plan?plan+" access · Seat "+seat:"Already purchased?"}</h2>
+    {plan&&!dashboard&&<a className="btn" href="/account">Open dashboard</a>}
     {plan?<><p>Save your access code somewhere private to restore downloads on another device. {(plan==="Team"||plan==="Agency")&&seat===1?"Give each teammate one separate code. Keep seat 1 for yourself.":""}</p>
       {plan==="Individual"&&periodEnd&&<p>{canceling?"Access ends":"Renews for $99 on"} {new Date(periodEnd*1000).toLocaleDateString()}.{" "}
         {!canceling&&<button className="btn" onClick={async()=>{
           if(!window.confirm("Cancel automatic renewal? Access continues through your paid year."))return;
-          try{await request("cancel",{});location.replace("/pricing")}catch{set("Couldn’t cancel renewal. Please try again.")}
+          try{await request("cancel",{});location.replace(destination)}catch{set("Couldn’t cancel renewal. Please try again.")}
         }}>Cancel renewal</button>}</p>}
-      <button className="btn" onClick={async()=>{try{show((await request("codes",{})).codes)}catch{set("Couldn't load codes. Retry in a moment.")}}}>Show access codes</button>{" "}
-      <button className="btn" onClick={async()=>{try{await request("logout",{});location.replace("/pricing")}catch{set("Couldn’t sign out. Try again.")}}}>Sign out</button>
+      <button className="btn" aria-expanded={!!codes.length} onClick={async()=>{set("");if(codes.length)return show([]);try{show((await request("codes",{})).codes)}catch{set("Couldn't load codes. Retry in a moment.")}}}>{codes.length?"Hide":"Show"} access codes</button>{" "}
+      <button className="btn" onClick={async()=>{try{await request("logout",{});location.replace(destination)}catch{set("Couldn’t sign out. Try again.")}}}>Sign out</button>
       {codes.map(([n,code])=><p key={n}><button className="btn" onClick={()=>writeClipboard(code).then(()=>set("Copied seat "+n)).catch(()=>set("Select the code to copy it."))}>Copy seat {n}</button> <code style={{overflowWrap:"anywhere"}}>{code}</code></p>)}
     </>:<>
       {returned&&<p role="status">Verifying your order. If access doesn’t appear, refresh this page before attempting another purchase.</p>}
+      {ready===false&&<p role="alert">Access verification is unavailable. Reload to retry.</p>}
       <form onSubmit={restore}><input className="btn" type="password" name="code" required aria-label="Access code" placeholder="Enter access code" autoComplete="off"/> <button disabled={!ready} className="btn">Restore access</button></form>
     </>}
     <p role="status">{note}</p>

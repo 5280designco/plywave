@@ -34,7 +34,7 @@ async function verify(code){
      (process.env.VERCEL_ENV==="production"&&!order.livemode))return;
   const codes=Array.from({length:(plan==="Team"||plan==="Agency")?5:1},(_,i)=>[i+1,id+"."+meta["seat"+(i+1)]]);
   const seat=codes.find(([n])=>meta["seat"+n]===key)?.[0];
-  if(seat)return {plan,seat,sub:annual?sub:null,codes:seat===1?codes:[codes[seat-1]]};
+  if(seat)return {plan,seat,purchase:seat===1?{amount:order.amount_total,created:order.created}:undefined,sub:annual?sub:null,codes:seat===1?codes:[codes[seat-1]]};
 }
 export default async function access(req,res){
   res.setHeader("Cache-Control","private, no-store, max-age=0");
@@ -73,7 +73,7 @@ export default async function access(req,res){
     }
     const code=action==="restore"?req.body?.code:req.headers.cookie?.match(/(?:^|; *)__Host-ply=([^;]+)/)?.[1];
     const license=await verify(code);
-    if(action==="status")return send(200,{ready,plan:license?.plan,seat:license?.seat,periodEnd:license?.sub?.current_period_end,canceling:license?.sub?.cancel_at_period_end});
+    if(action==="status")return send(200,{ready,purchase:license?.purchase,plan:license?.plan,seat:license?.seat,periodEnd:license?.sub?.current_period_end,canceling:license?.sub?.cancel_at_period_end});
     if(!license)return send(403,{error:"Paid access required"});
     if(action==="agent-token")return send(200,issueAgentToken(license.sub?.current_period_end));
     if(action==="cancel"){

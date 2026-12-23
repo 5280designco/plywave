@@ -29,7 +29,8 @@ export const routes = {
   "/templates/plywave-crm": "Plywave CRM",
   "/blog": "Journal",
   "/compare": "Compare",
-  "/account": "My library",
+  "/account": "Dashboard",
+  "/account/saved": "My library",
   "/components/free": "Free collection",
   "/components/pro": "Pro",
 };
