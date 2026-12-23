@@ -1,3 +1,4 @@
+import {comparisonMeta} from "./web/comparisons.js";
 import {randomBytes} from "node:crypto";
 import {packageAgent} from "./scripts/agent-kit.mjs";
 import { rawStyles } from "./scripts/style-import.mjs";
@@ -101,7 +102,7 @@ for (const i of catalog) {
 fs.writeFileSync(
   "dist/llms.txt",
   "# Plywave\n\nConnect your local kit at https://plywave.dev/docs/ai. Search with search_components, then read get_component before editing. Only install items in your kit.\n\n" +
-    Object.entries(guides).map(([url,g])=>"- ["+g.title+"](https://plywave.dev"+url+") "+g.description).join("\n")+"\n\n"+
+    Object.entries({...guides,...comparisonMeta}).map(([url,g])=>"- ["+g.title+"](https://plywave.dev"+url+") "+g.description).join("\n")+"\n\n"+
     catalog
       .map(
         (i) =>

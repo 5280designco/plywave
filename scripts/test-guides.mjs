@@ -24,3 +24,25 @@ for(const [path,g] of Object.entries(guides)){
   descriptions.add(g.description);
 }
 console.log(descriptions.size,"AI guides verified");
+
+import {comparisonMeta,comparisons} from "../web/comparisons.js";
+const hub=read("/compare/index.html");
+assert(read("/pricing/index.html").includes('href="/compare"'));
+for(const [path,meta] of Object.entries(comparisonMeta)){
+  const html=read(path+"/index.html");
+  const url="https://plywave.dev"+path;
+  assert(html.includes("<title>"+meta.title+" · Plywave</title>"));
+  assert(html.includes('name="description" content="'+meta.description+'"'));
+  assert(html.includes('rel="canonical" href="'+url+'"'));
+  assert(sitemap.includes("<loc>"+url+"</loc>"));
+  assert(read("/llms.txt").includes(url));
+  assert(html.includes("Years of access"));
+  if(path==="/compare")continue;
+  assert(hub.includes('href="'+path+'"'));
+  const c=comparisons[path];
+  assert(html.includes('data-ply="'+c.look+'"'));
+  assert(html.includes('href="/components/'+c.demo+'"'));
+  assert.equal(html.match(/<option /g)?.length,30);
+  for(const source of Object.values(c.sources))assert(html.includes('href="'+source+'"'));
+}
+console.log(Object.keys(comparisons).length,"comparisons and hub verified");

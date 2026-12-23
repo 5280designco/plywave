@@ -84,6 +84,7 @@ export function Pricing(){
     {ready===false&&<p role="status">Paid checkout is currently unavailable. Free downloads and previews are open.</p>}
     {plan&&<License/>}
     <p><a href="/docs/ai">Set up AI &amp; MCP</a> with any plan. Login and Sign in share source. The screens use a shared workspace starter.</p>
+    <p><a href="/compare">Compare Plywave with other React UI libraries ↗</a></p>
     <div className="planGrid">
       {plans.map(([name,cost,desc,features])=><section key={name} className="buyPanel">
         <div className="between"><h2>{name}</h2>{(plan||"Free")===name&&<span className="planStatus">Current plan</span>}</div>

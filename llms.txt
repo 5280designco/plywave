@@ -6,6 +6,13 @@ Connect your local kit at https://plywave.dev/docs/ai. Search with search_compon
 - [React UI library for Claude Code](https://plywave.dev/claude-code-ui-library) Set up Plywave in Claude Code with a project .mcp.json file. Try a React opacity slider and copy a prompt for an accessible, keyboard-tested implementation.
 - [MCP server for frontend development](https://plywave.dev/mcp-server-for-frontend-development) Test Plywave’s hosted MCP server for frontend development. Search React source, inspect dependencies and retrieve design rules, or run the local kit with Node.
 - [AI-ready React UI library](https://plywave.dev/ai-ready-react-ui-library) Explore React components, blocks and screens in 30 styles. Preview a free button, copy a style-aware prompt and take a page layout from AI Playground to Builder.
+- [Compare React UI libraries](https://plywave.dev/compare) Compare Plywave with six React UI libraries for landing pages, dashboards and forms. Try live components, explore MCP workflows and estimate license costs.
+- [Plywave vs Magic UI for React](https://plywave.dev/compare/magic-ui) Compare Magic UI and Plywave for animated React pages. Try a live headline in 30 styles and compare how each library fits an MCP workflow.
+- [Plywave vs Aceternity UI for React](https://plywave.dev/compare/aceternity-ui) Compare Aceternity UI and Plywave for a React launch page. Test a call to action, explore landing page workflows and compare licensing options.
+- [Plywave vs 21st.dev for React](https://plywave.dev/compare/21st-dev) Compare 21st.dev and Plywave for AI-assisted React development. Test a seat selector and see how an agent can reproduce your chosen design.
+- [Plywave vs Material UI for React](https://plywave.dev/compare/material-ui) Compare Material UI (MUI) and Plywave for React dashboards. Try notification switches in 30 styles and weigh package theming against editable source.
+- [Plywave vs Mantine for React](https://plywave.dev/compare/mantine) Compare Mantine and Plywave for React forms. Try a live tag input and compare Mantine’s hooks and AI tools with Plywave’s visual builder and source kit.
+- [Plywave vs Radix Primitives for React](https://plywave.dev/compare/radix-ui) Compare Radix UI Primitives and Plywave for a custom React design system. Try a checkbox and weigh unstyled primitives against ready-made visual presets.
 
 - [KPI drilldown](/components/blocks/kpi-drilldown) [Pro] Select a metric to compare three or six months of revenue, orders or traffic with the previous period.
 - [Precision dial](/components/precision-dial) [Pro] Adjust a percentage by dragging vertically, tapping the scale or using the arrow keys.

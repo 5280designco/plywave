@@ -130,29 +130,5 @@
     "Replace example records with typed props. Test the empty, loading and error views before connecting real accounts or billing.",
     "Keep a small example",
     "Save a working fixture with a few rows. It makes future visual changes easier to review and protects the block from unrelated changes in production data."
-  ],
-  "/compare/magic-ui": [
-    "Plywave and Magic UI",
-    "Compare the two libraries with a motion-heavy landing page.",
-    "Build the same headline",
-    "Choose a text effect in each library. Try a long translation, reduce motion and resize the viewport. Check how easily the effect can be interrupted.",
-    "Try Plywave",
-    "Start with Wave text, then inspect the source to see how the interaction handles hover and motion preferences."
-  ],
-  "/compare/aceternity-ui": [
-    "Plywave and Aceternity UI",
-    "Compare the effort required to adapt a hero to your product.",
-    "Test the artwork",
-    "Build a hero with a headline, supporting paragraph and one prominent action. Measure legibility in light and dark themes and verify that background effects never intercept a click.",
-    "Try Plywave",
-    "Start from the hero section block. Swap the example content, reduce the width to 360 pixels and check the order of the controls."
-  ],
-  "/compare/21st-dev": [
-    "Plywave and 21st.dev",
-    "Evaluate a component by the cost of maintaining it in your application.",
-    "Trace the dependencies",
-    "Select a form control from each option. Check its package requirements, stylesheet, keyboard support and how much setup another developer needs to reproduce it.",
-    "Try Plywave",
-    "Inspect the number field’s TSX and CSS files. Use the local registry to install it in a test branch and check the generated changes."
   ]
 }

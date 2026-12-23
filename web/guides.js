@@ -1,3 +1,4 @@
+import {comparisonMeta} from "./comparisons.js";
 export const guides={
   "/react-components-for-cursor":{
     title:"React components for Cursor",label:"Cursor",client:"Cursor",demo:"switch",style:"swiss",
@@ -46,5 +47,5 @@ export const guides={
 };
 export const defaultDescription="Switch between 30 styles on a live dashboard. Explore 271 React components, 142 blocks and 16 screens and connect your AI coding agent via hosted or local MCP.";
 export function metadata(path,title){
-  return {title:title+" · Plywave",description:guides[path]?.description||defaultDescription,url:"https://plywave.dev"+path};
+  return {title:title+" · Plywave",description:guides[path]?.description||comparisonMeta[path]?.description||defaultDescription,url:"https://plywave.dev"+path};
 }

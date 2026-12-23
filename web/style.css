@@ -3768,3 +3768,34 @@ select {
   .guideSteps p {margin-bottom:0}
   .guideDemo .agentClients button {padding:10px;font-size:13px}
 }
+
+.cmpOptions,.cmpCost {display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:24px}
+.cmpOptions a,.cmpCost {padding:clamp(18px,3vw,34px);border:1px solid var(--line);border-radius:18px;background:var(--panel)}
+.cmpOptions a:hover {border-color:var(--orange)}
+.cmpOptions h2,.cmpSelect,.cmpSources {display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cmpOptions h2 {font-size:clamp(20px,2vw,25px);margin:10px 0 0}
+.cmpOptions small,.cmpSources a {color:var(--orange)}
+.cmpOptions p {margin-bottom:0}
+.cmpCost {margin:40px 0;gap:32px}
+.cmpCost h2 {margin:0}
+.cmpCost .between {gap:10px;border-bottom:1px solid var(--line);padding:10px 0}
+.cmpCost strong {font-size:22px}
+.cmpCost p,.cmpSelect,.cmpSources {font-size:14px}
+.cmpSelect {padding:14px 18px 6px}
+.cmpSelect select {color:var(--ink);background:var(--bg);min-width:0;border:1px solid var(--line);padding:9px;border-radius:9px;font:inherit}
+.cmp .guideDemo small {display:block;padding:0 18px 16px;color:var(--secondary)}
+.cmpTopic {margin:52px 0 18px;font-size:30px}
+.cmp table {width:100%;border-collapse:collapse;text-align:left;table-layout:fixed;font-size:15px;line-height:1.6}
+.cmp td,.cmp th {text-align:left;vertical-align:top;padding:18px;border-bottom:1px solid var(--line);white-space:normal}
+.cmp th:first-child {width:20%}
+.cmp td {color:var(--secondary)}
+.cmp tr>:last-child {background:var(--soft)}
+.cmpSources {flex-wrap:wrap;justify-content:flex-start;margin:16px 0 36px;color:var(--secondary)}
+@media(max-width:760px){
+  .cmpOptions,.cmpCost {grid-template-columns:minmax(0,1fr)}
+  .cmp td,.cmp th {padding:12px 7px;font-size:14px}
+  .cmp tr {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cmp th:first-child {grid-column:1/-1;width:auto}
+  .cmp thead th:first-child {display:none}
+  .cmp table,.cmp thead,.cmp tbody {display:block}
+}

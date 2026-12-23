@@ -1,3 +1,4 @@
+import {comparisonMeta} from "./comparisons.js";
 import {guides} from "./guides.js";
 import { products } from "./products.js";
 import pages from "./pages.json" with { type: "json" };
@@ -29,13 +30,12 @@ export const routes = {
   "/templates": "Templates",
   "/templates/plywave-crm": "Plywave CRM",
   "/blog": "Journal",
-  "/compare": "Compare",
   "/account": "Dashboard",
   "/account/saved": "My library",
   "/components/free": "Free collection",
   "/components/pro": "Pro",
 };
-for(const [url,guide] of Object.entries(guides))routes[url]=guide.title;
+for(const [url,guide] of Object.entries({...guides,...comparisonMeta}))routes[url]=guide.title;
 for (const product of products) routes["/templates/" + product.slug] = product.name;
 for (const [path, [title]] of Object.entries(pages)) routes[path] = title;
 for (const item of catalog) routes[item.path] = item.title;

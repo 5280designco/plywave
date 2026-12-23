@@ -1,3 +1,5 @@
+import {Comparison} from "./compare";
+import {comparisonMeta} from "./comparisons";
 import {Guide} from "./guide";
 import {guides,metadata} from "./guides.js";
 import {Dashboard} from "./dashboard";
@@ -708,17 +710,7 @@ function Content({ path }) {
             paths={
               group === "blog"
                 ? peers.filter((p) => p !== path)
-                : group === "compare"
-                  ? [
-                      find(
-                        {
-                          "magic-ui": "wave-text",
-                          "aceternity-ui": "hero-section",
-                          "21st-dev": "number-field",
-                        }[path.split("/").pop()],
-                      ).path,
-                    ]
-                  : path === "/roadmap"
+                : path === "/roadmap"
                     ? ["/pro", "/docs/changelog"]
                     : ["/license", "/privacy", "/terms"].filter(
                         (p) => p !== path,
@@ -939,6 +931,8 @@ function Site() {
 
       {page === "/" ? (
         <Home {...{ choose, look, change }} />
+      ) : comparisonMeta[page] ? (
+        <Comparison key={page} path={page} demos={demos}/>
       ) : guides[page] ? (
         <Guide key={page} path={page} Clip={Clip} demos={demos}/>
       ) : page === "/playground" ? (
