@@ -1,3 +1,4 @@
+import {packageAgent} from "./scripts/agent-kit.mjs";
 import { rawStyles } from "./scripts/style-import.mjs";
 import fs from "node:fs";
 import { build } from "esbuild";
@@ -47,7 +48,7 @@ await build({
 });
 import "./scripts/build-starters.mjs";
 import { routes, aliases } from "./web/routes.js";
-import catalog from "./web/catalog.json" with { type: "json" };
+import catalog from "./web/inventory.js";
 import coverage from "./web/coverage.json" with { type: "json" };
 import { execFileSync } from "node:child_process";
 import path from "node:path";
@@ -89,7 +90,7 @@ for (const i of catalog) {
 }
 fs.writeFileSync(
   "dist/llms.txt",
-  "# Plywave\n\nExplore previews online. Install source from the appropriate download.\n\n" +
+  "# Plywave\n\nConnect your local kit at https://plywave.dev/docs/ai. Search with search_components, then read get_component before editing. Only install items in your kit.\n\n" +
     catalog
       .map(
         (i) =>
@@ -98,7 +99,7 @@ fs.writeFileSync(
           "](" +
           i.path +
           ") " +
-          (i.concept ? "[brief] " : "") +
+          (i.concept ? "[brief] " : i.pro ? "[Pro] " : "[Free] ") +
           i.desc,
       )
       .join("\n"),
@@ -134,7 +135,8 @@ for(const {slug} of products){
   write("paid/templates/"+slug+".tsx",templates[slug]);
 }
 write("paid/templates/README.md","Import any template TSX file into a React app with TypeScript and CSS support. Keep starters and registry alongside templates. Set the style prop to a preset ID. Each view uses local demo data.");
-execFileSync("zip",["-qr","kit.zip","templates","public/r"],{cwd:"paid"});
+packageAgent("paid",true);
+execFileSync("zip",["-qr","kit.zip","templates","public/r","agent-index.json","plywave-mcp.mjs","MCP.md"],{cwd:"paid"});
 execFileSync("zip", [
   "-qr",
   "paid/kit.zip",
@@ -203,7 +205,8 @@ try{
     write(temp+"/public"+file,JSON.stringify(item));
   }
   for(const file of ["plywave.mjs","LICENSE"])fs.copyFileSync(file,temp+"/"+file);
+  packageAgent(temp,false);
   write(temp+"/looks.css",freeCss);
-  write(temp+"/README.md","Extract into plywave-kit in your React project. Run node ./plywave-kit/plywave.mjs add "+freeItems.join(" ")+". Install the dependencies printed by the command. Import foundation.css and looks.css. Set data-ply to original, swiss or terminal.");
+  write(temp+"/README.md","Extract into plywave-kit in your React project. Run node ./plywave-kit/plywave.mjs add "+freeItems.join(" ")+". Install the dependencies printed by the command. Import foundation.css and looks.css. Set data-ply to original, swiss or terminal. For local MCP setup see MCP.md.");
   execFileSync("zip",["-qr",path.resolve("dist/plywave-free.zip"),"."],{cwd:temp});
 }finally{fs.rmSync(temp,{recursive:true,force:true})}

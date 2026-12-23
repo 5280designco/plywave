@@ -1,12 +1,13 @@
 import { products } from "./products.js";
 import pages from "./pages.json" with { type: "json" };
-import catalog from "./catalog.json" with { type: "json" };
+import catalog from "./inventory.js";
 export const sections = {
   Components: "/components",
   Styles: "/styles",
   Blocks: "/components/blocks",
   Screens: "/components/screens",
   Builder: "/builder",
+  "AI & MCP": "/docs/ai",
   Docs: "/docs/introduction",
   Templates: "/templates",
   Pricing: "/pricing",
@@ -39,6 +40,7 @@ export const aliases = {
   "/screens": "/components/screens",
   "/docs": "/docs/introduction",
   "/changelog": "/docs/changelog",
+  "/mcp": "/docs/ai",
   "/ai": "/docs/ai",
   "/showcase/": "/showcase",
 };

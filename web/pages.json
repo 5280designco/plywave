@@ -42,12 +42,8 @@
     "Introduced searchable detail pages, a browser-local collection, application starters, a CRM template and downloadable source. Each catalog item now has a stable URL."
   ],
   "/docs/ai": [
-    "AI setup",
-    "Give a coding assistant the catalog and the exact source files it should use.",
-    "Provide context",
-    "Download the library, open it in your editor and include llms.txt and registry.json in the task context. Ask your assistant to inspect the selected TSX file before using its props.",
-    "Try a small task",
-    "Use the project’s button and switch to create a preferences form. Preserve keyboard navigation, use the existing CSS variables and test both themes. Keep all changes local."
+    "AI & MCP",
+    "Connect your coding agent to the Plywave kit with Model Context Protocol (MCP). Search the library, inspect real React files and follow your chosen style directly in your editor."
   ],
   "/roadmap": [
     "Roadmap",

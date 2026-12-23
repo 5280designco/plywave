@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Bookmark, Search, ChevronDown } from "lucide-react";
 import { LayoutGroup } from "motion/react";
 import { looks } from "./studio";
-import catalog from "./catalog.json";
+import catalog from "./inventory.js";
 
 // Width in design pixels. Keep desktop sections wide enough for their container queries.
 const sizes = {

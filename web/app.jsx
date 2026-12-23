@@ -1,3 +1,4 @@
+import {AgentSetup,ItemPrompt} from "./agents";
 import {AccessProvider,Kit,Unlock,useAccess} from "./access.jsx";
 import {freeItems} from "./access.js";
 import { Builder } from "./builder";
@@ -35,7 +36,7 @@ import {
 } from "lucide-react";
 import { KpiDrilldown } from "../registry/blocks/kpi-drilldown/kpi-drilldown";
 import { Studio, Picker, Strip, GetStyle, useLook, looks } from "./studio";
-import catalog from "./catalog.json";
+import catalog from "./inventory.js";
 import { Showroom } from "./showroom";
 import { demos } from "./demos";
 import { writeClipboard } from "../lib/use-copy-feedback";
@@ -194,6 +195,10 @@ const filter = (i, q) =>
     );
 function Lookup({ close, choose }) {
   const [q, set] = state("");
+  const setup = q.trim() && filter({
+    title:"AI & MCP",name:"Connect your coding agent",category:"Setup",
+    desc:"Plywave MCP server configuration Cursor VS Code Claude Code Codex installation"
+  },q);
   const items = (
     q ? catalog.filter((i) => !i.concept && filter(i, q)) : featured.map(find)
   ).sort(
@@ -211,11 +216,12 @@ function Lookup({ close, choose }) {
           value={q}
           onChange={(e) => set(e.target.value)}
           onKeyDown={(e) => {
-            if (e.key === "Enter" && items.length) choose(items[0]);
+            if (e.key === "Enter" && (setup || items.length)) choose(setup?{path:"/docs/ai"}:items[0]);
           }}
         />
       </label>
-      <Results items={items} choose={choose} />
+      {setup && <a className="btn" href="/docs/ai" onClick={close}>AI &amp; MCP · Connect your coding agent →</a>}
+      {(!setup || items.length>0) && <Results items={items} choose={choose} />}
     </Modal>
   );
 }
@@ -463,7 +469,7 @@ function Detail({ item: i, saved, toggle, look, change }) {
     );
   }
   effect(() => {
-    if(brief||!allowed||tab==="Preview")return;
+    if(brief||!allowed||tab==="Preview"||tab==="Use with AI")return;
     const controller=new AbortController();
     fetch(url,{signal:controller.signal,cache:"no-store"})
       .then(r=>{if(!r.ok) throw Error();return r.json()})
@@ -476,7 +482,7 @@ function Detail({ item: i, saved, toggle, look, change }) {
         ← {i.section}
       </a>
       <div className="between">
-        <h1>{i.title} {i.pro&&<small className="pwProTag">Pro</small>}</h1>
+        <h1>{i.title} <small className="pwProTag">{i.pro?"Pro":"Free"}</small></h1>
         <button className="btn" onClick={() => toggle(i.name)}>
           <Bookmark fill={saved.includes(i.name) ? "currentColor" : "none"} />
           {saved.includes(i.name) ? "Saved" : "Save"}
@@ -513,7 +519,7 @@ function Detail({ item: i, saved, toggle, look, change }) {
       ) : (
         <>
           <div className="tabs">
-            {[...(live ? ["Preview"] : []), "Source", "Install"].map((t) => (
+            {[...(live ? ["Preview"] : []), "Source", "Install", "Use with AI"].map((t) => (
               <button key={t} aria-pressed={tab === t} onClick={() => set(t)}>
                 {t}
               </button>
@@ -549,6 +555,8 @@ function Detail({ item: i, saved, toggle, look, change }) {
                 </p>
               )}
             </>
+          ) : tab==="Use with AI" ? (
+            <ItemPrompt item={i} {...{look,change,Clip}}/>
           ) : !allowed ? (
             <div className="buyPanel"><h2>{i.title} source</h2>
               <p>Get the React files, installation instructions and all 30 styles with any paid plan.</p>
@@ -664,9 +672,7 @@ function Content({ path }) {
           </>
         )}
         {path === "/docs/ai" && (
-          <a className="btn" href="/llms.txt" download>
-            Download catalog ↓
-          </a>
+          <AgentSetup Clip={Clip}/>
         )}
         {path === "/docs/motion" && (
           <div className="play">{demos["elastic-slider"]}</div>
@@ -874,7 +880,7 @@ function Site() {
                   index === s ||
                   (s === "Templates" && page.startsWith("/templates/")) ||
                   item?.section === s ||
-                  (s === "Docs" && page.startsWith("/docs/"))
+                  (s === "Docs" && page!=="/docs/ai" && page.startsWith("/docs/"))
                     ? "active"
                     : ""
                 }

@@ -8,6 +8,7 @@ import {
   PanelsTopLeft,
   Boxes,
 } from "lucide-react";
+import {totals} from "./inventory.js";
 import { Strip } from "./studio";
 
 const periods = [
@@ -187,15 +188,15 @@ export function Showroom({ look, change }) {
           One library. <span>30 styles.</span>
         </h1>
         <p>
-          Try a new look on the live dashboard, then take it with you across 271
-          React components, 142 blocks and 16 screens.
+          Try {totals.Components} React components, {totals.Blocks} blocks and {totals.Screens} screens in a new style.
+          Connect your AI coding agent with MCP to build with the same library.
         </p>
         <div className="actions">
           <a className="btn primary" href="/components">
             Explore components <ArrowRight />
           </a>
-          <a className="btn" href="/builder">
-            <PanelsTopLeft /> Page builder
+          <a className="btn" href="/docs/ai">
+            Connect AI agent <ArrowRight />
           </a>
         </div>
       </div>
@@ -208,10 +209,10 @@ export function Showroom({ look, change }) {
           [
             Boxes,
             "Components",
-            "271 controls and visualizations",
+            totals.Components+" controls and visualizations",
             "/components",
           ],
-          [Layers, "Blocks", "142 ready-made sections", "/components/blocks"],
+          [Layers, "Blocks", totals.Blocks+" block previews", "/components/blocks"],
           [
             PanelsTopLeft,
             "Screens",

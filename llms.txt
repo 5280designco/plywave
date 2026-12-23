@@ -1,433 +1,433 @@
 # Plywave
 
-Explore previews online. Install source from the appropriate download.
+Connect your local kit at https://plywave.dev/docs/ai. Search with search_components, then read get_component before editing. Only install items in your kit.
 
-- [KPI drilldown](/components/blocks/kpi-drilldown) Select a metric to compare three or six months of revenue, orders or traffic with the previous period.
-- [Precision dial](/components/precision-dial) Adjust a percentage by dragging vertically, tapping the scale or using the arrow keys.
-- [Button](/components/button) A clear, responsive action with quiet secondary states.
-- [Action button](/components/action-button) A compact button for frequent toolbar actions.
-- [Split button](/components/split-button) A primary action with a menu of nearby alternatives.
-- [Button group](/components/button-group) Related actions joined into one surface with hairline dividers: a hover highlight glides between segments, the pressed one answers in place, and an attached menu can close the row.
-- [Floating button group](/components/floating-button-group) Separate soft buttons in a quiet tray, with one shared highlight that morphs from button to button as you move, and a pressed state that settles in place.
-- [Expanding button group](/components/expanding-button-group) Icon buttons in a compact group: the one you point at or focus grows to reveal its label while its neighbours slide aside, and an action confirms in place.
-- [Copy button](/components/copy-button) Copy a value with immediate confirmation.
-- [Action swap](/components/action-swap) Swap an action label while preserving its place and intent.
-- [Icon morph](/components/icon-morph) Icons that morph between states: menu to close, play to pause, copy to check, and more.
-- [Confirm morph](/components/confirm-morph) A destructive button that morphs into an inline confirmation, a spinner, and a result with undo.
-- [Cart fly](/components/cart-fly) Add a product and watch it travel to the bag as the count updates.
-- [Hold to confirm](/components/hold-to-confirm) Confirm a destructive action by holding, not tapping.
-- [Swipe actions](/components/swipe-actions) Reveal row actions with a swipe, or from the same actions in a menu.
-- [Reactions](/components/reactions) Acknowledge a post in one tap, with counts that roll.
-- [Dropdown menu](/components/dropdown-menu) A focused list of actions anchored to a trigger.
-- [Context menu](/components/context-menu) Secondary actions kept close to the selected object.
-- [User menu](/components/user-menu) Your account, settings, theme, and sign out behind the avatar. Opens as a bottom sheet on phones.
-- [Theme switcher](/components/theme-switch) Four smooth ways to move between light and dark appearance.
-- [Eclipse](/components/theme-switch-eclipse) The next appearance crosses the page like an eclipse.
-- [Split](/components/theme-switch-split) The next appearance opens from a slim center seam.
-- [Rise](/components/theme-switch-rise) The next appearance rises into place.
-- [Input](/components/input) A single line field with clear labels and useful states.
-- [Textarea](/components/textarea) A multiline field for notes, descriptions, and longer text.
-- [Password field](/components/password-field) Capture sensitive text with a visible reveal control.
-- [Password strength](/components/password-strength) Show how strong a new password is while it is typed.
-- [Search field](/components/search-field) A recognizable search entry point with clear affordances.
-- [Expanding search](/components/expanding-search) An icon that morphs into a search field with results beneath it.
-- [Inline edit](/components/inline-edit) Rename in place: the text becomes a field without moving.
-- [Form field](/components/form-field) Wraps any control with a label, a required or optional marker, a hint and a character count. Errors swap in on a reserved line, so the form never shifts.
-- [Number field](/components/number-field) Enter a bounded number with clear increment controls.
-- [Money input](/components/money-input) A currency field with live grouping, stable width, rolling digits, and minor-unit output.
-- [Phone input](/components/phone-input) A phone field with a country picker, formatting as you type, and E.164 output.
-- [Scrub input](/components/scrub-input) A Figma-style number field: drag the label to scrub, or type values, units, and arithmetic.
-- [Tag input](/components/tag-input) Turn short text values into removable tags.
-- [Mention input](/components/mention-input) A textarea with @people and #channel mentions that act as single tokens, with suggestions at the caret.
-- [Shortcut recorder](/components/shortcut-recorder) Record key combinations into key caps, with conflict warnings, Kbd, and a searchable cheatsheet.
-- [Quantity morph](/components/quantity-morph) Change quantities in a sample lunch order and see the total update. Remove a final serving to collapse the stepper.
-- [Select](/components/select) A compact choice field with a keyboard friendly menu.
-- [Combobox](/components/combobox) Search and select from a list without leaving the field.
-- [Multi-select](/components/multi-select) Select several values while keeping the field readable.
-- [Morph select](/components/morph-select) A select whose trigger grows into the list, with a gliding highlight and type-ahead.
-- [Chip group](/components/chip-group) Filter by a few facets with chips that morph as you pick them.
-- [Radio cards](/components/radio-cards) Selectable option cards with a sliding selection ring, price and description slots, and radio keyboard behavior.
-- [Billing toggle](/components/billing-toggle) A monthly and yearly switch with a savings badge and prices that roll to the new amount.
-- [Checkbox](/components/checkbox) A binary choice with a precise, legible state.
-- [Radio group](/components/radio-group) Choose one option from a visible set.
-- [Switch](/components/switch) A tactile toggle for settings that take effect immediately.
-- [Segmented control](/components/segmented-control) Switch between a small set of related views.
-- [Rating](/components/rating) A simple, accessible way to capture a numeric opinion.
-- [Toggle group](/components/toggle-group) A row of icon or text toggles, single or multiple: one pressed fill glides between options, or each fades in on its own and neighbours join, as in a formatting toolbar.
-- [Slider](/components/slider) Pick a value or a range on a track that follows your finger.
-- [Elastic slider](/components/elastic-slider) A slider that stretches like rubber past its ends, with a swaying value tag and detents the thumb clicks into.
-- [Range histogram slider](/components/range-histogram-slider) A price range over a live histogram of the data, lighting the bars inside the range and settling on bar edges.
-- [Ruler slider](/components/ruler-slider) A tape of ticks that slides under a fixed needle, with momentum, snapping, and a rolling readout.
-- [Window range](/components/window-range) Drag either handle to resize the date range or slide the selected window to compare visitor totals. Use the arrow keys for one-day adjustments.
-- [Lens range](/components/lens-range) Explore Lens range in the live preview. Try another style or reset the demo to start over.
-- [Calendar](/components/calendar) Browse dates in a clear, compact month view.
-- [Date picker](/components/date-picker) Choose a date without losing context.
-- [Date range picker](/components/date-range-picker) A range picker that grows from its trigger into two months with presets and a stretching range highlight.
-- [Time picker](/components/time-picker) Choose a time with sensible keyboard behavior.
-- [Color picker](/components/color-picker) A swatch that grows into a picker with format morphing, eyedropper, saved swatches, and contrast readout.
-- [Emoji picker](/components/emoji-picker) Explore Emoji picker in the live preview. Try another style or reset the demo to start over.
-- [Rich text editor](/components/rich-text-editor) A lightweight editor with markdown shortcuts, a floating toolbar, a slash menu, and HTML and markdown output.
-- [Signature pad](/components/signature-pad) Smooth ink that thins with speed, with undo, replay, and PNG or SVG export.
-- [File dropzone](/components/file-dropzone) A generous target for dropping one or more files.
-- [Avatar upload](/components/avatar-upload) Explore Avatar upload in the live preview. Try another style or reset the demo to start over.
-- [Tabs](/components/tabs) Switch between related content in the same context.
-- [Breadcrumb](/components/breadcrumb) Show where a page sits in a hierarchy.
-- [Mega menu morph](/components/mega-menu-morph) Explore Mega menu morph in the live preview. Try another style or reset the demo to start over.
-- [Table of contents progress](/components/toc-progress) Explore Table of contents progress in the live preview. Try another style or reset the demo to start over.
-- [Scroll area](/components/scroll-area) A native scroll container with thin overlay scrollbars and edge fades that appear only when content overflows.
-- [Accordion](/components/accordion) Progressively reveal supporting information in place.
-- [Expandable card](/components/expandable-card) Give a dense card more room when requested.
-- [Resizable panels](/components/resizable-panels) Trade space between panes by dragging the divider between them.
-- [Expandable text](/components/expandable-text) Long text clamped to a few lines with a soft fade that glides open with Read more and closes with Show less, shown only when the text overflows.
-- [Dialog](/components/dialog) A focused surface for decisions that need attention.
-- [Drawer](/components/drawer) A temporary side surface for focused work.
-- [Bottom sheet](/components/bottom-sheet) A sheet that rests at a peek or full height and follows your finger.
-- [Popover](/components/popover) A small anchored surface for contextual information.
-- [Hover card](/components/hover-card) Preview a person or link on hover or focus without leaving the page.
-- [Tooltip](/components/tooltip) Short supporting text for unfamiliar controls.
-- [Share access](/components/share-access) Explore Share access in the live preview. Try another style or reset the demo to start over.
-- [Confirm popover](/components/confirm-popover) Explore Confirm popover in the live preview. Try another style or reset the demo to start over.
-- [Alert](/components/alert) A persistent message that helps people recover or continue.
-- [Toast](/components/toast) Brief confirmation for a completed background action.
-- [Toast stack](/components/toast-stack) Stack short results at the edge until you reach for them.
-- [Announcement bar](/components/announcement-bar) A top banner that rotates messages, counts down, and collapses smoothly when dismissed.
-- [Cookie consent](/components/cookie-consent) A consent bar that morphs into preferences and folds into a reopen button.
-- [Undo toast](/components/undo-toast) Explore Undo toast in the live preview. Try another style or reset the demo to start over.
-- [Progress](/components/progress) Show how much of a known task is complete.
-- [Skeleton](/components/skeleton) Reserve space while content is still loading.
-- [Stepper](/components/stepper) Show where a person is in a multi-step flow and what is done.
-- [Countdown](/components/countdown) A launch countdown with rolling digits that morphs into a live state at zero.
-- [Usage meter](/components/usage-meter) Show what fills an allowance and how close it is to the limit.
-- [Onboarding checklist](/components/onboarding-checklist) Guide a new workspace through setup, one step at a time.
-- [Pagination](/components/pagination) Move through a long collection with clear bounds.
-- [Avatar](/components/avatar) A compact identity marker for people and accounts.
-- [Avatar group](/components/avatar-group) Show a team or set of contributors in a small space.
-- [Badge](/components/badge) A small label for status, category, or metadata.
-- [Presence stack](/components/presence-stack) Explore Presence stack in the live preview. Try another style or reset the demo to start over.
-- [Kbd](/components/kbd) Keyboard keys and shortcuts drawn as crisp key caps, ⌘ or Ctrl by platform, that press down in sync when the shortcut is used.
-- [Status dot](/components/status-dot) A small status mark for online, busy, away, degraded or offline, each with its own shape, a calm pulse while live and a label that morphs without a width jump.
-- [Card](/components/card) A contained group of related content and actions.
-- [Metric card](/components/metric-card) A compact summary for a number that needs context.
-- [Empty state](/components/empty-state) A useful next step when there is nothing to show yet.
-- [Metric ticker](/components/metric-ticker) Explore Metric ticker in the live preview. Try another style or reset the demo to start over.
-- [Line chart](/components/line-chart) A multi-series line chart with a gliding crosshair, legend toggles, and paths that morph between ranges.
-- [Bar chart](/components/bar-chart) Compare one measure across days and scrub any bar for its value.
-- [Donut chart](/components/donut-chart) A donut whose arcs morph between datasets, with the active value rolling into the center.
-- [Streamgraph](/components/streamgraph) Layered streams on a wiggle baseline that morph between ranges, with a layer you can isolate and read week by week.
-- [Brush chart](/components/brush-chart) A dense time series with an overview strip: drag a window to zoom, resize it by its handles, and read events in place.
-- [Waffle chart](/components/waffle-chart) A ten by ten unit chart where every cell is one percent, and cells fly to their new group when the data changes.
-- [Slope chart](/components/slope-chart) Before and after on two axes: lines draw in, rank moves sit beside each value, and switching datasets slides every line to its new slope.
-- [Sparkline](/components/sparkline) Show a compact trend beside a value.
-- [Gauge](/components/gauge) Show a value against a known range.
-- [Activity heatmap](/components/activity-heatmap) See a year of activity at a glance, one square per day.
-- [Animated counter](/components/animated-counter) Give changing totals a clear sense of movement.
-- [Ridgeline](/components/ridgeline) Overlapping distributions, one ridge per group: hover to lift a ridge and read its quartiles, switch datasets and every curve morphs.
-- [Treemap](/components/treemap) A squarified treemap: click to drill and the tiles grow to fill the view, with a breadcrumb back and metrics that morph every tile.
-- [Split bar](/components/split-bar) Explore Split bar in the live preview. Try another style or reset the demo to start over.
-- [Beeswarm](/components/beeswarm) Explore Beeswarm in the live preview. Try another style or reset the demo to start over.
-- [Sunburst](/components/sunburst) Explore Sunburst in the live preview. Try another style or reset the demo to start over.
-- [Sankey flow](/components/sankey-flow) Explore Sankey flow in the live preview. Try another style or reset the demo to start over.
-- [Funnel chart](/components/funnel-chart) Explore Funnel chart in the live preview. Try another style or reset the demo to start over.
-- [Radar chart](/components/radar-chart) Explore Radar chart in the live preview. Try another style or reset the demo to start over.
-- [Realtime stream](/components/realtime-stream) Explore Realtime stream in the live preview. Try another style or reset the demo to start over.
-- [Race bar chart](/components/race-bar-chart) Explore Race bar chart in the live preview. Try another style or reset the demo to start over.
-- [Chord diagram](/components/chord-diagram) Explore Chord diagram in the live preview. Try another style or reset the demo to start over.
-- [Data grid](/components/data-grid) Explore Data grid in the live preview. Try another style or reset the demo to start over.
-- [Sortable data table](/components/sortable-data-table) Compare structured records with sortable columns.
-- [Tree table](/components/tree-table) A table with nested rows, tri-state selection, hierarchy-preserving sort, and lazy-loaded children.
-- [Tree view](/components/tree-view) Navigate nested folders and structured content.
-- [Reorderable list](/components/reorderable-list) Organize items with direct drag and drop.
-- [Filter toolbar](/components/filter-toolbar) Keep collection filters close and easy to reset.
-- [Code block](/components/code-block) Present code with legible hierarchy and copy access.
-- [JSON viewer](/components/json-viewer) A collapsible JSON tree with search, paging for long arrays, and copy value or path.
-- [Timeline](/components/timeline) Follow what happened, newest first, grouped by day.
-- [Comment thread](/components/comment-thread) Threaded comments with replies, reactions, mentions, inline edit, and resolve.
-- [Chat thread](/components/chat-thread) A chat thread with grouped messages, reactions, read receipts, typing, and a composer with attachments.
-- [Image compare](/components/image-compare) Drag a divider across two images to see what changed.
-- [Carousel](/components/carousel) Browse a row of slides by dragging, flicking, or arrowing through them.
-- [Card stack](/components/card-stack) Review a deck one card at a time, with a throw and an undo.
-- [Text reveal](/components/text-reveal) Reveal a short piece of content with restrained motion.
-- [In-view title](/components/in-view-title) Bring a section title in as it scrolls into view.
-- [Text morph](/components/text-morph) Morph a label into its next state, letter by letter.
-- [Text shimmer](/components/text-shimmer) Show ongoing work with a calm light across the words.
-- [Wave text](/components/wave-text) Letters ride a springy travelling wave on hover or in view, with wave, bounce, and scatter variants.
-- [Share sheet](/components/share-sheet) Explore Share sheet in the live preview. Try another style or reset the demo to start over.
-- [Action morph](/components/action-morph) Explore Action morph in the live preview. Try another style or reset the demo to start over.
-- [Morph nav](/components/morph-nav) Explore Morph nav in the live preview. Try another style or reset the demo to start over.
-- [Dock](/components/dock) Explore Dock in the live preview. Try another style or reset the demo to start over.
-- [Liquid tab bar](/components/liquid-tab-bar) Explore Liquid tab bar in the live preview. Try another style or reset the demo to start over.
-- [Orbit menu](/components/orbit-menu) Explore Orbit menu in the live preview. Try another style or reset the demo to start over.
-- [Gooey menu](/components/gooey-menu) Explore Gooey menu in the live preview. Try another style or reset the demo to start over.
-- [Glass menu](/components/glass-menu) Explore Glass menu in the live preview. Try another style or reset the demo to start over.
-- [Glass segmented](/components/glass-segmented) Explore Glass segmented in the live preview. Try another style or reset the demo to start over.
-- [Glass card](/components/glass-card) Explore Glass card in the live preview. Try another style or reset the demo to start over.
-- [Glass tab bar](/components/glass-tabbar) Explore Glass tab bar in the live preview. Try another style or reset the demo to start over.
-- [Sheet stack](/components/sheet-stack) Explore Sheet stack in the live preview. Try another style or reset the demo to start over.
-- [Wallet stack](/components/wallet-stack) Explore Wallet stack in the live preview. Try another style or reset the demo to start over.
-- [Control center](/components/control-center) Explore Control center in the live preview. Try another style or reset the demo to start over.
-- [Holo card](/components/holo-card) Explore Holo card in the live preview. Try another style or reset the demo to start over.
-- [Card to article](/components/card-to-article) Explore Card to article in the live preview. Try another style or reset the demo to start over.
-- [Card mirror form](/components/card-mirror-form) Explore Card mirror form in the live preview. Try another style or reset the demo to start over.
-- [Link unfurl](/components/link-unfurl) Explore Link unfurl in the live preview. Try another style or reset the demo to start over.
-- [Product gallery](/components/product-gallery) Explore Product gallery in the live preview. Try another style or reset the demo to start over.
-- [Lightbox gallery](/components/lightbox-gallery) Explore Lightbox gallery in the live preview. Try another style or reset the demo to start over.
-- [Photo grid](/components/photo-grid) Explore Photo grid in the live preview. Try another style or reset the demo to start over.
-- [Cover flow](/components/cover-flow) Explore Cover flow in the live preview. Try another style or reset the demo to start over.
-- [Folder stack](/components/folder-stack) Explore Folder stack in the live preview. Try another style or reset the demo to start over.
-- [Infinite moodboard](/components/infinite-moodboard) Explore Infinite moodboard in the live preview. Try another style or reset the demo to start over.
-- [Gradient mesh](/components/gradient-mesh) Explore Gradient mesh in the live preview. Try another style or reset the demo to start over.
-- [Voice orb](/components/voice-orb) Explore Voice orb in the live preview. Try another style or reset the demo to start over.
-- [Now playing](/components/now-playing) Explore Now playing in the live preview. Try another style or reset the demo to start over.
-- [Voice recorder](/components/voice-recorder) Explore Voice recorder in the live preview. Try another style or reset the demo to start over.
-- [Booking pill](/components/booking-pill) Explore Booking pill in the live preview. Try another style or reset the demo to start over.
-- [Activity rings](/components/activity-rings) Explore Activity rings in the live preview. Try another style or reset the demo to start over.
-- [Time dial](/components/time-dial) Explore Time dial in the live preview. Try another style or reset the demo to start over.
-- [Date reel](/components/date-reel) Explore Date reel in the live preview. Try another style or reset the demo to start over.
-- [Server rack](/components/server-rack) Explore Server rack in the live preview. Try another style or reset the demo to start over.
-- [Keycap keyboard](/components/keycap-keyboard) Explore Keycap keyboard in the live preview. Try another style or reset the demo to start over.
-- [Slot text](/components/slot-text) Text and numbers that spin into their new value on staggered slot machine reels.
-- [Sand text](/components/sand-text) Explore Sand text in the live preview. Try another style or reset the demo to start over.
-- [Code magic move](/components/code-magic-move) Explore Code magic move in the live preview. Try another style or reset the demo to start over.
-- [Typewriter terminal](/components/typewriter-terminal) Explore Typewriter terminal in the live preview. Try another style or reset the demo to start over.
-- [Stretch refresh](/components/stretch-refresh) Explore Stretch refresh in the live preview. Try another style or reset the demo to start over.
-- [Feedback morph](/components/feedback-morph) Explore Feedback morph in the live preview. Try another style or reset the demo to start over.
-- [Morph loader](/components/morph-loader) Explore Morph loader in the live preview. Try another style or reset the demo to start over.
-- [Skeleton morph](/components/skeleton-morph) Explore Skeleton morph in the live preview. Try another style or reset the demo to start over.
-- [Celebrate button](/components/celebrate-button) Explore Celebrate button in the live preview. Try another style or reset the demo to start over.
-- [Shatter button](/components/shatter-button) Explore Shatter button in the live preview. Try another style or reset the demo to start over.
-- [Black hole](/components/black-hole) Explore Black hole in the live preview. Try another style or reset the demo to start over.
-- [Slide to confirm](/components/slide-to-confirm) Explore Slide to confirm in the live preview. Try another style or reset the demo to start over.
-- [Charge session](/components/charge-session) Explore Charge session in the live preview. Try another style or reset the demo to start over.
-- [Arming switch](/components/arming-switch) Explore Arming switch in the live preview. Try another style or reset the demo to start over.
-- [Padlock toggle](/components/padlock-toggle) Explore Padlock toggle in the live preview. Try another style or reset the demo to start over.
-- [Dot matrix loader](/components/dot-matrix-loader) Explore Dot matrix loader in the live preview. Try another style or reset the demo to start over.
-- [Sticker peel](/components/sticker-peel) Explore Sticker peel in the live preview. Try another style or reset the demo to start over.
-- [Ticket tear](/components/ticket-tear) Explore Ticket tear in the live preview. Try another style or reset the demo to start over.
-- [Page curl](/components/page-curl) Explore Page curl in the live preview. Try another style or reset the demo to start over.
-- [Orbit logos](/components/orbit-logos) Explore Orbit logos in the live preview. Try another style or reset the demo to start over.
-- [Prize wheel](/components/prize-wheel) Explore Prize wheel in the live preview. Try another style or reset the demo to start over.
-- [Spoiler dust](/components/spoiler-dust) Explore Spoiler dust in the live preview. Try another style or reset the demo to start over.
-- [Dot grid](/components/dot-grid) Explore Dot grid in the live preview. Try another style or reset the demo to start over.
-- [Image trail](/components/image-trail) Explore Image trail in the live preview. Try another style or reset the demo to start over.
-- [Gravity well](/components/gravity-well) Explore Gravity well in the live preview. Try another style or reset the demo to start over.
-- [Ink fluid](/components/ink-fluid) Explore Ink fluid in the live preview. Try another style or reset the demo to start over.
-- [Gesture onboarding](/components/gesture-onboarding) Explore Gesture onboarding in the live preview. Try another style or reset the demo to start over.
-- [Cursor trail draw](/components/cursor-trail-draw) Explore Cursor trail draw in the live preview. Try another style or reset the demo to start over.
-- [Agent status](/components/agent-status) Explore Agent status in the live preview. Try another style or reset the demo to start over.
-- [Tool call](/components/tool-call) Explore Tool call in the live preview. Try another style or reset the demo to start over.
-- [Agent plan](/components/agent-plan) Explore Agent plan in the live preview. Try another style or reset the demo to start over.
-- [Agent timeline](/components/agent-timeline) Explore Agent timeline in the live preview. Try another style or reset the demo to start over.
-- [Context window](/components/context-window) Explore Context window in the live preview. Try another style or reset the demo to start over.
-- [Reasoning block](/components/reasoning-block) Explore Reasoning block in the live preview. Try another style or reset the demo to start over.
-- [Source cards](/components/source-cards) Explore Source cards in the live preview. Try another style or reset the demo to start over.
-- [Model card](/components/model-card) Explore Model card in the live preview. Try another style or reset the demo to start over.
-- [AI workflow](/components/ai-workflow) Explore AI workflow in the live preview. Try another style or reset the demo to start over.
-- [Code suggestion](/components/code-suggestion) Explore Code suggestion in the live preview. Try another style or reset the demo to start over.
-- [Ghost text](/components/ghost-text) Explore Ghost text in the live preview. Try another style or reset the demo to start over.
-- [Image generation](/components/image-generation) Explore Image generation in the live preview. Try another style or reset the demo to start over.
-- [Dictation button](/components/dictation-button) Explore Dictation button in the live preview. Try another style or reset the demo to start over.
-- [Speech player](/components/speech-player) Explore Speech player in the live preview. Try another style or reset the demo to start over.
-- [Meeting summary](/components/meeting-summary) Explore Meeting summary in the live preview. Try another style or reset the demo to start over.
-- [Reply draft](/components/reply-draft) Explore Reply draft in the live preview. Try another style or reset the demo to start over.
-- [Agent handoff](/components/agent-handoff) Explore Agent handoff in the live preview. Try another style or reset the demo to start over.
-- [PII redaction](/components/pii-redaction) Explore PII redaction in the live preview. Try another style or reset the demo to start over.
-- [Response feedback](/components/response-feedback) Explore Response feedback in the live preview. Try another style or reset the demo to start over.
-- [LLM cost calculator](/components/llm-cost-calculator) Explore LLM cost calculator in the live preview. Try another style or reset the demo to start over.
-- [Provider keys](/components/provider-keys) Explore Provider keys in the live preview. Try another style or reset the demo to start over.
-- [Generation stats](/components/generation-stats) Explore Generation stats in the live preview. Try another style or reset the demo to start over.
-- [AI translate](/components/ai-translate) Explore AI translate in the live preview. Try another style or reset the demo to start over.
-- [TL;DR toggle](/components/tldr-toggle) Explore TL;DR toggle in the live preview. Try another style or reset the demo to start over.
-- [Connector setup](/components/connector-setup) Explore Connector setup in the live preview. Try another style or reset the demo to start over.
-- [Smart form fill](/components/smart-form-fill) Explore Smart form fill in the live preview. Try another style or reset the demo to start over.
-- [Enrich column](/components/enrich-column) Explore Enrich column in the live preview. Try another style or reset the demo to start over.
-- [Ticket router](/components/ticket-router) Explore Ticket router in the live preview. Try another style or reset the demo to start over.
-- [Ask your data](/components/ask-your-data) Explore Ask your data in the live preview. Try another style or reset the demo to start over.
-- [Agent cursor](/components/agent-cursor) Explore Agent cursor in the live preview. Try another style or reset the demo to start over.
-- [Provider status](/components/provider-status) Explore Provider status in the live preview. Try another style or reset the demo to start over.
-- [Training run](/components/training-run) Explore Training run in the live preview. Try another style or reset the demo to start over.
-- [AI command](/components/ai-command) Explore AI command in the live preview. Try another style or reset the demo to start over.
-- [Starter prompts](/components/starter-prompts) Explore Starter prompts in the live preview. Try another style or reset the demo to start over.
-- [AI mascot](/components/ai-mascot) Explore AI mascot in the live preview. Try another style or reset the demo to start over.
-- [Image reveal](/components/image-reveal) Explore Image reveal in the live preview. Try another style or reset the demo to start over.
-- [AI spark](/components/ai-spark) Explore AI spark in the live preview. Try another style or reset the demo to start over.
-- [Pixel mascot](/components/pixel-mascot) Explore Pixel mascot in the live preview. Try another style or reset the demo to start over.
-- [Ghost mascot](/components/ghost-mascot) Explore Ghost mascot in the live preview. Try another style or reset the demo to start over.
-- [Cube mascot](/components/cube-mascot) Explore Cube mascot in the live preview. Try another style or reset the demo to start over.
-- [Tone tuner](/components/tone-tuner) Explore Tone tuner in the live preview. Try another style or reset the demo to start over.
-- [Upgrade prompt](/components/upgrade-prompt) Explore Upgrade prompt in the live preview. Try another style or reset the demo to start over.
-- [Referral card](/components/referral-card) Explore Referral card in the live preview. Try another style or reset the demo to start over.
-- [Trial banner](/components/trial-banner) Explore Trial banner in the live preview. Try another style or reset the demo to start over.
-- [Team switcher](/components/team-switcher) Explore Team switcher in the live preview. Try another style or reset the demo to start over.
-- [Live visitors](/components/live-visitors) Explore Live visitors in the live preview. Try another style or reset the demo to start over.
-- [Social proof toast](/components/social-proof-toast) Explore Social proof toast in the live preview. Try another style or reset the demo to start over.
-- [Install snippet](/components/install-snippet) Explore Install snippet in the live preview. Try another style or reset the demo to start over.
-- [Data flow](/components/data-flow) Explore Data flow in the live preview. Try another style or reset the demo to start over.
-- [Payment flow](/components/payment-flow) Explore Payment flow in the live preview. Try another style or reset the demo to start over.
-- [DNS resolution](/components/dns-resolution) Explore DNS resolution in the live preview. Try another style or reset the demo to start over.
-- [Model training](/components/model-training) Explore Model training in the live preview. Try another style or reset the demo to start over.
-- [Observability trace](/components/observability-trace) Explore Observability trace in the live preview. Try another style or reset the demo to start over.
-- [Multi-region failover](/components/multi-region-failover) Explore Multi-region failover in the live preview. Try another style or reset the demo to start over.
-- [Vector search](/components/vector-search) Explore Vector search in the live preview. Try another style or reset the demo to start over.
-- [Branch graph](/components/branch-graph) Explore Branch graph in the live preview. Try another style or reset the demo to start over.
-- [Agent loop](/components/agent-loop) Explore Agent loop in the live preview. Try another style or reset the demo to start over.
-- [Mixture of experts](/components/mixture-of-experts) Explore Mixture of experts in the live preview. Try another style or reset the demo to start over.
-- [Speculative decoding](/components/speculative-decoding) Explore Speculative decoding in the live preview. Try another style or reset the demo to start over.
-- [Prompt cache](/components/prompt-cache) Explore Prompt cache in the live preview. Try another style or reset the demo to start over.
-- [Reasoning tree](/components/reasoning-tree) Explore Reasoning tree in the live preview. Try another style or reset the demo to start over.
-- [Release readiness](/components/blocks/release-readiness) Explore Release readiness in the live preview. Try another style or reset the demo to start over.
-- [Sign up form](/components/blocks/signup-form) An account creation flow with field validation, password strength, and a clear completion state.
-- [Wallet card](/components/blocks/wallet-card) Explore Wallet card in the live preview. Try another style or reset the demo to start over.
-- [Logo marquee](/components/blocks/logo-marquee) A quiet, continuously moving row of brand marks with a pause control.
-- [Plan comparison](/components/blocks/plan-comparison) Compare meaningful differences between plans and billing periods.
-- [Availability picker](/components/blocks/availability-picker) Explore Availability picker in the live preview. Try another style or reset the demo to start over.
-- [Media player](/components/blocks/media-player) Explore Media player in the live preview. Try another style or reset the demo to start over.
-- [Command palette](/components/blocks/command-palette) A complete keyboard driven action surface with search, grouped results, and shortcuts.
-- [Notification center](/components/blocks/notification-center) A home for updates with read state, grouped information, and animated disclosure.
-- [Selection toolbar](/components/blocks/selection-toolbar) Explore Selection toolbar in the live preview. Try another style or reset the demo to start over.
-- [File upload](/components/blocks/file-upload) A complete file selection flow with constraints, progress, and error feedback.
-- [OTP input](/components/blocks/otp-input) A six digit verification flow with paste support and keyboard navigation.
-- [Multi-step form](/components/blocks/multi-step-form) Explore Multi-step form in the live preview. Try another style or reset the demo to start over.
-- [Team showcase](/components/blocks/team-showcase) Explore Team showcase in the live preview. Try another style or reset the demo to start over.
-- [Studio perspectives](/components/blocks/testimonial-stage) Explore Studio perspectives in the live preview. Try another style or reset the demo to start over.
-- [Changelog feed](/components/blocks/changelog-feed) Release notes you can filter, open in place, and scroll through month by month.
-- [Usage pricing](/components/blocks/usage-pricing) Explore Usage pricing in the live preview. Try another style or reset the demo to start over.
-- [Delivery tracker](/components/blocks/delivery-tracker) Explore Delivery tracker in the live preview. Try another style or reset the demo to start over.
-- [AI composer](/components/blocks/ai-composer) Explore AI composer in the live preview. Try another style or reset the demo to start over.
-- [Sign in](/components/blocks/sign-in) A sign in card that morphs from email to a six digit code to your account.
-- [Workspace sidebar](/components/blocks/workspace-sidebar) Explore Workspace sidebar in the live preview. Try another style or reset the demo to start over.
-- [Settings page](/components/blocks/settings-page) Explore Settings page in the live preview. Try another style or reset the demo to start over.
-- [Sidebar rail](/components/blocks/sidebar-rail) Explore Sidebar rail in the live preview. Try another style or reset the demo to start over.
-- [Onboarding illustration](/components/blocks/onboarding-illustration) Explore Onboarding illustration in the live preview. Try another style or reset the demo to start over.
-- [Docs sidebar](/components/blocks/docs-sidebar) Explore Docs sidebar in the live preview. Try another style or reset the demo to start over.
-- [Integrations](/components/blocks/integrations) Explore Integrations in the live preview. Try another style or reset the demo to start over.
-- [Billing overview](/components/blocks/billing-overview) Explore Billing overview in the live preview. Try another style or reset the demo to start over.
-- [API keys](/components/blocks/api-keys) Explore API keys in the live preview. Try another style or reset the demo to start over.
-- [Inbox sidebar](/components/blocks/inbox-sidebar) Explore Inbox sidebar in the live preview. Try another style or reset the demo to start over.
-- [Team members](/components/blocks/team-members) Explore Team members in the live preview. Try another style or reset the demo to start over.
-- [Page header](/components/blocks/page-header) A project page header that folds into a compact bar as you scroll, with tabs whose counts roll.
-- [Revenue explorer](/components/blocks/revenue-explorer) Explore Revenue explorer in the live preview. Try another style or reset the demo to start over.
-- [Journey flow](/components/blocks/journey-flow) Explore Journey flow in the live preview. Try another style or reset the demo to start over.
-- [Empty states](/components/blocks/empty-states) Four empty states in one illustration whose shapes morph between scenes as you switch tabs.
-- [Centered login](/components/blocks/login-centered) A passkey-first login card on a quiet ring backdrop that morphs through email and code.
-- [Immersive login](/components/blocks/login-immersive) Explore Immersive login in the live preview. Try another style or reset the demo to start over.
-- [Security settings](/components/blocks/security-settings) Explore Security settings in the live preview. Try another style or reset the demo to start over.
-- [Cancel flow](/components/blocks/cancel-flow) Explore Cancel flow in the live preview. Try another style or reset the demo to start over.
-- [Login split](/components/blocks/login-split) Explore Login split in the live preview. Try another style or reset the demo to start over.
-- [Cohort retention](/components/blocks/cohort-retention) Explore Cohort retention in the live preview. Try another style or reset the demo to start over.
-- [Support widget](/components/blocks/support-widget) Explore Support widget in the live preview. Try another style or reset the demo to start over.
-- [Uptime status](/components/blocks/uptime-status) Explore Uptime status in the live preview. Try another style or reset the demo to start over.
-- [Usage forecast](/components/blocks/usage-forecast) Explore Usage forecast in the live preview. Try another style or reset the demo to start over.
-- [MRR waterfall](/components/blocks/mrr-waterfall) Explore MRR waterfall in the live preview. Try another style or reset the demo to start over.
-- [Webhooks](/components/blocks/webhooks) Explore Webhooks in the live preview. Try another style or reset the demo to start over.
-- [Roles and permissions](/components/blocks/roles-permissions) Explore Roles and permissions in the live preview. Try another style or reset the demo to start over.
-- [Metric explorer](/components/blocks/metric-explorer) Explore Metric explorer in the live preview. Try another style or reset the demo to start over.
-- [Activity terrain](/components/blocks/activity-terrain) Explore Activity terrain in the live preview. Try another style or reset the demo to start over.
-- [Revenue globe](/components/blocks/revenue-globe) Explore Revenue globe in the live preview. Try another style or reset the demo to start over.
-- [Customer galaxy](/components/blocks/customer-galaxy) Explore Customer galaxy in the live preview. Try another style or reset the demo to start over.
-- [Semantic zoom](/components/blocks/semantic-zoom) Explore Semantic zoom in the live preview. Try another style or reset the demo to start over.
-- [Layout morph](/components/blocks/layout-morph) Explore Layout morph in the live preview. Try another style or reset the demo to start over.
-- [Agent run](/components/blocks/agent-run) Explore Agent run in the live preview. Try another style or reset the demo to start over.
-- [Scroll story](/components/blocks/scroll-story) Explore Scroll story in the live preview. Try another style or reset the demo to start over.
-- [Spotlight grid](/components/blocks/spotlight-grid) Explore Spotlight grid in the live preview. Try another style or reset the demo to start over.
-- [Invite people](/components/blocks/invite-people) Explore Invite people in the live preview. Try another style or reset the demo to start over.
-- [Cart drawer](/components/blocks/cart-drawer) Explore Cart drawer in the live preview. Try another style or reset the demo to start over.
-- [Pricing calculator](/components/blocks/pricing-calculator) Explore Pricing calculator in the live preview. Try another style or reset the demo to start over.
-- [AI chat](/components/blocks/ai-chat) Explore AI chat in the live preview. Try another style or reset the demo to start over.
-- [Checkout summary](/components/blocks/checkout-summary) Explore Checkout summary in the live preview. Try another style or reset the demo to start over.
-- [Site header](/components/blocks/site-header) A sticky website header that turns solid on scroll, with a gliding active link, mega menu panels, and a mobile sheet.
-- [Site footer](/components/blocks/site-footer) A website footer with link columns and newsletter, a minimal layout, and a large fading Plywave mark.
-- [Hero section](/components/blocks/hero-section) Three full screen SaaS heroes: a live dashboard rising from the bottom edge over a drifting mesh, a workflow graph that routes sample events node by node, and editorial type over a mesh gradient.
-- [FAQ section](/components/blocks/faq-section) FAQs as an accordion, a topic rail, or a searchable list that highlights matches.
-- [Contact section](/components/blocks/contact-section) A validated contact form that morphs into a confirmation, support channels, and office cards with local times.
-- [Settings command](/components/blocks/settings-command) Explore Settings command in the live preview. Try another style or reset the demo to start over.
-- [Live checkout](/components/blocks/checkout-live) Explore Live checkout in the live preview. Try another style or reset the demo to start over.
-- [Usage billing](/components/blocks/usage-billing) Explore Usage billing in the live preview. Try another style or reset the demo to start over.
-- [Activity feed](/components/blocks/activity-feed) Explore Activity feed in the live preview. Try another style or reset the demo to start over.
-- [AI side panel](/components/blocks/ai-side-panel) Explore AI side panel in the live preview. Try another style or reset the demo to start over.
-- [Research run](/components/blocks/research-run) Explore Research run in the live preview. Try another style or reset the demo to start over.
-- [AI inline edit](/components/blocks/ai-inline-edit) Explore AI inline edit in the live preview. Try another style or reset the demo to start over.
-- [Code review](/components/blocks/code-review) Explore Code review in the live preview. Try another style or reset the demo to start over.
-- [Import wizard](/components/blocks/import-wizard) Explore Import wizard in the live preview. Try another style or reset the demo to start over.
-- [Offices map](/components/blocks/offices-map) Explore Offices map in the live preview. Try another style or reset the demo to start over.
-- [Zoom into UI](/components/blocks/zoom-into-ui) Explore Zoom into UI in the live preview. Try another style or reset the demo to start over.
-- [Blog grid](/components/blocks/blog-grid) A blog index with a featured post, category filter, post cards, pagination and an in-place reader.
-- [Comparison table](/components/blocks/comparison-table) An us versus them table with a sticky header, a highlighted column, and a stacked phone view.
-- [Feature bento](/components/blocks/feature-bento) Explore Feature bento in the live preview. Try another style or reset the demo to start over.
-- [Stats band](/components/blocks/stats-band) Headline numbers that count up in view, each with a tiny visual that proves it and a context line on hover, plain or in a hairline grid.
-- [CTA section](/components/blocks/cta-section) A call to action as a centered closing section, a split beside a setup card that completes itself, or a dismissible banner.
-- [Newsletter signup](/components/blocks/newsletter-signup) An email signup framed by a stack of past issues; subscribing drops the next issue, addressed to you, onto the front.
-- [Footer marquee](/components/blocks/footer-marquee) Explore Footer marquee in the live preview. Try another style or reset the demo to start over.
-- [Manifesto scroll](/components/blocks/manifesto-scroll) Explore Manifesto scroll in the live preview. Try another style or reset the demo to start over.
-- [Feedback board](/components/blocks/feedback-board) Explore Feedback board in the live preview. Try another style or reset the demo to start over.
-- [Profile page](/components/blocks/profile-page) Explore Profile page in the live preview. Try another style or reset the demo to start over.
-- [Logo field](/components/blocks/logo-field) Explore Logo field in the live preview. Try another style or reset the demo to start over.
-- [Hero signup](/components/blocks/hero-signup) Explore Hero signup in the live preview. Try another style or reset the demo to start over.
-- [Aurora hero](/components/blocks/hero-aurora) Explore Aurora hero in the live preview. Try another style or reset the demo to start over.
-- [Pivot builder](/components/blocks/pivot-builder) Explore Pivot builder in the live preview. Try another style or reset the demo to start over.
-- [Search results](/components/blocks/search-results) Explore Search results in the live preview. Try another style or reset the demo to start over.
-- [Notification preferences](/components/blocks/notification-preferences) Explore Notification preferences in the live preview. Try another style or reset the demo to start over.
-- [Environment variables](/components/blocks/env-variables) Explore Environment variables in the live preview. Try another style or reset the demo to start over.
-- [Budget variance](/components/blocks/budget-variance) Explore Budget variance in the live preview. Try another style or reset the demo to start over.
-- [Choropleth explorer](/components/blocks/choropleth-explorer) Explore Choropleth explorer in the live preview. Try another style or reset the demo to start over.
-- [Small multiples](/components/blocks/small-multiples) Explore Small multiples in the live preview. Try another style or reset the demo to start over.
-- [Connected scatter](/components/blocks/connected-scatter) Explore Connected scatter in the live preview. Try another style or reset the demo to start over.
-- [Horizon chart](/components/blocks/horizon-chart) Explore Horizon chart in the live preview. Try another style or reset the demo to start over.
-- [Line replay](/components/blocks/line-replay) Explore Line replay in the live preview. Try another style or reset the demo to start over.
-- [Exploded view](/components/blocks/exploded-view) Explore Exploded view in the live preview. Try another style or reset the demo to start over.
-- [Seat map](/components/blocks/seat-map) Explore Seat map in the live preview. Try another style or reset the demo to start over.
-- [AI answer](/components/blocks/ai-answer) Explore AI answer in the live preview. Try another style or reset the demo to start over.
-- [Model picker](/components/blocks/model-picker) Explore Model picker in the live preview. Try another style or reset the demo to start over.
-- [Model arena](/components/blocks/model-arena) Explore Model arena in the live preview. Try another style or reset the demo to start over.
-- [Prompt studio](/components/blocks/prompt-studio) Explore Prompt studio in the live preview. Try another style or reset the demo to start over.
-- [Document extraction](/components/blocks/document-extract) Explore Document extraction in the live preview. Try another style or reset the demo to start over.
-- [Agent memory](/components/blocks/agent-memory) Explore Agent memory in the live preview. Try another style or reset the demo to start over.
-- [Agent tasks](/components/blocks/agent-tasks) Explore Agent tasks in the live preview. Try another style or reset the demo to start over.
-- [Agent approvals](/components/blocks/agent-approvals) Explore Agent approvals in the live preview. Try another style or reset the demo to start over.
-- [Agent routines](/components/blocks/agent-routines) Explore Agent routines in the live preview. Try another style or reset the demo to start over.
-- [Agent orchestrator](/components/blocks/agent-orchestrator) Explore Agent orchestrator in the live preview. Try another style or reset the demo to start over.
-- [MCP servers](/components/blocks/mcp-servers) Explore MCP servers in the live preview. Try another style or reset the demo to start over.
-- [Knowledge base](/components/blocks/knowledge-base) Explore Knowledge base in the live preview. Try another style or reset the demo to start over.
-- [Eval suite](/components/blocks/eval-suite) Explore Eval suite in the live preview. Try another style or reset the demo to start over.
-- [Agent builder](/components/blocks/agent-builder) Explore Agent builder in the live preview. Try another style or reset the demo to start over.
-- [AI insight card](/components/blocks/ai-insight-card) Explore AI insight card in the live preview. Try another style or reset the demo to start over.
-- [Catch up](/components/blocks/catch-up) Explore Catch up in the live preview. Try another style or reset the demo to start over.
-- [Agent gallery](/components/blocks/agent-gallery) Explore Agent gallery in the live preview. Try another style or reset the demo to start over.
-- [AI feature launch](/components/blocks/ai-feature-launch) Explore AI feature launch in the live preview. Try another style or reset the demo to start over.
-- [AI search bar](/components/blocks/ai-search-bar) Explore AI search bar in the live preview. Try another style or reset the demo to start over.
-- [AI setup wizard](/components/blocks/ai-setup-wizard) Explore AI setup wizard in the live preview. Try another style or reset the demo to start over.
-- [Smart scheduler](/components/blocks/smart-scheduler) Explore Smart scheduler in the live preview. Try another style or reset the demo to start over.
-- [Task breakdown](/components/blocks/task-breakdown) Explore Task breakdown in the live preview. Try another style or reset the demo to start over.
-- [Call insights](/components/blocks/call-insights) Explore Call insights in the live preview. Try another style or reset the demo to start over.
-- [Lead scoring](/components/blocks/lead-scoring) Explore Lead scoring in the live preview. Try another style or reset the demo to start over.
-- [Domain verify](/components/blocks/domain-verify) Explore Domain verify in the live preview. Try another style or reset the demo to start over.
-- [Two-factor setup](/components/blocks/two-factor-setup) Explore Two-factor setup in the live preview. Try another style or reset the demo to start over.
-- [Onboarding survey](/components/blocks/onboarding-survey) Explore Onboarding survey in the live preview. Try another style or reset the demo to start over.
-- [Webhook tester](/components/blocks/webhook-tester) Explore Webhook tester in the live preview. Try another style or reset the demo to start over.
-- [Seat manager](/components/blocks/seat-manager) Explore Seat manager in the live preview. Try another style or reset the demo to start over.
-- [Account health](/components/blocks/account-health) Explore Account health in the live preview. Try another style or reset the demo to start over.
-- [Magic link](/components/blocks/magic-link) Explore Magic link in the live preview. Try another style or reset the demo to start over.
-- [Feature voting](/components/blocks/feature-voting) Explore Feature voting in the live preview. Try another style or reset the demo to start over.
-- [Credit top-up](/components/blocks/credit-topup) Explore Credit top-up in the live preview. Try another style or reset the demo to start over.
-- [Goal tracker](/components/blocks/goal-tracker) Explore Goal tracker in the live preview. Try another style or reset the demo to start over.
-- [Spend alert](/components/blocks/spend-alert) Explore Spend alert in the live preview. Try another style or reset the demo to start over.
-- [Turntable viewer](/components/blocks/turntable-viewer) Explore Turntable viewer in the live preview. Try another style or reset the demo to start over.
-- [Glass split sign in](/components/blocks/glass-split-signin) Explore Glass split sign in in the live preview. Try another style or reset the demo to start over.
-- [Team directory](/components/screens/team-directory) Filter a small team by department and add personal notes.
-- [Project board](/components/screens/project-board) Track five project tasks and click a card to advance its status.
-- [Invoice studio](/components/screens/invoice-studio) Change design hours and hourly rate to calculate an invoice total.
-- [Metrics dashboard](/components/screens/metrics-dashboard) Compare sample activity for weekly and monthly ranges.
-- [Support conversation](/components/screens/support-conversation) Filter sample support requests by status and take notes.
-- [Inbox triage](/components/screens/inbox-triage) Find messages, filter by read status and capture follow-up notes.
-- [Week calendar](/components/screens/week-calendar) Select a weekday to add an agenda entry for the first week of June.
-- [Gantt timeline](/components/screens/gantt-timeline) A lightweight project timeline with clickable tasks grouped by stage.
-- [Kanban board](/components/screens/kanban-board) Move cards through three stages and follow the completion counter.
-- [CRM contacts](/components/screens/crm-contacts) Search accounts by name, filter the sales pipeline and record deal notes.
-- [Product listing](/components/screens/product-listing) Filter a small product catalog by category and try a sample bag action.
-- [Product detail](/components/screens/product-detail) Choose a finish, check the price and toggle a demo bag selection.
-- [Help center](/components/screens/help-center) Search short answers by topic and add private notes.
-- [Month calendar](/components/screens/month-calendar) Select a date and add an event to the June 2026 calendar.
-- [Market terminal](/components/screens/market-terminal) Explore fictional quotes by industry and add research notes.
-- [Docs site](/components/screens/docs-site) Search a compact documentation collection and annotate a topic.
-- [Workspace sidebar](/components/blocks/sidebar) Switch between a team overview, work queue and archive.
-- [Login](/components/blocks/login) Try a local sign-in flow with an email address and a demo code.
-- [Onboarding tour](/components/blocks/onboarding-tour) Walk through a new workspace one step at a time.
+- [KPI drilldown](/components/blocks/kpi-drilldown) [Pro] Select a metric to compare three or six months of revenue, orders or traffic with the previous period.
+- [Precision dial](/components/precision-dial) [Pro] Adjust a percentage by dragging vertically, tapping the scale or using the arrow keys.
+- [Button](/components/button) [Free] A clear, responsive action with quiet secondary states.
+- [Action button](/components/action-button) [Pro] A compact button for frequent toolbar actions.
+- [Split button](/components/split-button) [Pro] A primary action with a menu of nearby alternatives.
+- [Button group](/components/button-group) [Pro] Related actions joined into one surface with hairline dividers: a hover highlight glides between segments, the pressed one answers in place, and an attached menu can close the row.
+- [Floating button group](/components/floating-button-group) [Pro] Separate soft buttons in a quiet tray, with one shared highlight that morphs from button to button as you move, and a pressed state that settles in place.
+- [Expanding button group](/components/expanding-button-group) [Pro] Icon buttons in a compact group: the one you point at or focus grows to reveal its label while its neighbours slide aside, and an action confirms in place.
+- [Copy button](/components/copy-button) [Pro] Copy a value with immediate confirmation.
+- [Action swap](/components/action-swap) [Pro] Swap an action label while preserving its place and intent.
+- [Icon morph](/components/icon-morph) [Pro] Icons that morph between states: menu to close, play to pause, copy to check, and more.
+- [Confirm morph](/components/confirm-morph) [Pro] A destructive button that morphs into an inline confirmation, a spinner, and a result with undo.
+- [Cart fly](/components/cart-fly) [Pro] Add a product and watch it travel to the bag as the count updates.
+- [Hold to confirm](/components/hold-to-confirm) [Pro] Confirm a destructive action by holding, not tapping.
+- [Swipe actions](/components/swipe-actions) [Pro] Reveal row actions with a swipe, or from the same actions in a menu.
+- [Reactions](/components/reactions) [Pro] Acknowledge a post in one tap, with counts that roll.
+- [Dropdown menu](/components/dropdown-menu) [Pro] A focused list of actions anchored to a trigger.
+- [Context menu](/components/context-menu) [Pro] Secondary actions kept close to the selected object.
+- [User menu](/components/user-menu) [Pro] Your account, settings, theme, and sign out behind the avatar. Opens as a bottom sheet on phones.
+- [Theme switcher](/components/theme-switch) [Pro] Four smooth ways to move between light and dark appearance.
+- [Eclipse](/components/theme-switch-eclipse) [Pro] The next appearance crosses the page like an eclipse.
+- [Split](/components/theme-switch-split) [Pro] The next appearance opens from a slim center seam.
+- [Rise](/components/theme-switch-rise) [Pro] The next appearance rises into place.
+- [Input](/components/input) [Free] A single line field with clear labels and useful states.
+- [Textarea](/components/textarea) [Pro] A multiline field for notes, descriptions, and longer text.
+- [Password field](/components/password-field) [Pro] Capture sensitive text with a visible reveal control.
+- [Password strength](/components/password-strength) [Pro] Show how strong a new password is while it is typed.
+- [Search field](/components/search-field) [Pro] A recognizable search entry point with clear affordances.
+- [Expanding search](/components/expanding-search) [Pro] An icon that morphs into a search field with results beneath it.
+- [Inline edit](/components/inline-edit) [Pro] Rename in place: the text becomes a field without moving.
+- [Form field](/components/form-field) [Pro] Wraps any control with a label, a required or optional marker, a hint and a character count. Errors swap in on a reserved line, so the form never shifts.
+- [Number field](/components/number-field) [Pro] Enter a bounded number with clear increment controls.
+- [Money input](/components/money-input) [Pro] A currency field with live grouping, stable width, rolling digits, and minor-unit output.
+- [Phone input](/components/phone-input) [Pro] A phone field with a country picker, formatting as you type, and E.164 output.
+- [Scrub input](/components/scrub-input) [Pro] A Figma-style number field: drag the label to scrub, or type values, units, and arithmetic.
+- [Tag input](/components/tag-input) [Pro] Turn short text values into removable tags.
+- [Mention input](/components/mention-input) [Pro] A textarea with @people and #channel mentions that act as single tokens, with suggestions at the caret.
+- [Shortcut recorder](/components/shortcut-recorder) [Pro] Record key combinations into key caps, with conflict warnings, Kbd, and a searchable cheatsheet.
+- [Quantity morph](/components/quantity-morph) [Pro] Change quantities in a sample lunch order and see the total update. Remove a final serving to collapse the stepper.
+- [Select](/components/select) [Pro] A compact choice field with a keyboard friendly menu.
+- [Combobox](/components/combobox) [Pro] Search and select from a list without leaving the field.
+- [Multi-select](/components/multi-select) [Pro] Select several values while keeping the field readable.
+- [Morph select](/components/morph-select) [Pro] A select whose trigger grows into the list, with a gliding highlight and type-ahead.
+- [Chip group](/components/chip-group) [Pro] Filter by a few facets with chips that morph as you pick them.
+- [Radio cards](/components/radio-cards) [Pro] Selectable option cards with a sliding selection ring, price and description slots, and radio keyboard behavior.
+- [Billing toggle](/components/billing-toggle) [Pro] A monthly and yearly switch with a savings badge and prices that roll to the new amount.
+- [Checkbox](/components/checkbox) [Free] A binary choice with a precise, legible state.
+- [Radio group](/components/radio-group) [Pro] Choose one option from a visible set.
+- [Switch](/components/switch) [Free] A tactile toggle for settings that take effect immediately.
+- [Segmented control](/components/segmented-control) [Pro] Switch between a small set of related views.
+- [Rating](/components/rating) [Pro] A simple, accessible way to capture a numeric opinion.
+- [Toggle group](/components/toggle-group) [Pro] A row of icon or text toggles, single or multiple: one pressed fill glides between options, or each fades in on its own and neighbours join, as in a formatting toolbar.
+- [Slider](/components/slider) [Free] Pick a value or a range on a track that follows your finger.
+- [Elastic slider](/components/elastic-slider) [Pro] A slider that stretches like rubber past its ends, with a swaying value tag and detents the thumb clicks into.
+- [Range histogram slider](/components/range-histogram-slider) [Pro] A price range over a live histogram of the data, lighting the bars inside the range and settling on bar edges.
+- [Ruler slider](/components/ruler-slider) [Pro] A tape of ticks that slides under a fixed needle, with momentum, snapping, and a rolling readout.
+- [Window range](/components/window-range) [Pro] Drag either handle to resize the date range or slide the selected window to compare visitor totals. Use the arrow keys for one-day adjustments.
+- [Lens range](/components/lens-range) [Pro] Explore Lens range in the live preview. Try another style or reset the demo to start over.
+- [Calendar](/components/calendar) [Pro] Browse dates in a clear, compact month view.
+- [Date picker](/components/date-picker) [Pro] Choose a date without losing context.
+- [Date range picker](/components/date-range-picker) [Pro] A range picker that grows from its trigger into two months with presets and a stretching range highlight.
+- [Time picker](/components/time-picker) [Pro] Choose a time with sensible keyboard behavior.
+- [Color picker](/components/color-picker) [Pro] A swatch that grows into a picker with format morphing, eyedropper, saved swatches, and contrast readout.
+- [Emoji picker](/components/emoji-picker) [Pro] Explore Emoji picker in the live preview. Try another style or reset the demo to start over.
+- [Rich text editor](/components/rich-text-editor) [Pro] A lightweight editor with markdown shortcuts, a floating toolbar, a slash menu, and HTML and markdown output.
+- [Signature pad](/components/signature-pad) [Pro] Smooth ink that thins with speed, with undo, replay, and PNG or SVG export.
+- [File dropzone](/components/file-dropzone) [Pro] A generous target for dropping one or more files.
+- [Avatar upload](/components/avatar-upload) [Pro] Explore Avatar upload in the live preview. Try another style or reset the demo to start over.
+- [Tabs](/components/tabs) [Pro] Switch between related content in the same context.
+- [Breadcrumb](/components/breadcrumb) [Pro] Show where a page sits in a hierarchy.
+- [Mega menu morph](/components/mega-menu-morph) [Pro] Explore Mega menu morph in the live preview. Try another style or reset the demo to start over.
+- [Table of contents progress](/components/toc-progress) [Pro] Explore Table of contents progress in the live preview. Try another style or reset the demo to start over.
+- [Scroll area](/components/scroll-area) [Pro] A native scroll container with thin overlay scrollbars and edge fades that appear only when content overflows.
+- [Accordion](/components/accordion) [Pro] Progressively reveal supporting information in place.
+- [Expandable card](/components/expandable-card) [Pro] Give a dense card more room when requested.
+- [Resizable panels](/components/resizable-panels) [Pro] Trade space between panes by dragging the divider between them.
+- [Expandable text](/components/expandable-text) [Pro] Long text clamped to a few lines with a soft fade that glides open with Read more and closes with Show less, shown only when the text overflows.
+- [Dialog](/components/dialog) [Pro] A focused surface for decisions that need attention.
+- [Drawer](/components/drawer) [Pro] A temporary side surface for focused work.
+- [Bottom sheet](/components/bottom-sheet) [Pro] A sheet that rests at a peek or full height and follows your finger.
+- [Popover](/components/popover) [Pro] A small anchored surface for contextual information.
+- [Hover card](/components/hover-card) [Pro] Preview a person or link on hover or focus without leaving the page.
+- [Tooltip](/components/tooltip) [Pro] Short supporting text for unfamiliar controls.
+- [Share access](/components/share-access) [Pro] Explore Share access in the live preview. Try another style or reset the demo to start over.
+- [Confirm popover](/components/confirm-popover) [Pro] Explore Confirm popover in the live preview. Try another style or reset the demo to start over.
+- [Alert](/components/alert) [Pro] A persistent message that helps people recover or continue.
+- [Toast](/components/toast) [Pro] Brief confirmation for a completed background action.
+- [Toast stack](/components/toast-stack) [Pro] Stack short results at the edge until you reach for them.
+- [Announcement bar](/components/announcement-bar) [Pro] A top banner that rotates messages, counts down, and collapses smoothly when dismissed.
+- [Cookie consent](/components/cookie-consent) [Pro] A consent bar that morphs into preferences and folds into a reopen button.
+- [Undo toast](/components/undo-toast) [Pro] Explore Undo toast in the live preview. Try another style or reset the demo to start over.
+- [Progress](/components/progress) [Pro] Show how much of a known task is complete.
+- [Skeleton](/components/skeleton) [Pro] Reserve space while content is still loading.
+- [Stepper](/components/stepper) [Pro] Show where a person is in a multi-step flow and what is done.
+- [Countdown](/components/countdown) [Pro] A launch countdown with rolling digits that morphs into a live state at zero.
+- [Usage meter](/components/usage-meter) [Pro] Show what fills an allowance and how close it is to the limit.
+- [Onboarding checklist](/components/onboarding-checklist) [Pro] Guide a new workspace through setup, one step at a time.
+- [Pagination](/components/pagination) [Pro] Move through a long collection with clear bounds.
+- [Avatar](/components/avatar) [Pro] A compact identity marker for people and accounts.
+- [Avatar group](/components/avatar-group) [Pro] Show a team or set of contributors in a small space.
+- [Badge](/components/badge) [Free] A small label for status, category, or metadata.
+- [Presence stack](/components/presence-stack) [Pro] Explore Presence stack in the live preview. Try another style or reset the demo to start over.
+- [Kbd](/components/kbd) [Pro] Keyboard keys and shortcuts drawn as crisp key caps, ⌘ or Ctrl by platform, that press down in sync when the shortcut is used.
+- [Status dot](/components/status-dot) [Pro] A small status mark for online, busy, away, degraded or offline, each with its own shape, a calm pulse while live and a label that morphs without a width jump.
+- [Card](/components/card) [Pro] A contained group of related content and actions.
+- [Metric card](/components/metric-card) [Pro] A compact summary for a number that needs context.
+- [Empty state](/components/empty-state) [Pro] A useful next step when there is nothing to show yet.
+- [Metric ticker](/components/metric-ticker) [Pro] Explore Metric ticker in the live preview. Try another style or reset the demo to start over.
+- [Line chart](/components/line-chart) [Pro] A multi-series line chart with a gliding crosshair, legend toggles, and paths that morph between ranges.
+- [Bar chart](/components/bar-chart) [Pro] Compare one measure across days and scrub any bar for its value.
+- [Donut chart](/components/donut-chart) [Pro] A donut whose arcs morph between datasets, with the active value rolling into the center.
+- [Streamgraph](/components/streamgraph) [Pro] Layered streams on a wiggle baseline that morph between ranges, with a layer you can isolate and read week by week.
+- [Brush chart](/components/brush-chart) [Pro] A dense time series with an overview strip: drag a window to zoom, resize it by its handles, and read events in place.
+- [Waffle chart](/components/waffle-chart) [Pro] A ten by ten unit chart where every cell is one percent, and cells fly to their new group when the data changes.
+- [Slope chart](/components/slope-chart) [Pro] Before and after on two axes: lines draw in, rank moves sit beside each value, and switching datasets slides every line to its new slope.
+- [Sparkline](/components/sparkline) [Pro] Show a compact trend beside a value.
+- [Gauge](/components/gauge) [Pro] Show a value against a known range.
+- [Activity heatmap](/components/activity-heatmap) [Pro] See a year of activity at a glance, one square per day.
+- [Animated counter](/components/animated-counter) [Pro] Give changing totals a clear sense of movement.
+- [Ridgeline](/components/ridgeline) [Pro] Overlapping distributions, one ridge per group: hover to lift a ridge and read its quartiles, switch datasets and every curve morphs.
+- [Treemap](/components/treemap) [Pro] A squarified treemap: click to drill and the tiles grow to fill the view, with a breadcrumb back and metrics that morph every tile.
+- [Split bar](/components/split-bar) [Pro] Explore Split bar in the live preview. Try another style or reset the demo to start over.
+- [Beeswarm](/components/beeswarm) [Pro] Explore Beeswarm in the live preview. Try another style or reset the demo to start over.
+- [Sunburst](/components/sunburst) [Pro] Explore Sunburst in the live preview. Try another style or reset the demo to start over.
+- [Sankey flow](/components/sankey-flow) [Pro] Explore Sankey flow in the live preview. Try another style or reset the demo to start over.
+- [Funnel chart](/components/funnel-chart) [Pro] Explore Funnel chart in the live preview. Try another style or reset the demo to start over.
+- [Radar chart](/components/radar-chart) [Pro] Explore Radar chart in the live preview. Try another style or reset the demo to start over.
+- [Realtime stream](/components/realtime-stream) [Pro] Explore Realtime stream in the live preview. Try another style or reset the demo to start over.
+- [Race bar chart](/components/race-bar-chart) [Pro] Explore Race bar chart in the live preview. Try another style or reset the demo to start over.
+- [Chord diagram](/components/chord-diagram) [Pro] Explore Chord diagram in the live preview. Try another style or reset the demo to start over.
+- [Data grid](/components/data-grid) [Pro] Explore Data grid in the live preview. Try another style or reset the demo to start over.
+- [Sortable data table](/components/sortable-data-table) [Pro] Compare structured records with sortable columns.
+- [Tree table](/components/tree-table) [Pro] A table with nested rows, tri-state selection, hierarchy-preserving sort, and lazy-loaded children.
+- [Tree view](/components/tree-view) [Pro] Navigate nested folders and structured content.
+- [Reorderable list](/components/reorderable-list) [Pro] Organize items with direct drag and drop.
+- [Filter toolbar](/components/filter-toolbar) [Pro] Keep collection filters close and easy to reset.
+- [Code block](/components/code-block) [Pro] Present code with legible hierarchy and copy access.
+- [JSON viewer](/components/json-viewer) [Pro] A collapsible JSON tree with search, paging for long arrays, and copy value or path.
+- [Timeline](/components/timeline) [Pro] Follow what happened, newest first, grouped by day.
+- [Comment thread](/components/comment-thread) [Pro] Threaded comments with replies, reactions, mentions, inline edit, and resolve.
+- [Chat thread](/components/chat-thread) [Pro] A chat thread with grouped messages, reactions, read receipts, typing, and a composer with attachments.
+- [Image compare](/components/image-compare) [Pro] Drag a divider across two images to see what changed.
+- [Carousel](/components/carousel) [Pro] Browse a row of slides by dragging, flicking, or arrowing through them.
+- [Card stack](/components/card-stack) [Pro] Review a deck one card at a time, with a throw and an undo.
+- [Text reveal](/components/text-reveal) [Pro] Reveal a short piece of content with restrained motion.
+- [In-view title](/components/in-view-title) [Pro] Bring a section title in as it scrolls into view.
+- [Text morph](/components/text-morph) [Pro] Morph a label into its next state, letter by letter.
+- [Text shimmer](/components/text-shimmer) [Pro] Show ongoing work with a calm light across the words.
+- [Wave text](/components/wave-text) [Pro] Letters ride a springy travelling wave on hover or in view, with wave, bounce, and scatter variants.
+- [Share sheet](/components/share-sheet) [Pro] Explore Share sheet in the live preview. Try another style or reset the demo to start over.
+- [Action morph](/components/action-morph) [Pro] Explore Action morph in the live preview. Try another style or reset the demo to start over.
+- [Morph nav](/components/morph-nav) [Pro] Explore Morph nav in the live preview. Try another style or reset the demo to start over.
+- [Dock](/components/dock) [Pro] Explore Dock in the live preview. Try another style or reset the demo to start over.
+- [Liquid tab bar](/components/liquid-tab-bar) [Pro] Explore Liquid tab bar in the live preview. Try another style or reset the demo to start over.
+- [Orbit menu](/components/orbit-menu) [Pro] Explore Orbit menu in the live preview. Try another style or reset the demo to start over.
+- [Gooey menu](/components/gooey-menu) [Pro] Explore Gooey menu in the live preview. Try another style or reset the demo to start over.
+- [Glass menu](/components/glass-menu) [Pro] Explore Glass menu in the live preview. Try another style or reset the demo to start over.
+- [Glass segmented](/components/glass-segmented) [Pro] Explore Glass segmented in the live preview. Try another style or reset the demo to start over.
+- [Glass card](/components/glass-card) [Pro] Explore Glass card in the live preview. Try another style or reset the demo to start over.
+- [Glass tab bar](/components/glass-tabbar) [Pro] Explore Glass tab bar in the live preview. Try another style or reset the demo to start over.
+- [Sheet stack](/components/sheet-stack) [Pro] Explore Sheet stack in the live preview. Try another style or reset the demo to start over.
+- [Wallet stack](/components/wallet-stack) [Pro] Explore Wallet stack in the live preview. Try another style or reset the demo to start over.
+- [Control center](/components/control-center) [Pro] Explore Control center in the live preview. Try another style or reset the demo to start over.
+- [Holo card](/components/holo-card) [Pro] Explore Holo card in the live preview. Try another style or reset the demo to start over.
+- [Card to article](/components/card-to-article) [Pro] Explore Card to article in the live preview. Try another style or reset the demo to start over.
+- [Card mirror form](/components/card-mirror-form) [Pro] Explore Card mirror form in the live preview. Try another style or reset the demo to start over.
+- [Link unfurl](/components/link-unfurl) [Pro] Explore Link unfurl in the live preview. Try another style or reset the demo to start over.
+- [Product gallery](/components/product-gallery) [Pro] Explore Product gallery in the live preview. Try another style or reset the demo to start over.
+- [Lightbox gallery](/components/lightbox-gallery) [Pro] Explore Lightbox gallery in the live preview. Try another style or reset the demo to start over.
+- [Photo grid](/components/photo-grid) [Pro] Explore Photo grid in the live preview. Try another style or reset the demo to start over.
+- [Cover flow](/components/cover-flow) [Pro] Explore Cover flow in the live preview. Try another style or reset the demo to start over.
+- [Folder stack](/components/folder-stack) [Pro] Explore Folder stack in the live preview. Try another style or reset the demo to start over.
+- [Infinite moodboard](/components/infinite-moodboard) [Pro] Explore Infinite moodboard in the live preview. Try another style or reset the demo to start over.
+- [Gradient mesh](/components/gradient-mesh) [Pro] Explore Gradient mesh in the live preview. Try another style or reset the demo to start over.
+- [Voice orb](/components/voice-orb) [Pro] Explore Voice orb in the live preview. Try another style or reset the demo to start over.
+- [Now playing](/components/now-playing) [Pro] Explore Now playing in the live preview. Try another style or reset the demo to start over.
+- [Voice recorder](/components/voice-recorder) [Pro] Explore Voice recorder in the live preview. Try another style or reset the demo to start over.
+- [Booking pill](/components/booking-pill) [Pro] Explore Booking pill in the live preview. Try another style or reset the demo to start over.
+- [Activity rings](/components/activity-rings) [Pro] Explore Activity rings in the live preview. Try another style or reset the demo to start over.
+- [Time dial](/components/time-dial) [Pro] Explore Time dial in the live preview. Try another style or reset the demo to start over.
+- [Date reel](/components/date-reel) [Pro] Explore Date reel in the live preview. Try another style or reset the demo to start over.
+- [Server rack](/components/server-rack) [Pro] Explore Server rack in the live preview. Try another style or reset the demo to start over.
+- [Keycap keyboard](/components/keycap-keyboard) [Pro] Explore Keycap keyboard in the live preview. Try another style or reset the demo to start over.
+- [Slot text](/components/slot-text) [Pro] Text and numbers that spin into their new value on staggered slot machine reels.
+- [Sand text](/components/sand-text) [Pro] Explore Sand text in the live preview. Try another style or reset the demo to start over.
+- [Code magic move](/components/code-magic-move) [Pro] Explore Code magic move in the live preview. Try another style or reset the demo to start over.
+- [Typewriter terminal](/components/typewriter-terminal) [Pro] Explore Typewriter terminal in the live preview. Try another style or reset the demo to start over.
+- [Stretch refresh](/components/stretch-refresh) [Pro] Explore Stretch refresh in the live preview. Try another style or reset the demo to start over.
+- [Feedback morph](/components/feedback-morph) [Pro] Explore Feedback morph in the live preview. Try another style or reset the demo to start over.
+- [Morph loader](/components/morph-loader) [Pro] Explore Morph loader in the live preview. Try another style or reset the demo to start over.
+- [Skeleton morph](/components/skeleton-morph) [Pro] Explore Skeleton morph in the live preview. Try another style or reset the demo to start over.
+- [Celebrate button](/components/celebrate-button) [Pro] Explore Celebrate button in the live preview. Try another style or reset the demo to start over.
+- [Shatter button](/components/shatter-button) [Pro] Explore Shatter button in the live preview. Try another style or reset the demo to start over.
+- [Black hole](/components/black-hole) [Pro] Explore Black hole in the live preview. Try another style or reset the demo to start over.
+- [Slide to confirm](/components/slide-to-confirm) [Pro] Explore Slide to confirm in the live preview. Try another style or reset the demo to start over.
+- [Charge session](/components/charge-session) [Pro] Explore Charge session in the live preview. Try another style or reset the demo to start over.
+- [Arming switch](/components/arming-switch) [Pro] Explore Arming switch in the live preview. Try another style or reset the demo to start over.
+- [Padlock toggle](/components/padlock-toggle) [Pro] Explore Padlock toggle in the live preview. Try another style or reset the demo to start over.
+- [Dot matrix loader](/components/dot-matrix-loader) [Pro] Explore Dot matrix loader in the live preview. Try another style or reset the demo to start over.
+- [Sticker peel](/components/sticker-peel) [Pro] Explore Sticker peel in the live preview. Try another style or reset the demo to start over.
+- [Ticket tear](/components/ticket-tear) [Pro] Explore Ticket tear in the live preview. Try another style or reset the demo to start over.
+- [Page curl](/components/page-curl) [Pro] Explore Page curl in the live preview. Try another style or reset the demo to start over.
+- [Orbit logos](/components/orbit-logos) [Pro] Explore Orbit logos in the live preview. Try another style or reset the demo to start over.
+- [Prize wheel](/components/prize-wheel) [Pro] Explore Prize wheel in the live preview. Try another style or reset the demo to start over.
+- [Spoiler dust](/components/spoiler-dust) [Pro] Explore Spoiler dust in the live preview. Try another style or reset the demo to start over.
+- [Dot grid](/components/dot-grid) [Pro] Explore Dot grid in the live preview. Try another style or reset the demo to start over.
+- [Image trail](/components/image-trail) [Pro] Explore Image trail in the live preview. Try another style or reset the demo to start over.
+- [Gravity well](/components/gravity-well) [Pro] Explore Gravity well in the live preview. Try another style or reset the demo to start over.
+- [Ink fluid](/components/ink-fluid) [Pro] Explore Ink fluid in the live preview. Try another style or reset the demo to start over.
+- [Gesture onboarding](/components/gesture-onboarding) [Pro] Explore Gesture onboarding in the live preview. Try another style or reset the demo to start over.
+- [Cursor trail draw](/components/cursor-trail-draw) [Pro] Explore Cursor trail draw in the live preview. Try another style or reset the demo to start over.
+- [Agent status](/components/agent-status) [Pro] Explore Agent status in the live preview. Try another style or reset the demo to start over.
+- [Tool call](/components/tool-call) [Pro] Explore Tool call in the live preview. Try another style or reset the demo to start over.
+- [Agent plan](/components/agent-plan) [Pro] Explore Agent plan in the live preview. Try another style or reset the demo to start over.
+- [Agent timeline](/components/agent-timeline) [Pro] Explore Agent timeline in the live preview. Try another style or reset the demo to start over.
+- [Context window](/components/context-window) [Pro] Explore Context window in the live preview. Try another style or reset the demo to start over.
+- [Reasoning block](/components/reasoning-block) [Pro] Explore Reasoning block in the live preview. Try another style or reset the demo to start over.
+- [Source cards](/components/source-cards) [Pro] Explore Source cards in the live preview. Try another style or reset the demo to start over.
+- [Model card](/components/model-card) [Pro] Explore Model card in the live preview. Try another style or reset the demo to start over.
+- [AI workflow](/components/ai-workflow) [Pro] Explore AI workflow in the live preview. Try another style or reset the demo to start over.
+- [Code suggestion](/components/code-suggestion) [Pro] Explore Code suggestion in the live preview. Try another style or reset the demo to start over.
+- [Ghost text](/components/ghost-text) [Pro] Explore Ghost text in the live preview. Try another style or reset the demo to start over.
+- [Image generation](/components/image-generation) [Pro] Explore Image generation in the live preview. Try another style or reset the demo to start over.
+- [Dictation button](/components/dictation-button) [Pro] Explore Dictation button in the live preview. Try another style or reset the demo to start over.
+- [Speech player](/components/speech-player) [Pro] Explore Speech player in the live preview. Try another style or reset the demo to start over.
+- [Meeting summary](/components/meeting-summary) [Pro] Explore Meeting summary in the live preview. Try another style or reset the demo to start over.
+- [Reply draft](/components/reply-draft) [Pro] Explore Reply draft in the live preview. Try another style or reset the demo to start over.
+- [Agent handoff](/components/agent-handoff) [Pro] Explore Agent handoff in the live preview. Try another style or reset the demo to start over.
+- [PII redaction](/components/pii-redaction) [Pro] Explore PII redaction in the live preview. Try another style or reset the demo to start over.
+- [Response feedback](/components/response-feedback) [Pro] Explore Response feedback in the live preview. Try another style or reset the demo to start over.
+- [LLM cost calculator](/components/llm-cost-calculator) [Pro] Explore LLM cost calculator in the live preview. Try another style or reset the demo to start over.
+- [Provider keys](/components/provider-keys) [Pro] Explore Provider keys in the live preview. Try another style or reset the demo to start over.
+- [Generation stats](/components/generation-stats) [Pro] Explore Generation stats in the live preview. Try another style or reset the demo to start over.
+- [AI translate](/components/ai-translate) [Pro] Explore AI translate in the live preview. Try another style or reset the demo to start over.
+- [TL;DR toggle](/components/tldr-toggle) [Pro] Explore TL;DR toggle in the live preview. Try another style or reset the demo to start over.
+- [Connector setup](/components/connector-setup) [Pro] Explore Connector setup in the live preview. Try another style or reset the demo to start over.
+- [Smart form fill](/components/smart-form-fill) [Pro] Explore Smart form fill in the live preview. Try another style or reset the demo to start over.
+- [Enrich column](/components/enrich-column) [Pro] Explore Enrich column in the live preview. Try another style or reset the demo to start over.
+- [Ticket router](/components/ticket-router) [Pro] Explore Ticket router in the live preview. Try another style or reset the demo to start over.
+- [Ask your data](/components/ask-your-data) [Pro] Explore Ask your data in the live preview. Try another style or reset the demo to start over.
+- [Agent cursor](/components/agent-cursor) [Pro] Explore Agent cursor in the live preview. Try another style or reset the demo to start over.
+- [Provider status](/components/provider-status) [Pro] Explore Provider status in the live preview. Try another style or reset the demo to start over.
+- [Training run](/components/training-run) [Pro] Explore Training run in the live preview. Try another style or reset the demo to start over.
+- [AI command](/components/ai-command) [Pro] Explore AI command in the live preview. Try another style or reset the demo to start over.
+- [Starter prompts](/components/starter-prompts) [Pro] Explore Starter prompts in the live preview. Try another style or reset the demo to start over.
+- [AI mascot](/components/ai-mascot) [Pro] Explore AI mascot in the live preview. Try another style or reset the demo to start over.
+- [Image reveal](/components/image-reveal) [Pro] Explore Image reveal in the live preview. Try another style or reset the demo to start over.
+- [AI spark](/components/ai-spark) [Pro] Explore AI spark in the live preview. Try another style or reset the demo to start over.
+- [Pixel mascot](/components/pixel-mascot) [Pro] Explore Pixel mascot in the live preview. Try another style or reset the demo to start over.
+- [Ghost mascot](/components/ghost-mascot) [Pro] Explore Ghost mascot in the live preview. Try another style or reset the demo to start over.
+- [Cube mascot](/components/cube-mascot) [Pro] Explore Cube mascot in the live preview. Try another style or reset the demo to start over.
+- [Tone tuner](/components/tone-tuner) [Pro] Explore Tone tuner in the live preview. Try another style or reset the demo to start over.
+- [Upgrade prompt](/components/upgrade-prompt) [Pro] Explore Upgrade prompt in the live preview. Try another style or reset the demo to start over.
+- [Referral card](/components/referral-card) [Pro] Explore Referral card in the live preview. Try another style or reset the demo to start over.
+- [Trial banner](/components/trial-banner) [Pro] Explore Trial banner in the live preview. Try another style or reset the demo to start over.
+- [Team switcher](/components/team-switcher) [Pro] Explore Team switcher in the live preview. Try another style or reset the demo to start over.
+- [Live visitors](/components/live-visitors) [Pro] Explore Live visitors in the live preview. Try another style or reset the demo to start over.
+- [Social proof toast](/components/social-proof-toast) [Pro] Explore Social proof toast in the live preview. Try another style or reset the demo to start over.
+- [Install snippet](/components/install-snippet) [Pro] Explore Install snippet in the live preview. Try another style or reset the demo to start over.
+- [Data flow](/components/data-flow) [Pro] Explore Data flow in the live preview. Try another style or reset the demo to start over.
+- [Payment flow](/components/payment-flow) [Pro] Explore Payment flow in the live preview. Try another style or reset the demo to start over.
+- [DNS resolution](/components/dns-resolution) [Pro] Explore DNS resolution in the live preview. Try another style or reset the demo to start over.
+- [Model training](/components/model-training) [Pro] Explore Model training in the live preview. Try another style or reset the demo to start over.
+- [Observability trace](/components/observability-trace) [Pro] Explore Observability trace in the live preview. Try another style or reset the demo to start over.
+- [Multi-region failover](/components/multi-region-failover) [Pro] Explore Multi-region failover in the live preview. Try another style or reset the demo to start over.
+- [Vector search](/components/vector-search) [Pro] Explore Vector search in the live preview. Try another style or reset the demo to start over.
+- [Branch graph](/components/branch-graph) [Pro] Explore Branch graph in the live preview. Try another style or reset the demo to start over.
+- [Agent loop](/components/agent-loop) [Pro] Explore Agent loop in the live preview. Try another style or reset the demo to start over.
+- [Mixture of experts](/components/mixture-of-experts) [Pro] Explore Mixture of experts in the live preview. Try another style or reset the demo to start over.
+- [Speculative decoding](/components/speculative-decoding) [Pro] Explore Speculative decoding in the live preview. Try another style or reset the demo to start over.
+- [Prompt cache](/components/prompt-cache) [Pro] Explore Prompt cache in the live preview. Try another style or reset the demo to start over.
+- [Reasoning tree](/components/reasoning-tree) [Pro] Explore Reasoning tree in the live preview. Try another style or reset the demo to start over.
+- [Release readiness](/components/blocks/release-readiness) [Pro] Explore Release readiness in the live preview. Try another style or reset the demo to start over.
+- [Sign up form](/components/blocks/signup-form) [Pro] An account creation flow with field validation, password strength, and a clear completion state.
+- [Wallet card](/components/blocks/wallet-card) [Pro] Explore Wallet card in the live preview. Try another style or reset the demo to start over.
+- [Logo marquee](/components/blocks/logo-marquee) [Pro] A quiet, continuously moving row of brand marks with a pause control.
+- [Plan comparison](/components/blocks/plan-comparison) [Pro] Compare meaningful differences between plans and billing periods.
+- [Availability picker](/components/blocks/availability-picker) [Pro] Explore Availability picker in the live preview. Try another style or reset the demo to start over.
+- [Media player](/components/blocks/media-player) [Pro] Explore Media player in the live preview. Try another style or reset the demo to start over.
+- [Command palette](/components/blocks/command-palette) [Pro] A complete keyboard driven action surface with search, grouped results, and shortcuts.
+- [Notification center](/components/blocks/notification-center) [Pro] A home for updates with read state, grouped information, and animated disclosure.
+- [Selection toolbar](/components/blocks/selection-toolbar) [Pro] Explore Selection toolbar in the live preview. Try another style or reset the demo to start over.
+- [File upload](/components/blocks/file-upload) [Pro] A complete file selection flow with constraints, progress, and error feedback.
+- [OTP input](/components/blocks/otp-input) [Pro] A six digit verification flow with paste support and keyboard navigation.
+- [Multi-step form](/components/blocks/multi-step-form) [Pro] Explore Multi-step form in the live preview. Try another style or reset the demo to start over.
+- [Team showcase](/components/blocks/team-showcase) [Pro] Explore Team showcase in the live preview. Try another style or reset the demo to start over.
+- [Studio perspectives](/components/blocks/testimonial-stage) [Pro] Explore Studio perspectives in the live preview. Try another style or reset the demo to start over.
+- [Changelog feed](/components/blocks/changelog-feed) [Pro] Release notes you can filter, open in place, and scroll through month by month.
+- [Usage pricing](/components/blocks/usage-pricing) [Pro] Explore Usage pricing in the live preview. Try another style or reset the demo to start over.
+- [Delivery tracker](/components/blocks/delivery-tracker) [Pro] Explore Delivery tracker in the live preview. Try another style or reset the demo to start over.
+- [AI composer](/components/blocks/ai-composer) [Pro] Explore AI composer in the live preview. Try another style or reset the demo to start over.
+- [Sign in](/components/blocks/sign-in) [Pro] A sign in card that morphs from email to a six digit code to your account.
+- [Workspace sidebar](/components/blocks/workspace-sidebar) [Pro] Explore Workspace sidebar in the live preview. Try another style or reset the demo to start over.
+- [Settings page](/components/blocks/settings-page) [Pro] Explore Settings page in the live preview. Try another style or reset the demo to start over.
+- [Sidebar rail](/components/blocks/sidebar-rail) [Pro] Explore Sidebar rail in the live preview. Try another style or reset the demo to start over.
+- [Onboarding illustration](/components/blocks/onboarding-illustration) [Pro] Explore Onboarding illustration in the live preview. Try another style or reset the demo to start over.
+- [Docs sidebar](/components/blocks/docs-sidebar) [Pro] Explore Docs sidebar in the live preview. Try another style or reset the demo to start over.
+- [Integrations](/components/blocks/integrations) [Pro] Explore Integrations in the live preview. Try another style or reset the demo to start over.
+- [Billing overview](/components/blocks/billing-overview) [Pro] Explore Billing overview in the live preview. Try another style or reset the demo to start over.
+- [API keys](/components/blocks/api-keys) [Pro] Explore API keys in the live preview. Try another style or reset the demo to start over.
+- [Inbox sidebar](/components/blocks/inbox-sidebar) [Pro] Explore Inbox sidebar in the live preview. Try another style or reset the demo to start over.
+- [Team members](/components/blocks/team-members) [Pro] Explore Team members in the live preview. Try another style or reset the demo to start over.
+- [Page header](/components/blocks/page-header) [Pro] A project page header that folds into a compact bar as you scroll, with tabs whose counts roll.
+- [Revenue explorer](/components/blocks/revenue-explorer) [Pro] Explore Revenue explorer in the live preview. Try another style or reset the demo to start over.
+- [Journey flow](/components/blocks/journey-flow) [Pro] Explore Journey flow in the live preview. Try another style or reset the demo to start over.
+- [Empty states](/components/blocks/empty-states) [Pro] Four empty states in one illustration whose shapes morph between scenes as you switch tabs.
+- [Centered login](/components/blocks/login-centered) [Pro] A passkey-first login card on a quiet ring backdrop that morphs through email and code.
+- [Immersive login](/components/blocks/login-immersive) [Pro] Explore Immersive login in the live preview. Try another style or reset the demo to start over.
+- [Security settings](/components/blocks/security-settings) [Pro] Explore Security settings in the live preview. Try another style or reset the demo to start over.
+- [Cancel flow](/components/blocks/cancel-flow) [Pro] Explore Cancel flow in the live preview. Try another style or reset the demo to start over.
+- [Login split](/components/blocks/login-split) [Pro] Explore Login split in the live preview. Try another style or reset the demo to start over.
+- [Cohort retention](/components/blocks/cohort-retention) [Pro] Explore Cohort retention in the live preview. Try another style or reset the demo to start over.
+- [Support widget](/components/blocks/support-widget) [Pro] Explore Support widget in the live preview. Try another style or reset the demo to start over.
+- [Uptime status](/components/blocks/uptime-status) [Pro] Explore Uptime status in the live preview. Try another style or reset the demo to start over.
+- [Usage forecast](/components/blocks/usage-forecast) [Pro] Explore Usage forecast in the live preview. Try another style or reset the demo to start over.
+- [MRR waterfall](/components/blocks/mrr-waterfall) [Pro] Explore MRR waterfall in the live preview. Try another style or reset the demo to start over.
+- [Webhooks](/components/blocks/webhooks) [Pro] Explore Webhooks in the live preview. Try another style or reset the demo to start over.
+- [Roles and permissions](/components/blocks/roles-permissions) [Pro] Explore Roles and permissions in the live preview. Try another style or reset the demo to start over.
+- [Metric explorer](/components/blocks/metric-explorer) [Pro] Explore Metric explorer in the live preview. Try another style or reset the demo to start over.
+- [Activity terrain](/components/blocks/activity-terrain) [Pro] Explore Activity terrain in the live preview. Try another style or reset the demo to start over.
+- [Revenue globe](/components/blocks/revenue-globe) [Pro] Explore Revenue globe in the live preview. Try another style or reset the demo to start over.
+- [Customer galaxy](/components/blocks/customer-galaxy) [Pro] Explore Customer galaxy in the live preview. Try another style or reset the demo to start over.
+- [Semantic zoom](/components/blocks/semantic-zoom) [Pro] Explore Semantic zoom in the live preview. Try another style or reset the demo to start over.
+- [Layout morph](/components/blocks/layout-morph) [Pro] Explore Layout morph in the live preview. Try another style or reset the demo to start over.
+- [Agent run](/components/blocks/agent-run) [Pro] Explore Agent run in the live preview. Try another style or reset the demo to start over.
+- [Scroll story](/components/blocks/scroll-story) [Pro] Explore Scroll story in the live preview. Try another style or reset the demo to start over.
+- [Spotlight grid](/components/blocks/spotlight-grid) [Pro] Explore Spotlight grid in the live preview. Try another style or reset the demo to start over.
+- [Invite people](/components/blocks/invite-people) [Pro] Explore Invite people in the live preview. Try another style or reset the demo to start over.
+- [Cart drawer](/components/blocks/cart-drawer) [Pro] Explore Cart drawer in the live preview. Try another style or reset the demo to start over.
+- [Pricing calculator](/components/blocks/pricing-calculator) [Pro] Explore Pricing calculator in the live preview. Try another style or reset the demo to start over.
+- [AI chat](/components/blocks/ai-chat) [Pro] Explore AI chat in the live preview. Try another style or reset the demo to start over.
+- [Checkout summary](/components/blocks/checkout-summary) [Pro] Explore Checkout summary in the live preview. Try another style or reset the demo to start over.
+- [Site header](/components/blocks/site-header) [Pro] A sticky website header that turns solid on scroll, with a gliding active link, mega menu panels, and a mobile sheet.
+- [Site footer](/components/blocks/site-footer) [Pro] A website footer with link columns and newsletter, a minimal layout, and a large fading Plywave mark.
+- [Hero section](/components/blocks/hero-section) [Pro] Three full screen SaaS heroes: a live dashboard rising from the bottom edge over a drifting mesh, a workflow graph that routes sample events node by node, and editorial type over a mesh gradient.
+- [FAQ section](/components/blocks/faq-section) [Pro] FAQs as an accordion, a topic rail, or a searchable list that highlights matches.
+- [Contact section](/components/blocks/contact-section) [Pro] A validated contact form that morphs into a confirmation, support channels, and office cards with local times.
+- [Settings command](/components/blocks/settings-command) [Pro] Explore Settings command in the live preview. Try another style or reset the demo to start over.
+- [Live checkout](/components/blocks/checkout-live) [Pro] Explore Live checkout in the live preview. Try another style or reset the demo to start over.
+- [Usage billing](/components/blocks/usage-billing) [Pro] Explore Usage billing in the live preview. Try another style or reset the demo to start over.
+- [Activity feed](/components/blocks/activity-feed) [Pro] Explore Activity feed in the live preview. Try another style or reset the demo to start over.
+- [AI side panel](/components/blocks/ai-side-panel) [Pro] Explore AI side panel in the live preview. Try another style or reset the demo to start over.
+- [Research run](/components/blocks/research-run) [Pro] Explore Research run in the live preview. Try another style or reset the demo to start over.
+- [AI inline edit](/components/blocks/ai-inline-edit) [Pro] Explore AI inline edit in the live preview. Try another style or reset the demo to start over.
+- [Code review](/components/blocks/code-review) [Pro] Explore Code review in the live preview. Try another style or reset the demo to start over.
+- [Import wizard](/components/blocks/import-wizard) [Pro] Explore Import wizard in the live preview. Try another style or reset the demo to start over.
+- [Offices map](/components/blocks/offices-map) [Pro] Explore Offices map in the live preview. Try another style or reset the demo to start over.
+- [Zoom into UI](/components/blocks/zoom-into-ui) [Pro] Explore Zoom into UI in the live preview. Try another style or reset the demo to start over.
+- [Blog grid](/components/blocks/blog-grid) [Pro] A blog index with a featured post, category filter, post cards, pagination and an in-place reader.
+- [Comparison table](/components/blocks/comparison-table) [Pro] An us versus them table with a sticky header, a highlighted column, and a stacked phone view.
+- [Feature bento](/components/blocks/feature-bento) [Pro] Explore Feature bento in the live preview. Try another style or reset the demo to start over.
+- [Stats band](/components/blocks/stats-band) [Pro] Headline numbers that count up in view, each with a tiny visual that proves it and a context line on hover, plain or in a hairline grid.
+- [CTA section](/components/blocks/cta-section) [Pro] A call to action as a centered closing section, a split beside a setup card that completes itself, or a dismissible banner.
+- [Newsletter signup](/components/blocks/newsletter-signup) [Pro] An email signup framed by a stack of past issues; subscribing drops the next issue, addressed to you, onto the front.
+- [Footer marquee](/components/blocks/footer-marquee) [Pro] Explore Footer marquee in the live preview. Try another style or reset the demo to start over.
+- [Manifesto scroll](/components/blocks/manifesto-scroll) [Pro] Explore Manifesto scroll in the live preview. Try another style or reset the demo to start over.
+- [Feedback board](/components/blocks/feedback-board) [Pro] Explore Feedback board in the live preview. Try another style or reset the demo to start over.
+- [Profile page](/components/blocks/profile-page) [Pro] Explore Profile page in the live preview. Try another style or reset the demo to start over.
+- [Logo field](/components/blocks/logo-field) [Pro] Explore Logo field in the live preview. Try another style or reset the demo to start over.
+- [Hero signup](/components/blocks/hero-signup) [Pro] Explore Hero signup in the live preview. Try another style or reset the demo to start over.
+- [Aurora hero](/components/blocks/hero-aurora) [Pro] Explore Aurora hero in the live preview. Try another style or reset the demo to start over.
+- [Pivot builder](/components/blocks/pivot-builder) [Pro] Explore Pivot builder in the live preview. Try another style or reset the demo to start over.
+- [Search results](/components/blocks/search-results) [Pro] Explore Search results in the live preview. Try another style or reset the demo to start over.
+- [Notification preferences](/components/blocks/notification-preferences) [Pro] Explore Notification preferences in the live preview. Try another style or reset the demo to start over.
+- [Environment variables](/components/blocks/env-variables) [Pro] Explore Environment variables in the live preview. Try another style or reset the demo to start over.
+- [Budget variance](/components/blocks/budget-variance) [Pro] Explore Budget variance in the live preview. Try another style or reset the demo to start over.
+- [Choropleth explorer](/components/blocks/choropleth-explorer) [Pro] Explore Choropleth explorer in the live preview. Try another style or reset the demo to start over.
+- [Small multiples](/components/blocks/small-multiples) [Pro] Explore Small multiples in the live preview. Try another style or reset the demo to start over.
+- [Connected scatter](/components/blocks/connected-scatter) [Pro] Explore Connected scatter in the live preview. Try another style or reset the demo to start over.
+- [Horizon chart](/components/blocks/horizon-chart) [Pro] Explore Horizon chart in the live preview. Try another style or reset the demo to start over.
+- [Line replay](/components/blocks/line-replay) [Pro] Explore Line replay in the live preview. Try another style or reset the demo to start over.
+- [Exploded view](/components/blocks/exploded-view) [Pro] Explore Exploded view in the live preview. Try another style or reset the demo to start over.
+- [Seat map](/components/blocks/seat-map) [Pro] Explore Seat map in the live preview. Try another style or reset the demo to start over.
+- [AI answer](/components/blocks/ai-answer) [Pro] Explore AI answer in the live preview. Try another style or reset the demo to start over.
+- [Model picker](/components/blocks/model-picker) [Pro] Explore Model picker in the live preview. Try another style or reset the demo to start over.
+- [Model arena](/components/blocks/model-arena) [Pro] Explore Model arena in the live preview. Try another style or reset the demo to start over.
+- [Prompt studio](/components/blocks/prompt-studio) [Pro] Explore Prompt studio in the live preview. Try another style or reset the demo to start over.
+- [Document extraction](/components/blocks/document-extract) [Pro] Explore Document extraction in the live preview. Try another style or reset the demo to start over.
+- [Agent memory](/components/blocks/agent-memory) [Pro] Explore Agent memory in the live preview. Try another style or reset the demo to start over.
+- [Agent tasks](/components/blocks/agent-tasks) [Pro] Explore Agent tasks in the live preview. Try another style or reset the demo to start over.
+- [Agent approvals](/components/blocks/agent-approvals) [Pro] Explore Agent approvals in the live preview. Try another style or reset the demo to start over.
+- [Agent routines](/components/blocks/agent-routines) [Pro] Explore Agent routines in the live preview. Try another style or reset the demo to start over.
+- [Agent orchestrator](/components/blocks/agent-orchestrator) [Pro] Explore Agent orchestrator in the live preview. Try another style or reset the demo to start over.
+- [MCP servers](/components/blocks/mcp-servers) [Pro] Explore MCP servers in the live preview. Try another style or reset the demo to start over.
+- [Knowledge base](/components/blocks/knowledge-base) [Pro] Explore Knowledge base in the live preview. Try another style or reset the demo to start over.
+- [Eval suite](/components/blocks/eval-suite) [Pro] Explore Eval suite in the live preview. Try another style or reset the demo to start over.
+- [Agent builder](/components/blocks/agent-builder) [Pro] Explore Agent builder in the live preview. Try another style or reset the demo to start over.
+- [AI insight card](/components/blocks/ai-insight-card) [Pro] Explore AI insight card in the live preview. Try another style or reset the demo to start over.
+- [Catch up](/components/blocks/catch-up) [Pro] Explore Catch up in the live preview. Try another style or reset the demo to start over.
+- [Agent gallery](/components/blocks/agent-gallery) [Pro] Explore Agent gallery in the live preview. Try another style or reset the demo to start over.
+- [AI feature launch](/components/blocks/ai-feature-launch) [Pro] Explore AI feature launch in the live preview. Try another style or reset the demo to start over.
+- [AI search bar](/components/blocks/ai-search-bar) [Pro] Explore AI search bar in the live preview. Try another style or reset the demo to start over.
+- [AI setup wizard](/components/blocks/ai-setup-wizard) [Pro] Explore AI setup wizard in the live preview. Try another style or reset the demo to start over.
+- [Smart scheduler](/components/blocks/smart-scheduler) [Pro] Explore Smart scheduler in the live preview. Try another style or reset the demo to start over.
+- [Task breakdown](/components/blocks/task-breakdown) [Pro] Explore Task breakdown in the live preview. Try another style or reset the demo to start over.
+- [Call insights](/components/blocks/call-insights) [Pro] Explore Call insights in the live preview. Try another style or reset the demo to start over.
+- [Lead scoring](/components/blocks/lead-scoring) [Pro] Explore Lead scoring in the live preview. Try another style or reset the demo to start over.
+- [Domain verify](/components/blocks/domain-verify) [Pro] Explore Domain verify in the live preview. Try another style or reset the demo to start over.
+- [Two-factor setup](/components/blocks/two-factor-setup) [Pro] Explore Two-factor setup in the live preview. Try another style or reset the demo to start over.
+- [Onboarding survey](/components/blocks/onboarding-survey) [Pro] Explore Onboarding survey in the live preview. Try another style or reset the demo to start over.
+- [Webhook tester](/components/blocks/webhook-tester) [Pro] Explore Webhook tester in the live preview. Try another style or reset the demo to start over.
+- [Seat manager](/components/blocks/seat-manager) [Pro] Explore Seat manager in the live preview. Try another style or reset the demo to start over.
+- [Account health](/components/blocks/account-health) [Pro] Explore Account health in the live preview. Try another style or reset the demo to start over.
+- [Magic link](/components/blocks/magic-link) [Pro] Explore Magic link in the live preview. Try another style or reset the demo to start over.
+- [Feature voting](/components/blocks/feature-voting) [Pro] Explore Feature voting in the live preview. Try another style or reset the demo to start over.
+- [Credit top-up](/components/blocks/credit-topup) [Pro] Explore Credit top-up in the live preview. Try another style or reset the demo to start over.
+- [Goal tracker](/components/blocks/goal-tracker) [Pro] Explore Goal tracker in the live preview. Try another style or reset the demo to start over.
+- [Spend alert](/components/blocks/spend-alert) [Pro] Explore Spend alert in the live preview. Try another style or reset the demo to start over.
+- [Turntable viewer](/components/blocks/turntable-viewer) [Pro] Explore Turntable viewer in the live preview. Try another style or reset the demo to start over.
+- [Glass split sign in](/components/blocks/glass-split-signin) [Pro] Explore Glass split sign in in the live preview. Try another style or reset the demo to start over.
+- [Team directory](/components/screens/team-directory) [Pro] Filter a small team by department and add personal notes.
+- [Project board](/components/screens/project-board) [Pro] Track five project tasks and click a card to advance its status.
+- [Invoice studio](/components/screens/invoice-studio) [Pro] Change design hours and hourly rate to calculate an invoice total.
+- [Metrics dashboard](/components/screens/metrics-dashboard) [Pro] Compare sample activity for weekly and monthly ranges.
+- [Support conversation](/components/screens/support-conversation) [Pro] Filter sample support requests by status and take notes.
+- [Inbox triage](/components/screens/inbox-triage) [Pro] Find messages, filter by read status and capture follow-up notes.
+- [Week calendar](/components/screens/week-calendar) [Pro] Select a weekday to add an agenda entry for the first week of June.
+- [Gantt timeline](/components/screens/gantt-timeline) [Pro] A lightweight project timeline with clickable tasks grouped by stage.
+- [Kanban board](/components/screens/kanban-board) [Pro] Move cards through three stages and follow the completion counter.
+- [CRM contacts](/components/screens/crm-contacts) [Pro] Search accounts by name, filter the sales pipeline and record deal notes.
+- [Product listing](/components/screens/product-listing) [Pro] Filter a small product catalog by category and try a sample bag action.
+- [Product detail](/components/screens/product-detail) [Pro] Choose a finish, check the price and toggle a demo bag selection.
+- [Help center](/components/screens/help-center) [Pro] Search short answers by topic and add private notes.
+- [Month calendar](/components/screens/month-calendar) [Pro] Select a date and add an event to the June 2026 calendar.
+- [Market terminal](/components/screens/market-terminal) [Pro] Explore fictional quotes by industry and add research notes.
+- [Docs site](/components/screens/docs-site) [Pro] Search a compact documentation collection and annotate a topic.
+- [Workspace sidebar](/components/blocks/sidebar) [Pro] Switch between a team overview, work queue and archive.
+- [Login](/components/blocks/login) [Pro] Try a local sign-in flow with an email address and a demo code.
+- [Onboarding tour](/components/blocks/onboarding-tour) [Pro] Walk through a new workspace one step at a time.

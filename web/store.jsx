@@ -4,7 +4,7 @@ import {useState} from "react";
 import {ArrowRight,ArrowUpRight,Check,ChevronDown,Download,Maximize2,Minimize2} from "lucide-react";
 import {products} from "./products";
 import {looks} from "./studio";
-import catalog from "./catalog.json";
+import catalog,{totals} from "./inventory.js";
 import Workspace from "../starters/Workspace";
 const item=id=>catalog.find(i=>i.name===id);
 const path=p=>"/templates/"+p.slug;
@@ -71,8 +71,8 @@ export function Product({product:p,look,change}){
   </main>
 }
 const plans=[
-  ["Free",0,"Try every design.",["All 30 live previews","Plywave, Minimal and Terminal CSS","Six React controls","Local installer"]],
-  ["Individual",prices.Individual/100,"One developer, billed annually.",["All 30 CSS styles","271 components, 142 blocks and 16 screens","Five React starter templates","Builder exports and full source"]],
+  ["Free",0,"Try every design.",["All 30 live previews","Plywave, Minimal and Terminal CSS","Six React controls","Local installer and MCP server"]],
+  ["Individual",prices.Individual/100,"One developer, billed annually.",["All 30 CSS styles",`${totals.Components} components, ${totals.Blocks} block entries and ${totals.Screens} screens`,"Local MCP access to all kit items","Five React starter templates","Builder exports and full source"]],
   ["Lifetime",prices.Lifetime/100,"One developer, lifetime access.",["Everything in Individual","Lifetime downloads","Future library updates","No renewal fees"]],
   ["Team",prices.Team/100,"Lifetime access for five.",["Everything in Lifetime","Five developer seats","Separate access codes","Client projects"]]
 ];
@@ -83,6 +83,7 @@ export function Pricing(){
     <p>Preview all 30 styles for free. Get the complete library with annual or lifetime access.</p>
     {ready===false&&<p role="status">Paid checkout is currently unavailable. Free downloads and previews are open.</p>}
     {plan&&<License/>}
+    <p><a href="/docs/ai">Set up AI &amp; MCP</a> with any plan. Login and Sign in share source. The screens use a shared workspace starter.</p>
     <div className="planGrid">
       {plans.map(([name,cost,desc,features])=><section key={name} className="buyPanel">
         <div className="between"><h2>{name}</h2>{(plan||"Free")===name&&<span className="planStatus">Current plan</span>}</div>
