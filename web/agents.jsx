@@ -1,3 +1,4 @@
+import {brandBrief} from "./brand";
 import {Hosted} from "./hosted";
 import {useState} from "react";
 import {Kit} from "./access.jsx";
@@ -56,7 +57,7 @@ function LocalSetup({Clip}){
 
 export function ItemPrompt({item,look,change,Clip}){
   const [id,title,description]=looks.find(([v])=>v===look)??looks.find(([v])=>v==="original");
-  const prompt=`Use Plywave’s ${item.title} (${item.name}) in my React app. ${item.desc} Use the ${title} style (${id}). ${description} Find it with search_components, inspect get_component and get_design_rules before editing, and preserve keyboard access and responsive behavior. If the kit lacks this item or style, stop and suggest available alternatives. Show a plan first.`;
+  const prompt=`Use Plywave’s ${item.title} (${item.name}) in my React app. ${item.desc} Use the ${title} style (${id}). ${description} ${brandBrief(id)} Find it with search_components, inspect get_component and get_design_rules before editing, and preserve keyboard access and responsive behavior. If the kit lacks this item or style, stop and suggest available alternatives. Show a plan first.`;
   return <section className="agentSetup">
     <h2>Build with {item.title}</h2>
     <label>Style for this prompt<select value={id} onChange={e=>change(e.target.value)}>{looks.map(([v,t])=><option key={v} value={v}>{t}</option>)}</select></label>

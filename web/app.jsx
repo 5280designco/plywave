@@ -1,3 +1,5 @@
+import {activeBrand,brandCSS} from "./brand";
+import {CompareStudio} from "./studio";
 import {AgentSetup,ItemPrompt} from "./agents";
 import {AccessProvider,Kit,Unlock,useAccess} from "./access.jsx";
 import {freeItems} from "./access.js";
@@ -775,6 +777,7 @@ function Hub({ path }) {
 function App(){return <AccessProvider><style>{patternStyle}</style><Site/></AccessProvider>}
 function Site() {
   const [look, change] = useLook();
+  const [active,setActive]=state(activeBrand);
   effect(() => {
     if (
       matchMedia("(prefers-reduced-motion: reduce), (pointer: coarse)").matches
@@ -871,6 +874,7 @@ function Site() {
   }, []);
   return (
     <>
+      {active&&page!=="/styles/compare"&&<style>{brandCSS(active)}</style>}
       <header className="top">
         <div className="wrap">
           <Logo />
@@ -879,7 +883,7 @@ function Site() {
               <a
                 key={s}
                 className={
-                  index === s ||
+                  index === s || (s==="Styles"&&page==="/styles/compare") ||
                   (s === "Templates" && page.startsWith("/templates/")) ||
                   item?.section === s ||
                   (s === "Docs" && page!=="/docs/ai" && page.startsWith("/docs/"))
@@ -935,6 +939,8 @@ function Site() {
         <Templates />
       ) : product ? (
         <Product key={page} {...{ product, look, change }} />
+      ) : page === "/styles/compare" ? (
+        <CompareStudio {...{look,change,active,setActive}}/>
       ) : page === "/styles" ? (
         <Studio {...{ look, change }} />
       ) : ["/components", "/components/blocks", "/components/screens","/pro","/components/pro"].includes(
@@ -975,6 +981,7 @@ function Site() {
         {Object.entries({
           Library: [
             "/styles",
+            "/styles/compare",
             "/components",
             "/components/blocks",
             "/components/screens",

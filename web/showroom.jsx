@@ -204,6 +204,7 @@ export function Showroom({ look, change }) {
       <div className="shopPicker" role="group" aria-label="Dashboard style">
         <Strip look={look} change={(v) => v && change(v)} />
       </div>
+      <div className="brandLink"><a href="/styles/compare">Compare styles & customize <ArrowUpRight size={14}/></a></div>
       <Dashboard look={look} />
       <div className="shopLinks">
         {[

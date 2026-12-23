@@ -1,3 +1,4 @@
+import {activeBrand,brandCSS} from "./brand";
 import {BuilderAI} from "./builder-ai";
 import {Sparkles} from "lucide-react";
 import { useState, useRef, useEffect } from "react";
@@ -226,13 +227,14 @@ function saveFile(name, content) {
 }
 export async function pageCode(project) {
   const {source,styles}=await request("builder");
+  const brand=activeBrand();
   return (
     '"use client";\n' +
     source +
     "\nconst project = " +
     JSON.stringify(project, null, 2).replace(/</g, "\\u003c") +
     ";\nconst css = " +
-    JSON.stringify(styles + "\n" + base) +
+    JSON.stringify(styles + "\n" + base + (brand?.look===project.look?brandCSS(brand):"")) +
     ";\nexport default function PlywavePage(){return <><style>{css}</style><Canvas project={project}/></>}\n"
   );
 }

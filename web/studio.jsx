@@ -1,3 +1,5 @@
+import {activeBrand,brandCSS} from "./brand";
+import {BrandLab} from "./brand-lab";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
@@ -352,7 +354,11 @@ function StyleOptions({ look, change }) {
     </div>
   );
 }
-export function GetStyle({ look }) {
+export function CompareStudio(props){
+  return <BrandLab {...props} {...{GetStyle,Controls,Stats}}/>;
+}
+export function GetStyle({ look,brand=activeBrand() }) {
+  const custom=brand?.look===look?brandCSS(brand):"";
   const [msg, set] = useState("Copy CSS");
   const {plan}=useAccess();
   const url=plan?"/api/access?action=styles":"/free-styles.css";
@@ -364,14 +370,21 @@ export function GetStyle({ look }) {
     'import "@/components/plywave/looks.css"\n\n<div data-ply="' +
     look +
     '" className="pw-stage">\n  <section className="pw-panel">\n    <Button>Save changes</Button>\n  </section>\n</div>';
-  const copy = async () => {
+  const copy = async (download=false) => {
     try {
       const response=await fetch(url,{cache:"no-store"});
       if(!response.ok)throw Error();
-      await writeClipboard(await response.text());
-      set("Copied");
+      const css=(await response.text())+custom;
+      if(download){
+        const a=document.createElement("a");
+        a.href=URL.createObjectURL(new Blob([css],{type:"text/css"}));
+        a.download="plywave-"+look+".css";
+        a.click();
+        setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+        set("Downloaded");
+      }else{await writeClipboard(css);set("Copied")}
     } catch {
-      set("Use download");
+      set("Try again");
     }
     setTimeout(() => set("Copy CSS"), 1800);
   };
@@ -382,17 +395,17 @@ export function GetStyle({ look }) {
         <p>
           Import <code>looks.css</code> after the foundation stylesheet. Wrap
           your component as shown. Switch the <code>data-ply</code> value to
-          change styles.
+          change styles. {custom&&"Both exports include your brand settings."}
         </p>
         <div className="styleTools">
-          <button className="btn primary" onClick={copy}>
+          <button className="btn primary" onClick={()=>copy()}>
             <Copy />
             {msg}
           </button>
-          <a className="btn" href={url} download="looks.css">
+          <button className="btn" onClick={()=>copy(true)}>
             <Download />
-            {plan?"All 30 styles":"3 free styles"}
-          </a>
+            {custom?"Download brand CSS":plan?"All 30 styles":"3 free styles"}
+          </button>
         </div>
       </div>
       <pre>{example}</pre>
@@ -418,6 +431,10 @@ export function Studio({ look, change }) {
         <a className="btn primary" href="/components">
           Explore components <ArrowRight />
         </a>
+      </div>
+      <div className="brandInvite">
+        <a className="btn" href="/styles/compare"><Palette size={16}/> Compare & customize <ArrowRight size={16}/></a>
+        <span>See two designs side by side. Save your colors, typography and corners.</span>
       </div>
       <div className="studioGrid">
         <div className="viewBox">

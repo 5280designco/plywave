@@ -15,6 +15,7 @@ export const sections = {
 export const routes = {
   "/": "React UI library",
   "/styles": "Style studio",
+  "/styles/compare": "Compare styles",
   "/builder": "Page builder",
   "/playground": "AI Playground",
   "/components": "Components",

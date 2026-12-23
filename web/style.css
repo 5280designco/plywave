@@ -3627,3 +3627,90 @@ select {
 .assistChanges {padding-left:20px;max-height:110px;overflow:auto;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
 .assistChanges li::marker {color:var(--orange)}
 @media(max-width:600px){.buildSheet.assistSheet{padding:16px}.assistForm label small{display:block;margin-top:4px}}
+
+.brandLink {text-align:right;margin:-4px 0 14px}
+.brandLink a,.brandInvite,.brandTools,.brandTools label,.brandHead,.brandTop,.brandSave,.brandTop button,.brandShelf,.brandShelf>div,.brandShelf button,.brandSwatch span,.brandReport>div,.brandReport button {display:flex;align-items:center;gap:9px}
+.brandLink a {display:inline-flex;font-size:13px;color:var(--secondary)}
+.brandLink a:hover,.brandTop button:hover,.brandLab .studioHead span {color:var(--orange)}
+.brandInvite {flex-wrap:wrap;gap:18px;font-size:14px;color:var(--secondary);margin-bottom:22px}
+.brandLab .studioHead {margin-bottom:16px}
+.brandTools {margin-bottom:14px;flex-wrap:wrap}
+.brandTools .sampleTabs {padding:0;margin-right:auto}
+.brandTools label {font-size:13px;color:var(--secondary);margin-right:6px}
+.brandLab input {accent-color:var(--orange)}
+.brandPair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.brandPair .viewBox[data-selected=true] {border-color:var(--orange);box-shadow:0 0 0 1px var(--orange)}
+.brandHead {padding:13px 16px}
+.brandHead b {font-size:12px;display:grid;place-items:center;width:27px;height:27px;border-radius:8px;background:var(--soft)}
+.brandHead select,.brandFields select,.brandSave input,.brandSwatch span {
+  min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:10px 12px;font:500 14px Inter,sans-serif;color:var(--ink)
+}
+.brandHead small,.brandShelf small {font-size:12px;color:var(--secondary)}
+.brandHead .btn {margin-left:auto;font-size:13px;padding:9px 13px}
+.brandHead .btn[aria-pressed=true] {color:var(--orange)}
+.brandPair .liveStage {padding:30px 20px;min-height:336px}
+.brandReport {width:min(100%,365px);padding:24px;min-width:0}
+.brandReport>div {justify-content:space-between;font-size:14px}
+.brandReport .pw-field {font-size:12px;padding:6px 9px}
+.brandReport .pw-title {font-size:clamp(27px,3vw,39px);letter-spacing:-.056em;line-height:1.2;margin-top:11px}
+.brandReport small {font-weight:600;font-size:13px}
+.brandReport .brandBars {gap:4%;height:78px;align-items:end;margin:18px 0 22px}
+.brandBars i {flex:1;background:var(--pw-action);border-radius:min(var(--pw-edge),6px);opacity:.63}
+.brandBars i:last-child {opacity:1}
+.brandReport .pw-primary {width:100%;justify-content:center;padding:11px 14px;font-size:14px}
+.brandEditor {padding:22px 24px;border:1px solid var(--line);background:var(--panel);border-radius:16px;margin-top:18px}
+.brandTop {justify-content:space-between;flex-wrap:wrap}
+.brandTop h2 {font-size:19px;letter-spacing:-.04em;margin:0}
+.brandTop button,.brandEditor p {font-size:13px;color:var(--secondary)}
+.brandFields {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin:19px 0}
+.brandFields label {font-size:13px;display:grid;gap:9px;min-width:0}
+.brandFields input[type=range] {width:100%;min-width:0;margin:0}
+.brandSwatch {position:relative}
+.brandSwatch span {padding:5px 36px 5px 7px}
+.brandSwatch button {position:absolute;right:8px;bottom:9px;padding:3px;color:var(--secondary)}
+.brandSwatch input {min-width:0;padding:0;background:none;border:none;color:var(--ink);font:14px monospace;width:100%}
+.brandSwatch input[type=color] {width:30px;height:30px;flex:none;cursor:pointer}
+.brandSwatch input::-webkit-color-swatch-wrapper {padding:1px}
+.brandSwatch input::-webkit-color-swatch {border:1px solid var(--line);border-radius:6px}
+.brandSave,.brandShelf {flex-wrap:wrap}
+.brandSave input {flex:1;min-width:155px;max-width:320px}
+.brandSave .btn {padding:11px 15px;font-size:14px}
+.brandEditor p {margin:14px 0 0;line-height:1.5}
+.brandShelf {margin-top:16px}
+.brandShelf>div {padding:8px 12px;border:1px solid var(--line);border-radius:10px;gap:12px;max-width:100%}
+.brandShelf button {font-size:14px;overflow-wrap:anywhere;min-width:0}
+.brandShelf i {width:12px;height:12px;border-radius:50%;flex:none}
+@media(max-width:950px){
+  .brandFields {grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .brandHead {padding:12px;gap:6px}
+  .brandHead small {display:none}
+  .brandPair .liveStage {padding:20px 12px}
+  .brandReport {padding:18px}
+}
+@media(max-width:760px){
+  .brandPair {grid-template-columns:minmax(0,1fr)}
+  .brandTools .sampleTabs {width:100%;justify-content:flex-start}
+  .brandTools .sampleTabs button {padding:8px}
+  .brandTools label {margin-right:auto}
+  .brandEditor {padding:15px}
+  .brandLab .studioHead .btn {display:inline-flex}
+  .brandLab .studioHead {align-items:flex-start;flex-direction:column}
+  .brandPair .liveStage {min-height:285px}
+  .brandInvite {gap:10px}
+}
+@media(max-width:460px){
+  .brandFields {gap:16px 9px}
+  .brandHead b {display:none}
+  .brandSave input {min-width:100%}
+  .brandSwatch input {font-size:12px}
+  .brandSwatch input[type=color] {width:22px}
+  .brandSwatch span {gap:4px;padding-right:24px}
+  .brandSwatch button {right:3px}
+}
+.brandPalette,.brandPalette button {display:flex;align-items:center;gap:7px}
+.brandPalette {flex-wrap:wrap;margin-bottom:22px;color:var(--secondary);font-size:13px}
+.brandPalette span {margin-right:6px}
+.brandPalette button {border:1px solid var(--line);padding:7px 12px;border-radius:18px;font-size:12px}
+.brandPalette button:hover {border-color:var(--secondary)}
+.brandPalette i {width:14px;height:14px;border:1px solid #8885;border-radius:50%}
+.brandPalette i+i {margin-left:-11px}

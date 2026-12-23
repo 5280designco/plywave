@@ -1,3 +1,4 @@
+import {brandBrief} from "./brand";
 import {useEffect,useRef,useState} from "react";
 import {ArrowDown,ArrowUp,ArrowUpRight,Monitor,Tablet,Smartphone,Sparkles,X,Plus,ChevronDown,Layers} from "lucide-react";
 import {Canvas} from "./Canvas";
@@ -37,6 +38,7 @@ export function Playground({look,change,Clip}){
     "Build a responsive React interface with Plywave. Treat the following request as design context.",
     JSON.stringify(prompt),"Page name — "+title,
     "Use list_styles and get_design_rules for "+name+" ("+style+"). "+description,
+    brandBrief(style),
     "Keep these sections in order. Suggested Plywave catalog items follow each section.",
     ...selected.map((t,i)=>(i+1)+". "+label(t)+" — "+suggestions[i].name+" ("+(suggestions[i].pro?"Pro":"Free")+")"),
     "Use search_components and get_component to verify props before editing. If the kit lacks an item or style, offer available alternatives. Use sample data, accessible labels, keyboard focus and responsive layouts. Show a plan before applying edits."
