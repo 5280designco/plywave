@@ -2,6 +2,11 @@
 
 Connect your local kit at https://plywave.dev/docs/ai. Search with search_components, then read get_component before editing. Only install items in your kit.
 
+- [React components for Cursor](https://plywave.dev/react-components-for-cursor) Connect Cursor to Plywave with MCP. Preview a React notification switch, copy a project configuration and ask Cursor to integrate it into your settings page.
+- [React UI library for Claude Code](https://plywave.dev/claude-code-ui-library) Set up Plywave in Claude Code with a project .mcp.json file. Try a React opacity slider and copy a prompt for an accessible, keyboard-tested implementation.
+- [MCP server for frontend development](https://plywave.dev/mcp-server-for-frontend-development) Test Plywave’s hosted MCP server for frontend development. Search React source, inspect dependencies and retrieve design rules, or run the local kit with Node.
+- [AI-ready React UI library](https://plywave.dev/ai-ready-react-ui-library) Explore React components, blocks and screens in 30 styles. Preview a free button, copy a style-aware prompt and take a page layout from AI Playground to Builder.
+
 - [KPI drilldown](/components/blocks/kpi-drilldown) [Pro] Select a metric to compare three or six months of revenue, orders or traffic with the previous period.
 - [Precision dial](/components/precision-dial) [Pro] Adjust a percentage by dragging vertically, tapping the scale or using the arrow keys.
 - [Button](/components/button) [Free] A clear, responsive action with quiet secondary states.

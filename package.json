@@ -9,7 +9,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "build": "node build.mjs && node scripts/test-pages.mjs --prerender",
+    "build": "node build.mjs && node scripts/test-pages.mjs --prerender && node scripts/test-guides.mjs",
     "typecheck": "tsc --noEmit",
     "check:registry": "node scripts/check-registry.mjs",
     "registry": "node scripts/serve-registry.mjs",

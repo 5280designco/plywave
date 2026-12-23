@@ -3738,3 +3738,33 @@ select {
 .dash details[open] summary svg:last-child {transform:rotate(180deg)}
 .dash .agentSetup {margin-bottom:0}
 @media(max-width:800px){.dashGrid {grid-template-columns:1fr}}
+
+.aiGuide {padding-block:clamp(36px,6vw,88px);max-width:1170px;overflow-wrap:anywhere}
+.guideSplit,.guideSteps,.guideLinks {display:grid;gap:20px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}
+.aiGuide h1 {font-size:clamp(40px,5vw,72px);line-height:1.04;letter-spacing:-.058em;margin:20px 0}
+.guideKicker,.aiGuide h1 span,.guideSteps span {color:var(--orange)}
+.guideKicker {font-size:14px;font-weight:600}
+.aiGuide p {line-height:1.65;color:var(--secondary);margin:14px 0 22px}
+.aiGuide .btn {margin-block:4px}
+.guideDemo {border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--panel)}
+.guideDemo .play {min-height:300px;padding:24px 14px}
+.guideDemo .agentClients {padding:16px;justify-content:center}
+.aiGuide #connect {margin-block:54px 24px;scroll-margin-top:110px}
+.aiGuide h2 {letter-spacing:-.035em}
+.guideSteps {grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+.guideSteps article {border-top:1px solid var(--line);margin-top:22px;padding-top:20px}
+.guideSteps span {display:block;font:14px monospace;margin-bottom:12px}
+.guideSteps p,.guideBody p {font-size:15px}
+.guideBody {align-items:start;grid-template-columns:1.4fr 1fr;margin-bottom:48px}
+.guideBody .agentSetup {margin:0}
+.guideBody aside {border-top:3px solid var(--orange)}
+.guideLinks {margin:22px 0;gap:10px}
+.guideLinks a {display:flex;justify-content:space-between;align-items:center;padding:16px;gap:8px;font-size:15px;border:1px solid var(--line);border-radius:12px}
+.guideLinks svg {flex:none;color:var(--orange)}
+.guideLinks a:hover {background:var(--soft)}
+@media(max-width:820px){
+  .guideSplit,.guideSteps,.guideLinks {grid-template-columns:minmax(0,1fr)}
+  .guideSteps {gap:0}
+  .guideSteps p {margin-bottom:0}
+  .guideDemo .agentClients button {padding:10px;font-size:13px}
+}

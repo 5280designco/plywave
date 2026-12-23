@@ -1,3 +1,5 @@
+import {Guide} from "./guide";
+import {guides,metadata} from "./guides.js";
 import {Dashboard} from "./dashboard";
 import {UserRound} from "lucide-react";
 import {activeBrand,brandCSS} from "./brand";
@@ -825,7 +827,12 @@ function Site() {
     dispatchEvent(new Event("popstate"));
   }
   effect(() => {
-    document.title = (routes[page] || "Page not found") + " · Plywave";
+    const meta=metadata(page,routes[page]||"Page not found");
+    document.title=meta.title;
+    document.querySelector('link[rel="canonical"]')?.setAttribute("href",meta.url);
+    document.querySelector('meta[name="description"]')?.setAttribute("content",meta.description);
+    for(const key of ["url","title","description"])
+      document.querySelector('meta[property="og:'+key+'"]')?.setAttribute("content",meta[key]);
   }, [page]);
   effect(() => {
     document.documentElement.dataset.theme = localStorage.theme = theme;
@@ -886,7 +893,7 @@ function Site() {
               <a
                 key={s}
                 className={
-                  index === s || (s==="Styles"&&page==="/styles/compare") ||
+                  index === s || (s==="AI & MCP"&&guides[page]) || (s==="Styles"&&page==="/styles/compare") ||
                   (s === "Templates" && page.startsWith("/templates/")) ||
                   item?.section === s ||
                   (s === "Docs" && page!=="/docs/ai" && page.startsWith("/docs/"))
@@ -932,6 +939,8 @@ function Site() {
 
       {page === "/" ? (
         <Home {...{ choose, look, change }} />
+      ) : guides[page] ? (
+        <Guide key={page} path={page} Clip={Clip} demos={demos}/>
       ) : page === "/playground" ? (
         <Playground {...{look,change,Clip}}/>
       ) : page === "/builder" ? (
@@ -998,6 +1007,7 @@ function Site() {
             "/docs/introduction",
             "/docs/installation",
             "/docs/ai",
+            "/ai-ready-react-ui-library",
             "/blog",
             "/compare",
           ],

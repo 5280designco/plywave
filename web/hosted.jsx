@@ -11,13 +11,13 @@ function configuration(client,paid){
   return JSON.stringify({[client==="VS Code"?"servers":"mcpServers"]:{plywave:server}},null,2);
 }
 
-export function Hosted({Clip,dashboard=false}){
+export function Hosted({Clip,dashboard=false,editor="Cursor",compact=false}){
   const {plan,seat}=useAccess();
-  return <Connection key={plan+"-"+seat} Clip={Clip} initialPaid={dashboard&&!!plan}/>
+  return <Connection key={plan+"-"+seat} Clip={Clip} editor={editor} compact={compact} initialPaid={dashboard&&!!plan}/>
 }
-function Connection({Clip,initialPaid}){
+function Connection({Clip,initialPaid,editor,compact}){
   const {plan}=useAccess();
-  const [client,select]=useState("Cursor");
+  const [client,select]=useState(editor);
   const [credential,setCredential]=useState(null);
   const [status,report]=useState("");
   const [busy,wait]=useState(false);
@@ -83,9 +83,9 @@ function Connection({Clip,initialPaid}){
     <p>Merge this entry into <code>{destinations[client]}</code>. Restart your editor and enable Plywave.</p>
     <pre>{configuration(client,paid)}</pre>
     <Clip value={configuration(client,paid)}>Copy configuration</Clip>
-    <h2>Try your first prompt</h2>
+    {!compact&&<><h2>Try your first prompt</h2>
     <blockquote>{firstPrompt}</blockquote>
-    <Clip value={firstPrompt}>Copy prompt</Clip>
+    <Clip value={firstPrompt}>Copy prompt</Clip></>}
     <p>Hosted requests send your search terms and item names to Plywave. Keep private project details out of queries. Your agent may share results with its model provider. Review proposed edits before applying them.</p>
   </div>;
 }

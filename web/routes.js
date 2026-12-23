@@ -1,3 +1,4 @@
+import {guides} from "./guides.js";
 import { products } from "./products.js";
 import pages from "./pages.json" with { type: "json" };
 import catalog from "./inventory.js";
@@ -34,6 +35,7 @@ export const routes = {
   "/components/free": "Free collection",
   "/components/pro": "Pro",
 };
+for(const [url,guide] of Object.entries(guides))routes[url]=guide.title;
 for (const product of products) routes["/templates/" + product.slug] = product.name;
 for (const [path, [title]] of Object.entries(pages)) routes[path] = title;
 for (const item of catalog) routes[item.path] = item.title;

@@ -1,3 +1,4 @@
+import {GuideLinks} from "./guide";
 import {brandBrief} from "./brand";
 import {Hosted} from "./hosted";
 import {useState} from "react";
@@ -12,6 +13,7 @@ export function AgentSetup({Clip}){
   const [local,setLocal]=useState(false);
   return <>
     <a className="btn" href="/playground">Try the AI Playground ↗</a>{" "}<a className="btn" href="/builder">Open AI builder ↗</a>
+    <GuideLinks/>
     <div className="agentClients connectMode" role="group" aria-label="Connection method">
       <button aria-pressed={!local} onClick={()=>setLocal(false)}>Hosted</button>
       <button aria-pressed={local} onClick={()=>setLocal(true)}>Local kit</button>

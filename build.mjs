@@ -57,17 +57,24 @@ import { execFileSync } from "node:child_process";
 import path from "node:path";
 fs.copyFileSync("web/mark.svg", "dist/mark.svg");
 const html = fs.readFileSync("web/index.html", "utf8");
+import {guides,metadata} from "./web/guides.js";
+const escape=value=>value.replaceAll("&","&amp;").replaceAll('"',"&quot;").replaceAll("<","&lt;").replaceAll(">","&gt;");
 const emit = (route, title) => {
   const file = path.join("dist", route, "index.html");
+  const meta=metadata(aliases[route]||route,title);
+  const tags=[
+    '<title>'+escape(meta.title)+'</title>',
+    '<meta name="description" content="'+escape(meta.description)+'">',
+    '<link rel="canonical" href="'+escape(meta.url)+'">',
+    ...Object.entries(meta).map(([key,value])=>'<meta property="og:'+key+'" content="'+escape(value)+'">')
+  ];
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(
-    file,
-    html.replace(
-      /<title>.*?<\/title>/,
-      "<title>" + title.replaceAll("&", "&amp;") + " · Plywave</title>",
-    ),
-  );
+  fs.writeFileSync(file,html.replace("<!-- page metadata -->",()=>tags.join("\n    ")));
 };
+const urls=Object.keys(routes).filter(url=>!url.startsWith("/account")&&!aliases[url]);
+fs.writeFileSync("dist/sitemap.xml",'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
+  urls.map(url=>"<url><loc>https://plywave.dev"+escape(url)+"</loc></url>").join("\n")+"\n</urlset>");
+fs.writeFileSync("dist/robots.txt","User-agent: *\nAllow: /\nSitemap: https://plywave.dev/sitemap.xml\n");
 for (const [url, title] of Object.entries(routes)) emit(url, title);
 for (const [url, to] of Object.entries(aliases)) emit(url, routes[to]);
 for (const i of catalog) {
@@ -94,6 +101,7 @@ for (const i of catalog) {
 fs.writeFileSync(
   "dist/llms.txt",
   "# Plywave\n\nConnect your local kit at https://plywave.dev/docs/ai. Search with search_components, then read get_component before editing. Only install items in your kit.\n\n" +
+    Object.entries(guides).map(([url,g])=>"- ["+g.title+"](https://plywave.dev"+url+") "+g.description).join("\n")+"\n\n"+
     catalog
       .map(
         (i) =>
