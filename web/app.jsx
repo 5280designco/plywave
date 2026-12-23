@@ -1,6 +1,7 @@
 import {AgentSetup,ItemPrompt} from "./agents";
 import {AccessProvider,Kit,Unlock,useAccess} from "./access.jsx";
 import {freeItems} from "./access.js";
+import {Playground} from "./playground";
 import { Builder } from "./builder";
 import { Collection, Templates, Pricing, Product } from "./store";
 import { products } from "./products";
@@ -220,6 +221,7 @@ function Lookup({ close, choose }) {
           }}
         />
       </label>
+      {/playground/i.test(q)&&<a className="btn" href="/playground" onClick={close}>AI Playground →</a>}
       {setup && <a className="btn" href="/docs/ai" onClick={close}>AI &amp; MCP · Connect your coding agent →</a>}
       {(!setup || items.length>0) && <Results items={items} choose={choose} />}
     </Modal>
@@ -923,6 +925,8 @@ function Site() {
 
       {page === "/" ? (
         <Home {...{ choose, look, change }} />
+      ) : page === "/playground" ? (
+        <Playground {...{look,change,Clip}}/>
       ) : page === "/builder" ? (
         <Builder {...{ look, change }} />
       ) : page === "/pricing" ? (
@@ -978,6 +982,7 @@ function Site() {
             "/account",
           ],
           Resources: [
+            "/playground",
             "/docs/introduction",
             "/docs/installation",
             "/docs/ai",

@@ -21,7 +21,7 @@ Run one command from the project root. It prints configuration without editing a
 | VS Code | `node ./plywave-kit/plywave-mcp.mjs --config vscode` | `.vscode/mcp.json` |
 | Codex | `node ./plywave-kit/plywave-mcp.mjs --config codex` | `~/.codex/config.toml` |
 
-Preserve existing server entries. Restart your client, enable Plywave and check the four tools. If startup fails, check that Node is on the client’s PATH and that agent-index.json is next to plywave-mcp.mjs. Run the command again if you move the folder.
+Preserve existing server entries. Restart your client, enable Plywave and check the five tools. If startup fails, check that Node is on the client’s PATH and that agent-index.json is next to plywave-mcp.mjs. Run the command again if you move the folder.
 
 ## Try this prompt
 
@@ -30,3 +30,9 @@ Preserve existing server entries. Restart your client, enable Plywave and check 
 Search returns up to 15 items per page. Pass the returned next value as offset to continue. Request individual source files by numeric file index for large components.
 
 The server reads files in this kit. Your agent may transmit tool results to its provider and may have separate permissions to change your project. Review generated edits. To disconnect, remove the Plywave entry from your client.
+
+## Preview a layout with an agent
+
+Ask your agent to call `compose_page` with an available style ID, an optional public title and up to 12 distinct section names in order. A free example uses `{"id":"terminal","sections":["sidebar","metrics","chart","table"],"title":"Sales report"}`. Open the returned preview link to try the layout in the playground. The link contains the public title, style and section IDs. Avoid private titles. Example content is illustrative. Source access still follows your kit.
+
+The playground also matches keywords locally without contacting an AI service. Use Copy AI prompt to continue in your editor or Edit in builder for a separate draft in this browser tab.

@@ -141,7 +141,7 @@ const starters = {
   Dashboard: "sidebar metrics chart table tasks settings dialog",
   Blank: "",
 };
-const make = (type, id) => {
+export const make = (type, id) => {
   const [label, , title, text = "", action = ""] = types[type];
   return {
     id,
@@ -202,7 +202,11 @@ function validate(p) {
     }),
   };
 }
-function initial(look) {
+function initial(look, sandbox) {
+  if(sandbox){
+    try{return validate(JSON.parse(sessionStorage.getItem("plywave.preview."+sandbox)))}
+    catch{return starter("Blank",look||"liquid")}
+  }
   try {
     const draft = validate(JSON.parse(localStorage[STORAGE]));
     return { ...draft, look: look || draft.look };
@@ -274,7 +278,8 @@ const iconBtn = (Icon, label, fn, disabled = false, active) => (
 );
 export function Builder({ look, change }) {
   const {plan}=useAccess();
-  const [p, set] = useState(() => initial(look)),
+  const sandbox=new URLSearchParams(location.search).get("playground");
+  const [p, set] = useState(() => initial(look,sandbox)),
     [selected, select] = useState(
       () => p.items.find((s) => s.type === "hero")?.id || p.items[0]?.id,
     );
@@ -300,7 +305,8 @@ export function Builder({ look, change }) {
   const bad = items.find((i) => !validTarget(i.type, i.target));
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE, JSON.stringify(p));
+      if(sandbox)sessionStorage.setItem("plywave.preview."+sandbox,JSON.stringify(p));
+      else localStorage.setItem(STORAGE, JSON.stringify(p));
       status(true);
     } catch {
       status(false);
@@ -479,6 +485,7 @@ export function Builder({ look, change }) {
   return (
     <main className={"builder " + (preview ? "testing" : "")} data-pane={panel}>
       <style>{base}</style>
+      {sandbox&&<div className="pgNotice"><a href="/playground">← Playground</a> · Separate draft in this tab. Your original builder page is unchanged.</div>}
       <div className="buildBar">
         <div>
           <h1>Page builder</h1>

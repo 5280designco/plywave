@@ -195,6 +195,7 @@ export function Showroom({ look, change }) {
           <a className="btn primary" href="/components">
             Explore components <ArrowRight />
           </a>
+          <a className="btn" href="/playground">AI Playground <ArrowRight /></a>
           <a className="btn" href="/docs/ai">
             Connect AI agent <ArrowRight />
           </a>

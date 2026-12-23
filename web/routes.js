@@ -16,6 +16,7 @@ export const routes = {
   "/": "React UI library",
   "/styles": "Style studio",
   "/builder": "Page builder",
+  "/playground": "AI Playground",
   "/components": "Components",
   "/components/blocks": "Blocks",
   "/components/screens": "Screens",

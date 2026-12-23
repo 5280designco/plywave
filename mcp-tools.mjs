@@ -3,13 +3,28 @@ const tool=(name,description,properties={},required=[])=>({
   name,description,inputSchema:{type:"object",properties,required,additionalProperties:false},
   annotations:{readOnlyHint:true,openWorldHint:false}
 });
+const sections="header hero logos features metrics pricing quote faq cta contact footer sidebar chart table tasks settings dialog".split(" ");
 export const tools=[
+  tool("compose_page","Create a shareable Plywave playground preview from ordered section IDs, a style ID from list_styles and an optional short public page title. Use sidebar for dashboards. Keep private data out of the URL.",{
+    sections:{type:"array",items:{type:"string",enum:sections},uniqueItems:true,minItems:1,maxItems:12},
+    id:string,title:{type:"string",maxLength:60}
+  },["sections","id"]),
   tool("search_components","Find components, blocks and screens in this kit. Use offset for more results.",{query:string,offset:{type:"integer",minimum:0}}),
   tool("get_component","Read a library item by exact name. Returns source, targets and dependencies. Supply file index for a single file.",{name:string,file:{type:"integer",minimum:0}},["name"]),
   tool("list_styles","List the style IDs and names included in this kit."),
   tool("get_design_rules","Get project instructions for a style ID.",{id:string},["id"])
 ];
 export function call(name,args,{items,styles},read){
+  if(name==="compose_page"){
+    const parts=args?.sections;
+    if(!Array.isArray(parts)||!parts.length||parts.length>12||new Set(parts).size!==parts.length||
+       !parts.every(s=>sections.includes(s))||!styles.some(([id])=>id===args.id)||
+       Object.keys(args).some(k=>!["sections","id","title"].includes(k))||
+       (args.title!==undefined&&(typeof args.title!=="string"||args.title.length>60)))
+      throw Error("Choose one to twelve unique sections and an available style ID.");
+    const hash=new URLSearchParams({sections:parts.join(","),style:args.id,title:args.title?.trim()||"My project"});
+    return {preview:"https://plywave.dev/playground#"+hash,sections:parts,style:args.id};
+  }
   const schema=tools.find(t=>t.name===name).inputSchema;
   if(!args || typeof args!=="object" || Array.isArray(args) ||
     schema.required.some(k=>!Object.hasOwn(args,k)) ||

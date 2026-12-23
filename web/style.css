@@ -3538,3 +3538,74 @@ select {
 .connectionCard h2 svg {color:var(--orange)}
 .connectionCard [role=status]:not(:empty) {font-size:14px;margin-top:12px;line-height:1.5}
 .agentClients button {cursor:pointer}
+
+.pgLab {padding-block:36px 70px}
+.pgTitle,.pgTitle a,.pgRow,.pgIdeas,.pgTools,.pgDevices,.pgOutline h2,.pgPart,.pgRef,.pgAdd {display:flex;align-items:center;gap:9px}
+.pgTitle,.pgRef {justify-content:space-between}
+.pgTitle h1 {font-size:clamp(32px,4.1vw,60px);line-height:1.05;letter-spacing:-.067em;margin:0 0 22px}
+.pgTitle h1 span,.pgRow>svg,.pgOutline h2 svg {color:var(--orange)}
+.pgTitle a,.pgOutline>a:last-child {font-size:14px;letter-spacing:-.02em}
+.pgTitle a:hover,.pgOutline a:hover {color:var(--orange)}
+.pgComposer,.pgOutline,.pgStyles {border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.pgComposer {padding:16px 18px}
+.pgComposer:focus-within {border-color:var(--orange)}
+.pgRow {gap:16px}
+.pgRow textarea {flex:1;min-width:0;font:500 18px/1.42 Inter,sans-serif;letter-spacing:-.03em;background:none;border:0;color:inherit;padding:3px;resize:vertical}
+.pgRow textarea:focus {outline:none}
+.pgIdeas {flex-wrap:wrap;gap:6px;margin:12px 0 0 37px}
+.pgIdeas button,.pgDevices button,.pgPart button {display:inline-flex;align-items:center;justify-content:center;color:var(--secondary);font-size:13px;padding:7px 10px;border-radius:8px}
+.pgIdeas button {border:1px solid var(--line);border-radius:20px}
+.pgIdeas button:hover,.pgDevices button:hover,.pgPart button:hover {background:var(--soft);color:var(--ink)}
+.pgIdeas [aria-pressed=true],.pgDevices [aria-pressed=true] {background:var(--ink);color:var(--bg)}
+.pgHint,.pgStatus,.pgOutline p,.pgNotice {font:400 13px/1.55 Inter,sans-serif;color:var(--secondary)}
+.pgTools {margin:24px 0 14px;flex-wrap:wrap}
+.pgLook span {display:grid;place-items:center;width:28px;height:24px;border-radius:6px;overflow:hidden}
+.pgLook i {display:block;width:15px;height:11px;border-radius:3px}
+.pgDevices {margin-right:auto;gap:3px}
+.pgDevices button {padding:9px}
+.pgStyles {padding:14px;margin-bottom:14px}
+.pgStyles .lookStrip {margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(144px,1fr))}
+.pgStyles .lookStrip button {justify-content:flex-start}
+.pgStatus:not(:empty) {margin:0 0 14px;color:var(--orange)}
+.pgWork {display:grid;grid-template-columns:minmax(0,1fr) 256px;gap:16px}
+.pgView,.pgOutline {height:clamp(540px,75vh,970px);overflow:auto;overscroll-behavior:contain}
+.pgView {background:radial-gradient(var(--line) 1px, transparent 1px) 0 0/14px 14px var(--soft);border:1px solid var(--line);border-radius:16px}
+.pgDevice {min-height:100%;margin:auto;background:var(--bg);display:grid;grid-template-columns:minmax(0,1fr)}
+.pgOutline {padding:18px 15px}
+.pgOutline h2 {font-size:16px;letter-spacing:-.03em;margin:0 0 15px}
+.pgOutline small {font-size:11px;color:var(--secondary);margin-left:auto}
+.pgPart {gap:0;min-height:39px}
+.pgPart button {padding:7px 6px}
+.pgPart .pgJump {color:var(--ink);flex:1;justify-content:flex-start;text-align:left}
+.pgPart button:disabled,.pgLab button:disabled {opacity:.32;cursor:default}
+.pgAdd {position:relative;border:1px dashed var(--line);border-radius:9px;padding:11px;margin-top:10px;font-size:13px;justify-content:center}
+.pgAdd select {position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
+.pgAdd:focus-within {outline:2px solid var(--orange)}
+.pgOutline h3 {font-size:13px;border-top:1px solid var(--line);margin:20px 0 8px;padding-top:20px}
+.pgRef {font-size:13px;padding:7px 0}
+.pgNotice {padding:6px 2%;background:var(--soft)}
+.pgNotice a {color:var(--ink)}
+@media(max-width:960px){
+  .pgWork {grid-template-columns:minmax(0,1fr)}
+  .pgOutline {height:auto}
+  .pgView {height:65vh}
+}
+@media(max-width:700px){
+  .pgTitle,.pgRow,.pgTools {flex-wrap:wrap}
+  .pgTitle {margin-bottom:16px}
+  .pgTitle h1 {margin:0}
+  .pgComposer {padding:12px}
+  .pgRow {gap:8px}
+  .pgRow textarea {font-size:16px;min-height:76px}
+  .pgRow .btn {width:100%}
+  .pgIdeas {margin-left:0}
+  .pgTools {gap:6px}
+  .pgTools .btn {padding:9px;font-size:13px}
+  .pgDevices {margin-left:auto;margin-right:0}
+  .pgDevices button {padding:7px}
+  .pgStyles {padding:8px}
+  .pgStyles .lookStrip {grid-template-columns:repeat(auto-fit,minmax(126px,1fr))}
+  .pgStyles .lookStrip button {font-size:12px;padding:5px}
+  .pgPart button {min-height:40px;min-width:36px}
+  .pgView {overscroll-behavior:auto}
+}

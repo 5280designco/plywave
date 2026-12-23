@@ -39,7 +39,7 @@ async function verify(archive,full){
     const unpack=r=>JSON.parse(r.content[0].text);
     assert.ok((await send("initialize",{protocolVersion:"2025-11-25",capabilities:{},clientInfo:{name:"kit-test",version:"1"}})).capabilities.tools);
     child.stdin.write('{"jsonrpc":"2.0","method":"notifications/initialized"}\n');
-    assert.equal((await send("tools/list")).tools.length,4);
+    assert.equal((await send("tools/list")).tools.length,5);
     assert.equal(unpack(await call("search_components")).total,expected.length);
     assert.equal(unpack(await call("list_styles")).length,index.styles.length);
     for(const [id] of index.styles)assert.equal(unpack(await call("get_design_rules",{id})).id,id);
