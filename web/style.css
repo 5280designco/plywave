@@ -3771,6 +3771,9 @@ select {
 
 .cmpOptions,.cmpCost {display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:24px}
 .cmpOptions a,.cmpCost {padding:clamp(18px,3vw,34px);border:1px solid var(--line);border-radius:18px;background:var(--panel)}
+.cmpOptions a {display:block;text-align:left}
+.cmpOptions small {display:block}
+.cmpOptions h2 svg {flex:none}
 .cmpOptions a:hover {border-color:var(--orange)}
 .cmpOptions h2,.cmpSelect,.cmpSources {display:flex;align-items:center;justify-content:space-between;gap:10px}
 .cmpOptions h2 {font-size:clamp(20px,2vw,25px);margin:10px 0 0}
