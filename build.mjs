@@ -206,6 +206,9 @@ const freeCss=css.match(/^[^\s}][^{}]*\{(?:[^{}]|\{[^{}]*\})*\}/gm)
 const names=[...new Set(Array.from(freeCss.matchAll(/\[data-ply="([^"]+)"\]/g),m=>m[1]))];
 if(names.sort().join()!==[...freeLooks].sort().join()||!freeCss.includes("[data-ply].pw-stage"))throw Error("Invalid starter styles");
 write("dist/free-styles.css",freeCss);
+// The shadcn CLI follows registryDependencies as URLs, so hosted items must point at the public site.
+const localOrigin="http://127.0.0.1:4512", siteOrigin="https://plywave.dev";
+const published=[];
 const temp=fs.mkdtempSync("starter-");
 try{
   fs.mkdirSync(temp+"/public/r",{recursive:true});
@@ -213,9 +216,21 @@ try{
     const file="/r/"+name+".json";
     const item=JSON.parse(read("public"+file));
     if(name==="plywave-foundation")item.files.find(f=>f.path==="registry/looks.css").content=freeCss;
-    write("dist"+file,JSON.stringify(item));
+    // Every item depends on the motion tokens, so CLI installs always receive the MIT notice. The zip installer copies its own.
+    const extra=name==="plywave-motion-tokens"?[{path:"LICENSE",type:"registry:file",target:"@components/plywave/LICENSE",content:read("LICENSE")}]:[];
+    const hosted=JSON.stringify({...item,files:[...item.files,...extra]}).replaceAll(localOrigin,siteOrigin);
+    if(hosted.includes("127.0.0.1"))throw Error("Local address in hosted registry item: "+name);
+    write("dist"+file,hosted);
+    published.push(JSON.parse(hosted));
     write(temp+"/public"+file,JSON.stringify(item));
   }
+  for(const {registryDependencies=[]} of published)
+    for(const url of registryDependencies)
+      if(!published.some(i=>url===siteOrigin+"/r/"+i.name+".json"))throw Error("Unpublished registry dependency: "+url);
+  write("dist/r/registry.json",JSON.stringify({
+    $schema:"https://ui.shadcn.com/schema/registry.json",name:"plywave",homepage:siteOrigin,
+    items:published.map(({$schema,...item})=>({...item,files:item.files.map(({content,...file})=>file)}))
+  }));
   for(const file of ["plywave.mjs","LICENSE"])fs.copyFileSync(file,temp+"/"+file);
   packageAgent(temp,false);
   fs.copyFileSync(temp+"/agent-index.json","paid/free-index.json");
