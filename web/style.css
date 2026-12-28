@@ -3830,3 +3830,12 @@ html:not([lang=en]) :is(.shopLabel,.blockCaption,.planFeature,.shopLinks,.buyPan
   .top .logo {font-size:18px;gap:5px}
   .top .logo svg {width:25px}
 }
+
+/* Arabic reading order. Keep code, amounts and directional chart data intact. */
+html[dir=rtl] body {font-family:Inter, Tahoma, Arial, sans-serif;letter-spacing:normal}
+html[dir=rtl] :is(h1,h2,h3,h4,p,button,a,small,label) {letter-spacing:normal}
+html[dir=rtl] :is(pre,code,kbd,samp,input[type=email],input[type=url],input[type=number],.languagePicker span,.recharts-wrapper) {direction:ltr;unicode-bidi:isolate}
+html[dir=rtl] :is(pre,code,input[type=email],input[type=url]) {text-align:left}
+html[dir=rtl] :is(.lucide-arrow-right,.lucide-arrow-left,.lucide-chevron-right,.lucide-chevron-left) {transform:scaleX(-1)}
+html[dir=rtl] :is(th,td,textarea) {text-align:start}
+html[dir=rtl] .languagePicker select {direction:rtl}

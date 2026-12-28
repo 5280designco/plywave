@@ -3,15 +3,31 @@ import {randomBytes} from "node:crypto";
 import {readFileSync,existsSync} from "node:fs";
 import {plans} from "../web/access.js";
 
+const checkoutLocales={en:"en",es:"es","pt-br":"pt-BR",de:"de",ja:"ja",fr:"fr","zh-cn":"zh",ko:"ko",id:"id",tr:"tr",it:"it",pl:"pl",nl:"nl",vi:"vi",ar:"auto",hi:"auto"};
+const supported=l=>typeof l==="string"&&Object.hasOwn(checkoutLocales,l);
 const origins=new Set(["https://plywave.dev","https://www.plywave.dev"]);
 const token=()=>randomBytes(24).toString("hex");
 const cookie=(value,age)=>"__Host-ply="+value+"; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age="+age;
 async function stripe(path,data,resource="checkout/sessions"){
   const response=await fetch("https://api.stripe.com/v1/"+resource+path,{
-    method:data?"POST":"GET",headers:{"Stripe-Version":"2024-06-20",Authorization:"Bearer "+process.env.STRIPE_SECRET_KEY},
+    method:data?"POST":"GET",headers:{"Stripe-Version":data&&data.mode?"2025-09-30.clover":"2024-06-20",Authorization:"Bearer "+process.env.STRIPE_SECRET_KEY},
     body:data?new URLSearchParams(data):undefined,signal:AbortSignal.timeout(9000)
   });
-  if(!response.ok)throw Error("Stripe unavailable");
+  if(!response.ok){
+    // Only retry a rejected optional field, never a timeout or ambiguous response.
+    if(response.status===400&&data?.mode){
+      const {error}=await response.json();
+      if(error?.type==="invalid_request_error"){
+        if(error.param==="locale"&&data.locale!=="auto")return stripe(path,{...data,locale:"auto"});
+        if(/^adaptive_pricing(?:\[enabled\])?$/.test(error.param)&&data["adaptive_pricing[enabled]"]){
+          const fallback={...data};
+          delete fallback["adaptive_pricing[enabled]"];
+          return stripe(path,fallback);
+        }
+      }
+    }
+    throw Error("Stripe unavailable");
+  }
   return response.json();
 }
 async function verify(code){
@@ -52,12 +68,18 @@ export default async function access(req,res){
     if(action==="logout"){
       res.setHeader("Set-Cookie",cookie("",0));return send(200,{ok:true});
     }
+    if(action==="status"&&supported(req.query.visit))console.info("plywave.visit "+req.query.visit);
     if(!ready)return action==="status"?send(200,{ready:false}):send(503,{error:"Checkout unavailable"});
     if(action==="checkout"){
       const plan=req.body?.plan;
       if(typeof plan!=="string"||!Object.hasOwn(plans,plan))return send(400,{error:"Invalid plan"});
+      const language=supported(req.body?.language)?req.body.language:"en";
+      const pricing=origin+(language==="en"?"":"/"+language)+"/pricing";
       const data={
-        mode:plan==="Individual"?"subscription":"payment",success_url:origin+"/pricing?complete=1",cancel_url:origin+"/pricing",
+        locale:checkoutLocales[language],"adaptive_pricing[enabled]":"true",
+        "metadata[language]":language,
+        [(plan==="Individual"?"subscription_data":"payment_intent_data")+"[metadata][language]"]:language,
+        mode:plan==="Individual"?"subscription":"payment",success_url:pricing+"?complete=1",cancel_url:pricing,
         "payment_method_types[0]":"card","metadata[product]":"plywave-v1","metadata[plan]":plan,
         "line_items[0][price_data][currency]":"usd",
         "line_items[0][price_data][unit_amount]":plans[plan],

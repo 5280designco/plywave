@@ -44,3 +44,7 @@ In Builder, open AI builder and choose AI agent. Copy the brief into your client
 An example request to the tool is `{"mode":"edit","style":"terminal","changes":[{"op":"add","type":"faq","title":"Questions","text":"How do I start?|Open the setup guide."}]}`. Use existing IDs from the brief to move, remove or update sections. The brief omits existing section content and links. Keep sensitive information out of your requests.
 
 Quick edit uses local commands without a model. On device appears when the browser reports a ready LanguageModel. It runs the brief locally.
+
+## Localized interfaces
+
+Pass an optional `language` to `search_components`, `get_component` and `compose_page`. The supported values are en, es, pt-br, de, ja, fr, zh-cn, ko, id, tr, it, pl, nl, vi, ar and hi. For example, search with `{"query":"botón","language":"es"}`, then request `{"name":"button","language":"es"}`. Keep component IDs, section IDs, style IDs and source code in their original form. Ask the agent to write visible interface text in the chosen language and use right-to-left layout for Arabic.

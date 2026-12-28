@@ -1,4 +1,6 @@
-import {localized,langOf} from "./i18n.js";
+import {Language} from "./locale-runtime";
+import {useContext} from "react";
+import {localized,langOf,tr} from "./i18n.js";
 import {brandBrief} from "./brand";
 import {useEffect,useRef,useState} from "react";
 import {ArrowDown,ArrowUp,ArrowUpRight,Monitor,Tablet,Smartphone,Sparkles,X,Plus,ChevronDown,Layers} from "lucide-react";
@@ -31,7 +33,15 @@ export function Playground({look,change,Clip}){
   const [iteration,bump]=useState(0);
   const frame=useRef(null);
   const {style,selected,prompt,title}=spec;
+  const lang=useContext(Language);
   const project=projectFor(spec,make);
+  // Only localize generated copy. Project names and user edits stay untouched.
+  for(const item of project.items){
+    for(const key of ["label","title","text","action"]){
+      if(item[key]&&item[key]!==spec.title&&!item[key].startsWith("©"))
+        item[key]=item[key].split(/([|\n])/).map(v=>tr(v,lang)).join("");
+    }
+  }
   const [,name,description]=looks.find(([id])=>id===style);
   const pending=text.trim()!==prompt;
   const suggestions=selected.map(t=>catalog.find(i=>i.name===modules[t][0]));
@@ -42,6 +52,7 @@ export function Playground({look,change,Clip}){
     brandBrief(style),
     "Keep these sections in order. Suggested Plywave catalog items follow each section.",
     ...selected.map((t,i)=>(i+1)+". "+label(t)+" — "+suggestions[i].name+" ("+(suggestions[i].pro?"Pro":"Free")+")"),
+    ...(lang==="en"?[]:[`Generate all UI labels in ${lang} with dir="${lang==="ar"?"rtl":"ltr"}". Pass language="${lang}" to search_components and get_component.`]),
     "Use search_components and get_component to verify props before editing. If the kit lacks an item or style, offer available alternatives. Use sample data, accessible labels, keyboard focus and responsive layouts. Show a plan before applying edits."
   ].join("\n");
   useEffect(()=>{try{sessionStorage.setItem(draftKey,JSON.stringify(spec))}catch{}},[spec]);

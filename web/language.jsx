@@ -4,8 +4,7 @@ import {locales,localized,languages,tr} from './i18n.js';
 export function switchTo(lang){
   const {pathname,search,hash}=location;
   localStorage.plyLanguage=lang;
-  history.replaceState(history.state,'',localized(pathname,lang)+search+hash);
-  window.dispatchEvent(new Event('ply-language'));
+  location.assign(localized(pathname,lang)+search+hash);
 }
 export function LanguagePicker({lang}){
   return <label className="languagePicker" title={locales[lang]}>

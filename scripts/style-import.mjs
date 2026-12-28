@@ -2,6 +2,9 @@ import { readFile } from "node:fs/promises";
 export const rawStyles = {
   name: "plywave-materials",
   setup(context) {
+    // Prerender and MCP use the complete dictionary. Browsers load one language.
+    if(context.initialOptions.platform!=="node")
+      context.onLoad({filter:/extended\.json$/},()=>({contents:"export default globalThis.plyCopy || {}",loader:"js"}));
     context.initialOptions.jsxImportSource="ply-local";
     context.onResolve({filter:/^ply-local(\/jsx-runtime)?$/},()=>({path:process.cwd()+"/web/locale-runtime.js"}));
     context.onResolve(

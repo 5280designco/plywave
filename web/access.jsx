@@ -14,7 +14,12 @@ export function AccessProvider({children}){
   useEffect(()=>{
     let current=true;
     const check=()=>request("status").then(info=>{if(current)set(info)}).catch(()=>{if(current)set({ready:false})});
-    check();
+    const visit=langOf(location.pathname);
+    if(sessionStorage["plyVisit."+visit])check();
+    else request("status&visit="+visit).then(info=>{
+      sessionStorage["plyVisit."+visit]="1";
+      if(current)set(info);
+    }).catch(check);
     window.addEventListener("focus",check);
     return ()=>{current=false;window.removeEventListener("focus",check)};
   },[]);
@@ -34,7 +39,7 @@ export function Checkout({plan}){
   if(owned)return <Kit/>;
   async function buy(){
     set(true);fail(false);
-    try{const {url}=await request("checkout",{plan});location.assign(url)}
+    try{const {url}=await request("checkout",{plan,language:langOf(location.pathname)});location.assign(url)}
     catch{set(false);fail(true)}
   }
   return <><button className={plan==="Lifetime"?"btn primary":"btn"} disabled={!ready||wait} onClick={buy}>

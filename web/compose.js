@@ -36,7 +36,7 @@ export function parseLink(hash){
   return {selected,style,title,prompt:title+" with "+selected.join(", ")};
 }
 export function compose(prompt,current){
-  const q=prompt.toLowerCase();
+  const q=expand(prompt);
   const crm=/\b(crm|clients?|leads?|pipeline|contacts)\b/.test(q);
   const finance=/\b(finance|financial|banking|spend|expenses?|transactions|budget)\b/.test(q);
   const studio=/\b(portfolio|studio|agency|photograph\w*)\b/.test(q);
@@ -56,7 +56,7 @@ export function compose(prompt,current){
 }
 
 export function projectFor({title,prompt,style,selected},make){
-  const q=(prompt+" "+title).toLowerCase();
+  const q=expand(prompt+" "+title);
   const profile=/crm|pipeline|client|leads?\b/.test(q)?{
     metrics:{text:"$82,600|Pipeline|12 open deals\n34|New leads|+8 this week\n68%|Win rate|+6 points"},
     table:{title:"Client pipeline",text:"Company|Stage|Value\nForma|Proposal|$9,200\nKite|Discovery|$5,400\nFieldwork|Won|$12,800"},
@@ -77,4 +77,21 @@ export function projectFor({title,prompt,style,selected},make){
   }:{chart:{title:/revenue/.test(q)?"Monthly revenue":"Monthly orders"}};
   return {name:title,look:style,items:selected.map((t,i)=>({...make(t,"section-"+(i+1)),
     ...(["header","sidebar","footer"].includes(t)?{title}:{}),...(t==="footer"?{text:"© "+title}:{}),...profile[t]}))};
+}
+
+// Additional intent words for localized playground prompts. Keep the original for titles.
+const intents={
+ dashboard:"tablero|panel de control|painel|übersicht|tableau de bord|ダッシュボード|仪表盘|대시보드|dasbor|gösterge paneli|cruscotto|pulpit|bảng điều khiển|لوحة التحكم|डैशबोर्ड",
+ sales:"ventas|vendas|verkäufe|ventes|売上|销售|매출|penjualan|satış|vendite|sprzedaż|verkoop|doanh số|مبيعات|बिक्री",
+ settings:"ajustes|configuración|configurações|einstellungen|paramètres|設定|设置|설정|pengaturan|ayarlar|impostazioni|ustawienia|instellingen|cài đặt|إعدادات|सेटिंग",
+ tasks:"tareas|tarefas|aufgaben|tâches|タスク|任务|작업|tugas|görev|attività|zadania|taken|nhiệm vụ|مهام|कार्य",
+ pricing:"precios|preços|preise|tarifs|料金|价格|요금|harga|fiyat|prezzi|cennik|prijzen|bảng giá|أسعار|कीमत",
+ contact:"contacto|contato|kontakt|お問い合わせ|联系|연락처|kontak|iletişim|contatti|liên hệ|اتصال|संपर्क",
+ chart:"gráfico|diagramm|graphique|グラフ|图表|차트|grafik|grafico|wykres|grafiek|biểu đồ|رسم بياني|चार्ट",
+ table:"tabla|tabela|tabelle|tableau de données|テーブル|表格|테이블|tabel|tablo|tabella|bảng dữ liệu|جدول|तालिका",
+ finance:"finanzas|finanças|finanzen|finances|財務|财务|재무|keuangan|finans|finanza|finanse|financiën|tài chính|مالية|वित्त"
+};
+function expand(prompt){
+ const q=prompt.toLowerCase();
+ return [q,...Object.keys(intents).filter(k=>intents[k].split("|").some(w=>q.includes(w)))].join(" ");
 }

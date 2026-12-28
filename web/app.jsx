@@ -831,6 +831,7 @@ function Site({lang}) {
   effect(() => {
     const meta=localMeta(page,lang,metadata(page,routes[page]||"Page not found"));
     document.documentElement.lang=lang;
+    document.documentElement.dir=lang==='ar'?'rtl':'ltr';
     document.querySelectorAll('link[hreflang],meta[data-language]').forEach(el=>el.remove());
     if(indexed.has(page)){
       for(const l of [...languages,'x-default']){
@@ -1061,5 +1062,5 @@ function Site({lang}) {
     </>
   );
 }
-if(typeof document!=="undefined" && location.pathname==="/" && languages.includes(localStorage.plyLanguage) && localStorage.plyLanguage!=="en") history.replaceState(history.state,"",localized("/",localStorage.plyLanguage)+location.search+location.hash);
+if(typeof document!=="undefined" && location.pathname==="/" && languages.includes(localStorage.plyLanguage) && localStorage.plyLanguage!=="en") location.replace(localized("/",localStorage.plyLanguage)+location.search+location.hash);
 createRoot(document.getElementById("root")).render(<App />);
