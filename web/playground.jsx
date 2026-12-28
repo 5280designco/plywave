@@ -1,3 +1,4 @@
+import {localized,langOf} from "./i18n.js";
 import {brandBrief} from "./brand";
 import {useEffect,useRef,useState} from "react";
 import {ArrowDown,ArrowUp,ArrowUpRight,Monitor,Tablet,Smartphone,Sparkles,X,Plus,ChevronDown,Layers} from "lucide-react";
@@ -54,7 +55,7 @@ export function Playground({look,change,Clip}){
     const next=compose(value.trim(),style);
     set(next);edit(next.prompt);change(next.style);show(false);fail("");bump(n=>n+1);
     frame.current?.scrollTo(0,0);
-    if(location.hash)history.replaceState({},"","/playground");
+    if(location.hash)history.replaceState({},"",localized("/playground",langOf(location.pathname)));
   }
   function move(i,d){
     const list=[...selected];list.splice(i+d,0,...list.splice(i,1));set({...spec,selected:list});
@@ -63,7 +64,7 @@ export function Playground({look,change,Clip}){
     try{
       const id=crypto.randomUUID();
       sessionStorage.setItem("plywave.preview."+id,JSON.stringify(project));
-      location.assign("/builder?playground="+id);
+      location.assign(localized("/builder?playground="+id,langOf(location.pathname)));
     }catch{fail("Enable session storage to edit this layout in the builder.")}
   }
   return <main className="wrap pgLab">

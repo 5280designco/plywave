@@ -1,3 +1,4 @@
+import {bare} from "./i18n.js";
 import {activeBrand,brandCSS} from "./brand";
 import {BrandLab} from "./brand-lab";
 import { useEffect, useRef, useState } from "react";
@@ -48,7 +49,7 @@ export function useLook() {
     localStorage.plyLook = look;
   }, [look]);
   function choose(v) {
-    const path = location.pathname.replace(/\/$/, "") || "/";
+    const path = bare(location.pathname);
     if (
       path === "/builder" ||
       path.startsWith("/templates") ||

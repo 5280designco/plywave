@@ -1,3 +1,6 @@
+import {Language} from "./locale-runtime";
+import {LanguagePicker,Suggest} from "./language";
+import {bare,langOf,localMeta,localized,languages,indexed,fold,searchText} from "./i18n.js";
 import {Comparison} from "./compare";
 import {comparisonMeta} from "./comparisons";
 import {Guide} from "./guide";
@@ -193,13 +196,11 @@ function Results({ items, choose, saved, toggle }) {
   );
 }
 const filter = (i, q) =>
-  q
-    .toLowerCase()
+  fold(q)
     .trim()
     .split(/\s+/)
     .every((w) =>
-      (i.title + " " + i.name + " " + i.category + " " + i.desc)
-        .toLowerCase()
+      searchText(i)
         .includes(w),
     );
 function Lookup({ close, choose }) {
@@ -771,8 +772,17 @@ function Hub({ path }) {
     </main>
   );
 }
-function App(){return <AccessProvider><style>{patternStyle}</style><Site/></AccessProvider>}
-function Site() {
+function App(){
+  const [lang,setLang]=state(()=>langOf(location.pathname));
+  effect(()=>{
+    const sync=()=>setLang(langOf(location.pathname));
+    window.addEventListener("ply-language",sync);
+    window.addEventListener("popstate",sync);
+    return ()=>{window.removeEventListener("ply-language",sync);window.removeEventListener("popstate",sync)};
+  },[]);
+  return <Language.Provider value={lang}><AccessProvider><style>{patternStyle}</style><Site lang={lang}/></AccessProvider></Language.Provider>
+}
+function Site({lang}) {
   const [look, change] = useLook();
   const [active,setActive]=state(activeBrand);
   effect(() => {
@@ -799,7 +809,7 @@ function Site() {
     return () => document.removeEventListener("pointermove", reflect);
   }, [look]);
   const route = () => {
-    const path = location.pathname.replace(/\/$/, "") || "/";
+    const path = bare(location.pathname);
     return aliases[path] || path;
   };
   const [page, go] = state(route),
@@ -815,17 +825,30 @@ function Site() {
   const item = catalog.find((i) => i.path === page);
   const index = Object.keys(sections).find((s) => sections[s] === page);
   function navigate(path) {
-    history.pushState({}, "", path);
+    history.pushState({}, "", localized(path,langOf(location.pathname)));
     dispatchEvent(new Event("popstate"));
   }
   effect(() => {
-    const meta=metadata(page,routes[page]||"Page not found");
+    const meta=localMeta(page,lang,metadata(page,routes[page]||"Page not found"));
+    document.documentElement.lang=lang;
+    document.querySelectorAll('link[hreflang],meta[data-language]').forEach(el=>el.remove());
+    if(indexed.has(page)){
+      for(const l of [...languages,'x-default']){
+        const link=document.createElement('link');
+        link.rel='alternate';link.hreflang=l;
+        link.href='https://plywave.dev'+localized(page,l==='x-default'?'en':l);
+        document.head.append(link);
+      }
+    }else if(lang!=='en'){
+      const tag=document.createElement('meta');
+      tag.name='robots';tag.content='noindex,follow';tag.dataset.language='';document.head.append(tag)
+    }
     document.title=meta.title;
     document.querySelector('link[rel="canonical"]')?.setAttribute("href",meta.url);
     document.querySelector('meta[name="description"]')?.setAttribute("content",meta.description);
     for(const key of ["url","title","description"])
       document.querySelector('meta[property="og:'+key+'"]')?.setAttribute("content",meta[key]);
-  }, [page]);
+  }, [page,lang]);
   effect(() => {
     document.documentElement.dataset.theme = localStorage.theme = theme;
   }, [theme]);
@@ -859,11 +882,11 @@ function Site() {
         a.getAttribute("href")?.startsWith("#") ||
         a.hasAttribute("download") ||
         a.origin !== location.origin ||
-        !(routes[a.pathname] || aliases[a.pathname])
+        !routes[bare(a.pathname)]
       )
         return;
       e.preventDefault();
-      navigate(a.pathname);
+      navigate(a.pathname+a.search+a.hash);
     }
     document.addEventListener("click", click);
     window.addEventListener("popstate", nav);
@@ -911,6 +934,7 @@ function Site() {
                 {/Mac|iPhone|iPad/.test(navigator.platform) ? "⌘ K" : "Ctrl K"}
               </kbd>
             </button>
+            <LanguagePicker lang={lang}/>
             <DashboardLink />
             <button
               aria-label="Toggle theme"
@@ -928,6 +952,7 @@ function Site() {
           </div>
         </div>
       </header>
+      <Suggest lang={lang}/>
 
       {page === "/" ? (
         <Home {...{ choose, look, change }} />
@@ -983,6 +1008,7 @@ function Site() {
         <div>
           <Logo />
           <p>React UI library</p>
+          <LanguagePicker lang={lang}/>
           <a href="mailto:hello@plywave.dev">hello@plywave.dev</a>
           <Kit className="out"/>
         </div>
@@ -1035,4 +1061,5 @@ function Site() {
     </>
   );
 }
+if(typeof document!=="undefined" && location.pathname==="/" && languages.includes(localStorage.plyLanguage) && localStorage.plyLanguage!=="en") history.replaceState(history.state,"",localized("/",localStorage.plyLanguage)+location.search+location.hash);
 createRoot(document.getElementById("root")).render(<App />);

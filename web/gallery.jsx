@@ -1,3 +1,4 @@
+import {fold,searchText} from "./i18n.js";
 import {freeItems} from "./access.js";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Bookmark, Search, ChevronDown } from "lucide-react";
@@ -141,12 +142,10 @@ export function Gallery({ section, demos, look, change, saved, toggle }) {
     (i) =>
       (tier==="All"||(tier==="Free"?freeItems.includes(i.name):i.pro)) &&
       (group==="All"||group===i.section)&&(!only || saved.includes(i.name)) && (!category || category === i.category) &&
-      q
-        .trim()
-        .toLowerCase()
+      fold(q.trim())
         .split(/\s+/)
         .every((term) =>
-          (i.title + " " + i.desc + " " + i.name + " " + i.category).toLowerCase().includes(term),
+          searchText(i).includes(term),
         ),
   );
   return (
@@ -157,8 +156,7 @@ export function Gallery({ section, demos, look, change, saved, toggle }) {
             {section} <span>{items.length}</span>
           </h1>
           <p>
-            Try a {singular} in the grid or open it for the full preview and
-            code.
+            Try a preview here or open it to explore the code.
           </p>
         </div>
         <div className="blockFilters">
@@ -176,7 +174,7 @@ export function Gallery({ section, demos, look, change, saved, toggle }) {
             <select className="categoryFilter" value={category} aria-label="Category"
               onChange={e => setCategory(e.target.value)}>
               <option value="">All categories</option>
-              {categories.map(c => <option key={c}>{c}</option>)}
+              {categories.map(c => <option key={c} value={c}>{c}</option>)}
             </select>
           )}
           <button
@@ -276,7 +274,7 @@ export function Gallery({ section, demos, look, change, saved, toggle }) {
             <select className="categoryFilter" value={category} aria-label="Category"
               onChange={e => setCategory(e.target.value)}>
               <option value="">All categories</option>
-              {categories.map(c => <option key={c}>{c}</option>)}
+              {categories.map(c => <option key={c} value={c}>{c}</option>)}
             </select>
           )}
           <button

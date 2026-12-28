@@ -2,6 +2,8 @@ import { readFile } from "node:fs/promises";
 export const rawStyles = {
   name: "plywave-materials",
   setup(context) {
+    context.initialOptions.jsxImportSource="ply-local";
+    context.onResolve({filter:/^ply-local(\/jsx-runtime)?$/},()=>({path:process.cwd()+"/web/locale-runtime.js"}));
     context.onResolve(
       { filter: /\/(Canvas\.jsx|canvas\.css)\?raw$/ },
       ({ path }) => ({

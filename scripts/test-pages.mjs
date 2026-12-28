@@ -1,3 +1,4 @@
+import {localPages} from "./local-pages.mjs";
 import { rawStyles } from "./style-import.mjs";
 import { build } from "esbuild";
 import fs from "node:fs";
@@ -54,5 +55,6 @@ console.log(
   bad,
   "errors",
 );
+if(!bad&&process.argv.includes("--prerender"))localPages(url=>{global.location.pathname=url;return renderToString(React.createElement(App))});
 for (const ext of ["cjs", "css"]) fs.rmSync(".render." + ext, { force: true });
 process.exitCode = bad ? 1 : 0;

@@ -42,7 +42,7 @@ for(const [path,meta] of Object.entries(comparisonMeta)){
   const c=comparisons[path];
   assert(html.includes('data-ply="'+c.look+'"'));
   assert(html.includes('href="/components/'+c.demo+'"'));
-  assert.equal(html.match(/<option /g)?.length,30);
+  assert.equal(html.split('aria-label="Plywave preview style"')[1].split("</select>")[0].match(/<option /g)?.length,30);
   for(const source of Object.values(c.sources))assert(html.includes('href="'+source+'"'));
 }
 console.log(Object.keys(comparisons).length,"comparisons and hub verified");

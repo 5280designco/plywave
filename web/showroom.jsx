@@ -1,4 +1,5 @@
-import { useState } from "react";
+import {Language} from "./locale-runtime";
+import { useContext, useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -40,6 +41,8 @@ const tasks = [
   "Schedule product launch",
 ];
 function Dashboard({ look }) {
+  const lang=useContext(Language);
+  const number=value=>new Intl.NumberFormat(lang).format(Number(value.replace(/[^0-9.]/g,'')));
   const [period, pick] = useState(1);
   const [done, update] = useState([0, 1]);
   const [, amount, growth, orders, mix, points] = periods[period];
@@ -91,10 +94,10 @@ function Dashboard({ look }) {
             Revenue{" "}
             <span>
               <ArrowUpRight size={15} />
-              {growth}%
+              {number(growth)}%
             </span>
           </div>
-          <strong aria-live="polite">{amount}</strong>
+          <strong aria-live="polite">{new Intl.NumberFormat(lang,{style:'currency',currency:'USD',maximumFractionDigits:0}).format(Number(amount.replace(/[^0-9]/g,'')))}</strong>
           <svg
             viewBox="-6 0 372 115"
             role="img"
@@ -136,7 +139,7 @@ function Dashboard({ look }) {
             />
           </svg>
           <small>
-            <span>{periods[period][0].slice(0, -1)} days ago</span>Today
+            <span>{periods[period][0].slice(0, -1)} days</span>Today
           </small>
         </div>
         <div className="pw-panel channels">
@@ -145,7 +148,7 @@ function Dashboard({ look }) {
             className="ring"
             style={{ "--one": mix[0] + "%", "--two": mix[0] + mix[1] + "%" }}
           >
-            <strong>{orders}</strong>
+            <strong>{number(orders)}</strong>
             <small>Orders</small>
           </div>
           {["Direct", "Social", "Search"].map((s, i) => (
@@ -181,6 +184,7 @@ function Dashboard({ look }) {
   );
 }
 export function Showroom({ look, change }) {
+  const lang=useContext(Language);
   return (
     <div className="wrap showroomHome">
       <div className="salesIntro">
@@ -188,8 +192,7 @@ export function Showroom({ look, change }) {
           One library. <span>30 styles.</span>
         </h1>
         <p>
-          Try {totals.Components} React components, {totals.Blocks} blocks and {totals.Screens} screens in a new style.
-          Connect your AI coding agent with MCP to build with the same library.
+          {lang==="en"?<>Try {totals.Components} React components, {totals.Blocks} blocks and {totals.Screens} screens in a new style. Connect your AI coding agent with MCP to build with the same library.</>:"Explore React components, blocks and screens in 30 styles. Connect your AI coding agent with MCP."}
         </p>
         <div className="actions">
           <a className="btn primary" href="/components">
@@ -211,10 +214,10 @@ export function Showroom({ look, change }) {
           [
             Boxes,
             "Components",
-            totals.Components+" controls and visualizations",
+            <>{totals.Components} controls and visualizations</>,
             "/components",
           ],
-          [Layers, "Blocks", totals.Blocks+" block previews", "/components/blocks"],
+          [Layers, "Blocks", <>{totals.Blocks} block previews</>, "/components/blocks"],
           [
             PanelsTopLeft,
             "Screens",

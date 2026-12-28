@@ -1,3 +1,4 @@
+import {localized,langOf} from "./i18n.js";
 import {createContext,useContext,useState,useEffect} from "react";
 import {LockKeyhole,Download} from "lucide-react";
 import {writeClipboard} from "../lib/use-copy-feedback";
@@ -45,7 +46,7 @@ export function License({dashboard=false}){
   return <LicensePanel key={plan+"-"+seat} dashboard={dashboard}/>
 }
 function LicensePanel({dashboard}){
-  const destination=dashboard?"/account":"/pricing";
+  const destination=localized(dashboard?"/account":"/pricing",langOf(location.pathname));
   const {plan,seat,ready,periodEnd,canceling}=useAccess();
   const [note,set]=useState(""),[codes,show]=useState([]);
   const returned=typeof location!=="undefined"&&new URLSearchParams(location.search).has("complete");

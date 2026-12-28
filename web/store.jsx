@@ -79,7 +79,7 @@ const plans=[
 export function Pricing(){
   const {plan,ready}=useAccess();
   return <main className="wrap shopPage pricePage">
-    <h1>Choose your <span>plan.</span></h1>
+    <h1>Choose your plan.</h1>
     <p>Preview all 30 styles for free. Get the complete library with annual or lifetime access.</p>
     {ready===false&&<p role="status">Paid checkout is currently unavailable. Free downloads and previews are open.</p>}
     {plan&&<License/>}
