@@ -6,6 +6,7 @@ import catalog from '../web/inventory.js';
 const map=readFileSync('dist/sitemap.xml','utf8');
 let count=0;
 for(const l of languages){
+  if(l!=="en")for(const item of catalog)assert.notEqual(tr(item.desc,l),item.desc,l+" "+item.name);
   for(const p of Object.keys(routes)){
     if(aliases[p])continue;
     const url=localized(p,l);
