@@ -89,7 +89,7 @@ export function Pricing(){
       {plans.map(([name,cost,desc,features])=><section key={name} className="buyPanel">
         <div className="between"><h2>{name}</h2>{(plan||"Free")===name&&<span className="planStatus">Current plan</span>}</div>
         <p>{desc}</p><div><strong>${cost}</strong> {name==="Individual"?"per year":cost?"one time":"forever"}</div>
-        <div className="features">{features.map(v=><div className="planFeature" key={v}><Check size={15}/> {v}</div>)}</div>
+        <div className="features">{features.map(v=><div className="planFeature" key={v}><Check size={15}/> {v==="Plywave, Minimal and Terminal CSS"?<span translate="no">Plywave, Minimal, Terminal CSS</span>:v}</div>)}</div>
         {cost?<Checkout plan={name}/>:<a href="/plywave-free.zip" className="btn" download>Download free kit <Download/></a>}
       </section>)}
     </div>
