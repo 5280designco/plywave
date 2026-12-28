@@ -64,6 +64,7 @@ const emit = (route, title) => {
   const file = path.join("dist", route, "index.html");
   const meta=metadata(aliases[route]||route,title);
   const tags=[
+    ...(route.startsWith("/account")?['<meta data-language name="robots" content="noindex,follow">']:[]),
     '<title>'+escape(meta.title)+'</title>',
     '<meta name="description" content="'+escape(meta.description)+'">',
     '<link rel="canonical" href="'+escape(meta.url)+'">',
@@ -223,3 +224,12 @@ try{
   write(temp+"/README.md","Extract into plywave-kit in your React project. Run node ./plywave-kit/plywave.mjs add "+freeItems.join(" ")+". Install the dependencies printed by the command. Import foundation.css and looks.css. Set data-ply to original, swiss or terminal. For local MCP setup see MCP.md.");
   execFileSync("zip",["-qr",path.resolve("dist/plywave-free.zip"),"."],{cwd:temp});
 }finally{fs.rmSync(temp,{recursive:true,force:true})}
+
+// Separate entry point without marketing scripts or the public site router.
+fs.mkdirSync("dist/admin",{recursive:true});
+fs.writeFileSync("dist/admin/index.html",`<!doctype html><html lang="en" data-theme="dark"><head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Plywave · Owner</title>
+<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css?v=20"></head>
+<body><div id="root"></div><script src="/owner.js?v=1"></script></body></html>`);
+await build({entryPoints:["web/admin.jsx"],bundle:true,jsx:"automatic",minify:true,outfile:"dist/owner.js",define:{"process.env.NODE_ENV":'"production"'}});

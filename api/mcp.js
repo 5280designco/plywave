@@ -1,3 +1,4 @@
+import {metric} from "../server/metrics.mjs";
 import {readFileSync,existsSync} from "node:fs";
 import {tools,call,versions} from "../mcp-tools.mjs";
 import {validAgentToken} from "../server/agent-token.js";
@@ -57,6 +58,7 @@ export default async function mcp(req,res){
     if(typeof args.query==="string" && args.query.length>160)return fail(-32602,"Shorten the search query.");
     try{
       const result=run(full,params.name,args);
+      if(params.name==="compose_page")await metric(req,"generation","mcp");
       return reply({content:[{type:"text",text:JSON.stringify(result)}]});
     }catch(e){
       if(e.code || e instanceof SyntaxError || e instanceof TypeError)throw e;

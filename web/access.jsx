@@ -1,3 +1,4 @@
+import {attribution,remember,event as track} from "./traffic.mjs";
 import {localized,langOf} from "./i18n.js";
 import {createContext,useContext,useState,useEffect} from "react";
 import {LockKeyhole,Download} from "lucide-react";
@@ -14,14 +15,27 @@ export function AccessProvider({children}){
   useEffect(()=>{
     let current=true;
     const check=()=>request("status").then(info=>{if(current)set(info)}).catch(()=>{if(current)set({ready:false})});
+    const source=attribution();
+    const download=e=>{
+      const link=e.target.closest?.("a[download]");
+      if(!link)return;
+      const free=link.pathname==="/plywave-free.zip";
+      if(free&&!sessionStorage.pwFree){
+        sessionStorage.pwFree=String(Date.now());
+        track("download","free");
+      }
+      const file=link.pathname.split("/").pop();
+      remember(free?"Free kit":new URL(link.href).searchParams.get("name")||(file==="access"?"Full kit":file));
+    };
+    document.addEventListener("click",download);
     const visit=langOf(location.pathname);
     if(sessionStorage["plyVisit."+visit])check();
-    else request("status&visit="+visit).then(info=>{
+    else request("status&visit="+visit+"&source="+source).then(info=>{
       sessionStorage["plyVisit."+visit]="1";
       if(current)set(info);
     }).catch(check);
     window.addEventListener("focus",check);
-    return ()=>{current=false;window.removeEventListener("focus",check)};
+    return ()=>{current=false;document.removeEventListener("click",download);window.removeEventListener("focus",check)};
   },[]);
   return <Access.Provider value={value}>{children}</Access.Provider>;
 }
@@ -39,7 +53,7 @@ export function Checkout({plan}){
   if(owned)return <Kit/>;
   async function buy(){
     set(true);fail(false);
-    try{const {url}=await request("checkout",{plan,language:langOf(location.pathname)});location.assign(url)}
+    try{const {url}=await request("checkout",{plan,freeAt:Number(sessionStorage.pwFree)||0,source:attribution(),language:langOf(location.pathname)});location.assign(url)}
     catch{set(false);fail(true)}
   }
   return <><button className={plan==="Lifetime"?"btn primary":"btn"} disabled={!ready||wait} onClick={buy}>

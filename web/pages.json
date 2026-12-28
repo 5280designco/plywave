@@ -71,13 +71,13 @@
   ],
   "/privacy": [
     "Privacy",
-    "This preview keeps preferences on your device.",
+    "Plywave stores your workspace in this browser.",
     "Browser storage",
-    "Theme, bookmarks and saved brief notes use local storage. Screen demos use temporary in-memory state. Use sample information when trying forms.",
+    "Projects, collections, download requests, designs, preferences, bookmarks and saved notes use browser storage. Screen demos use temporary in-memory state. Use sample information when trying forms.",
     "Hosting",
-    "The hosting service handles access and web requests. This build adds no advertising trackers. Clear this site’s browser storage to remove preferences and saved ideas.",
+    "The hosting service handles access and web requests. Statcounter measures site traffic. We count visits, country, language, referring service, style selections, item views, free kit requests and preview generation events. Usage counters do not include your prompt or project content. Clear this site’s browser storage to remove preferences and saved ideas.",
     "Checkout and access",
-    "Stripe handles payment details and stores order information. An essential cookie keeps your access active on this device. Sign out on Pricing to clear it."
+    "Stripe handles payment details and stores order information, including the language, referral category and time of a prior free kit request in this tab. An essential cookie keeps your access active on this device. Sign out on Pricing to clear it."
   ],
   "/terms": [
     "Terms of use",

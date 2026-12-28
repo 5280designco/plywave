@@ -12,6 +12,8 @@ import {compose,examples,modules,parseLink,projectFor} from "./compose";
 import catalog from "./inventory";
 import {freeLooks} from "./access.js";
 
+import {event as track} from "./traffic.mjs";
+import {SaveProject} from "./projects.jsx";
 const draftKey="plywave.playground.v1";
 const label=t=>make(t,"section-1").label;
 function start(look){
@@ -63,7 +65,7 @@ export function Playground({look,change,Clip}){
   },[]);
   function generate(value){
     if(!value.trim())return;
-    const next=compose(value.trim(),style);
+    const next=compose(value.trim(),style);track("generation","playground");
     set(next);edit(next.prompt);change(next.style);show(false);fail("");bump(n=>n+1);
     frame.current?.scrollTo(0,0);
     if(location.hash)history.replaceState({},"",localized("/playground",langOf(location.pathname)));
@@ -95,6 +97,7 @@ export function Playground({look,change,Clip}){
     <div className="pgTools">
       <button className="btn pgLook" aria-expanded={drawer} onClick={()=>show(!drawer)}><span data-ply={style} className="pw-stage"><i className="pw-primary"/></span>{name}<ChevronDown size={15}/></button>
       <div className="pgDevices">{[Monitor,Tablet,Smartphone].map((Icon,i)=><button key={i} aria-label={["Desktop","Tablet","Mobile"][i]} aria-pressed={width===i} onClick={()=>size(i)}><Icon size={17}/></button>)}</div>
+      <SaveProject project={project}/>
       <Clip value={brief}>Copy AI prompt</Clip>
       <button className="btn primary" onClick={openBuilder}>Edit in builder <ArrowUpRight size={16}/></button>
     </div>

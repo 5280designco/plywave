@@ -36,6 +36,7 @@ import {freeLooks} from "./access.js";
 import { looks } from "./looks.js";
 export { looks };
 const title = (id) => looks.find((l) => l[0] === id)?.[1];
+import {event as track,remember} from "./traffic.mjs";
 export function useLook() {
   const [look, set] = useState(() => {
     const preset = new URLSearchParams(location.search).get("style");
@@ -49,6 +50,7 @@ export function useLook() {
     localStorage.plyLook = look;
   }, [look]);
   function choose(v) {
+    if(v!==look)track("style",v);
     const path = bare(location.pathname);
     if (
       path === "/builder" ||
@@ -380,7 +382,7 @@ export function GetStyle({ look,brand=activeBrand() }) {
         const a=document.createElement("a");
         a.href=URL.createObjectURL(new Blob([css],{type:"text/css"}));
         a.download="plywave-"+look+".css";
-        a.click();
+        a.click();remember(a.download);
         setTimeout(()=>URL.revokeObjectURL(a.href),2000);
         set("Downloaded");
       }else{await writeClipboard(css);set("Copied")}

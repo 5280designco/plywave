@@ -216,7 +216,10 @@ function initial(look, sandbox) {
     return starter("Website", look || "liquid");
   }
 }
+import {remember} from "./traffic.mjs";
+import {SaveProject} from "./projects.jsx";
 function saveFile(name, content) {
+  remember(name);
   const a = document.createElement("a");
   a.href = URL.createObjectURL(
     new Blob([content], { type: "text/plain;charset=utf-8" }),
@@ -488,10 +491,11 @@ export function Builder({ look, change }) {
   return (
     <main className={"builder " + (preview ? "testing" : "")} data-pane={panel}>
       <style>{base}</style>
-      {sandbox&&<div className="pgNotice"><a href="/playground">← Playground</a> · Separate draft in this tab. Your original builder page is unchanged.</div>}
+      {sandbox&&<div className="pgNotice"><a href="/playground">← Playground</a> · Editing a copy in this tab. Save to keep a new version.</div>}
       <div className="buildBar">
         <div>
           <h1>Page builder</h1>
+          <SaveProject project={p} compact/>
           <small>{saved ? "Saved locally" : "Unsaved"}</small>
         </div>
         <div>

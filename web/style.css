@@ -3839,3 +3839,68 @@ html[dir=rtl] :is(pre,code,input[type=email],input[type=url]) {text-align:left}
 html[dir=rtl] :is(.lucide-arrow-right,.lucide-arrow-left,.lucide-chevron-right,.lucide-chevron-left) {transform:scaleX(-1)}
 html[dir=rtl] :is(th,td,textarea) {text-align:start}
 html[dir=rtl] .languagePicker select {direction:rtl}
+
+/* Workspace and private reporting */
+.pwDesk{max-width:1160px;padding-top:40px}
+.pwDesk h1{margin:12px 0;font-size:clamp(34px,4vw,54px)}
+.pwDesk h2{font-size:20px;letter-spacing:-.035em;margin:0 0 8px}
+.pwDesk h3{font-size:17px;margin:14px 0 0}
+.pwDesk small,.pwDesk th,.pwLogin p,.pwLogin label,.pwLogin a{font-size:13px;color:var(--secondary)}
+.pwHeading,.pwLine,.pwMembership,.pwTabs,.pwTabs button,.pwAdmin strong{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pwHeading,.pwLine,.pwMembership{justify-content:space-between}
+.pwLine{padding:12px 0;border-top:1px solid var(--line);width:100%;font-size:14px}
+.pwLine>div{max-width:100%}
+.pwLine a:hover,.pwLogin a:hover,.pwDesk td button:hover{color:var(--orange)}
+.pwTabs{gap:4px;margin:12px 0;min-width:0}
+.pwDesk nav.pwTabs{padding:0 0 16px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.pwTabs button{color:var(--secondary);font-size:13px;font-weight:550;padding:10px 12px;border:1px solid transparent;border-radius:10px;gap:7px}
+.pwTabs button:hover{color:var(--ink);background:var(--soft)}
+.pwTabs button[aria-pressed=true]{background:color-mix(in srgb,var(--orange) 10%,var(--panel));border-color:color-mix(in srgb,var(--orange) 30%,var(--line));color:var(--orange)}
+.pwMembership,.pwModule,.pwCards>button,.pwCards>article,.pwAdmin article,.pwLogin form{border-radius:18px;background:var(--panel);border:1px solid var(--line);padding:clamp(16px,2.5vw,28px);min-width:0}
+.pwMembership{background:radial-gradient(ellipse at 94% 130%,color-mix(in srgb,var(--orange) 20%,transparent),transparent 65%),var(--panel)}
+.pwMembership small{letter-spacing:.14em;font-size:11px;font-weight:650}
+.pwMembership h2{font-size:29px;letter-spacing:-.045em;margin:8px 0}
+.pwMembership p{margin:0}
+.pwCards,.reportDuo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:16px 0}
+.pwCards>button,.pwCards>article{padding:20px;position:relative;text-align:start;color:var(--secondary);font-size:14px}
+.pwCards>button:hover{border-color:var(--orange)}
+.pwCards>button svg:first-child{color:var(--orange)}
+.pwCards>button svg:last-child{position:absolute;right:15px;bottom:20px}
+.pwCards b{display:block;font-size:clamp(24px,3vw,34px);letter-spacing:-.05em;color:var(--ink);margin:10px 0 4px;font-weight:560;font-variant-numeric:tabular-nums}
+.pwModule .pwCards{grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+.pwModule .pwCards article{background:var(--bg);color:var(--ink)}
+.pwWire{border:1px solid var(--line);padding:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:5px;height:108px;border-radius:10px;background:var(--panel)}
+.pwWire i{background:var(--soft);border-radius:4px}
+.pwWire i:first-child{background:color-mix(in srgb,var(--orange) 40%,var(--soft))}
+.pwWire i:is([data-part=header],[data-part=hero],[data-part=footer],[data-part=metrics]){grid-column:1/-1}
+.pwWire i[data-part=sidebar]{grid-row:span 3}
+.pwWire i[data-part=chart],.pwWire i[data-part=table]{grid-column:span 2}
+.pwLogin{min-height:100dvh;display:grid;place-items:center;padding:18px;background:radial-gradient(ellipse at 50% 25%,#271910,transparent 55%),var(--bg)}
+.pwLogin form{width:min(100%,415px);padding:clamp(22px,4vw,38px);box-shadow:0 22px 80px #0004}
+.pwLogin h1{letter-spacing:-.05em;font-size:32px;margin:22px 0 6px}
+.pwLogin p{margin:6px 0 24px}
+.pwLogin .btn,.pwLogin input{width:100%;justify-content:center}
+.pwLogin input,.pwAdmin input[type=search]{background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:12px;border-radius:9px;font-size:16px;max-width:100%;margin:8px 0 16px}
+.pwLogin [role=alert]{color:var(--orange)}
+.pwAdmin>article{margin-top:16px}
+.pwAdmin article h2{font-size:18px}
+.pwAdmin .btn{font-size:13px;padding:9px 12px}
+.pwAdmin .pwCards article{padding:18px}
+.reportDuo{grid-template-columns:repeat(2,minmax(0,1fr))}
+.reportBar{display:grid;align-items:center;grid-template-columns:36% 1fr 16%;gap:8px;font-size:13px;margin-top:15px}
+.reportBar>div{background:var(--soft);height:6px;border-radius:4px}
+.reportBar i,.reportChart i{display:block;height:100%;background:var(--orange);border-radius:4px}
+.reportBar b{text-align:end}
+.reportChart{display:flex;height:150px;margin:20px 0 8px;gap:2px;background:repeating-linear-gradient(0deg,var(--line) 0 1px,transparent 1px 37px)}
+.reportChart>div{flex:1;display:flex;align-items:end;position:relative}
+.reportChart i{width:100%;border-radius:4px 4px 0 0}
+.reportChart i[data-sale=false]{background:var(--secondary)}
+.reportChart>div:is(:hover,:focus)::after{content:attr(data-tip);position:absolute;bottom:100%;white-space:nowrap;padding:6px 9px;border-radius:7px;color:var(--bg);background:var(--ink);font-size:12px;z-index:2;left:0}
+.reportChart>div:nth-last-child(-n+5)::after{left:auto;right:0}
+.reportScroll{overflow:auto;max-height:510px}
+.pwAdmin table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums}
+.pwAdmin :is(td,th){padding:13px 10px;text-align:end;border-bottom:1px solid var(--line)}
+.pwAdmin th{position:sticky;top:0;font-weight:500;background:var(--panel)}
+.pwAdmin :is(td,th):first-child{text-align:start;text-transform:capitalize}
+.pwAdmin tr:hover td{background:var(--soft)}
+@media(max-width:840px){.pwCards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.reportDuo{grid-template-columns:1fr}.pwTabs button{padding:8px;font-size:12px}.pwCards>button{padding:14px}.pwCards>button svg:last-child{display:none}.pwDesk{padding-top:18px}.buildBar>div:first-child{flex-wrap:wrap}}

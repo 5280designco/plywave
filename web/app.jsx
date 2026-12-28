@@ -782,6 +782,7 @@ function App(){
   },[]);
   return <Language.Provider value={lang}><AccessProvider><style>{patternStyle}</style><Site lang={lang}/></AccessProvider></Language.Provider>
 }
+import {event as track} from "./traffic.mjs";
 function Site({lang}) {
   const [look, change] = useLook();
   const [active,setActive]=state(activeBrand);
@@ -823,6 +824,7 @@ function Site({lang}) {
       save(saved.includes(n) ? saved.filter((v) => v !== n) : [...saved, n]);
   const product = products.find((p) => "/templates/" + p.slug === page);
   const item = catalog.find((i) => i.path === page);
+  effect(()=>{if(item)track("component",item.name)},[item]);
   const index = Object.keys(sections).find((s) => sections[s] === page);
   function navigate(path) {
     history.pushState({}, "", localized(path,langOf(location.pathname)));
@@ -840,7 +842,7 @@ function Site({lang}) {
         link.href='https://plywave.dev'+localized(page,l==='x-default'?'en':l);
         document.head.append(link);
       }
-    }else if(lang!=='en'){
+    }else if(lang!=='en'||page.startsWith('/account')){
       const tag=document.createElement('meta');
       tag.name='robots';tag.content='noindex,follow';tag.dataset.language='';document.head.append(tag)
     }

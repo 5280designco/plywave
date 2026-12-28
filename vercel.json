@@ -6,6 +6,24 @@
     },
     "api/mcp.js": {
       "includeFiles": "{paid/agent.key,paid/free-index.json,paid/agent-index.json,paid/public/r/*.json,public/r/*.json}"
+    },
+    "api/admin.js": {
+      "includeFiles": "paid/agent.key"
     }
-  }
+  },
+  "headers": [
+    {
+      "source": "/admin(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; style-src 'self' 'unsafe-inline'; form-action 'self'"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        }
+      ]
+    }
+  ]
 }
