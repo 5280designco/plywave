@@ -1,0 +1,27 @@
+name: Generate translation candidates
+on:
+  push:
+    branches: [localization/phase-two]
+permissions:
+  contents: read
+jobs:
+  translate:
+    strategy:
+      fail-fast: false
+      matrix:
+        lang: [es, pt, de, ja, fr, zh, ko, id, tr, it, pl, nl, vi, ar, hi]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: pip install ctranslate2 sentencepiece huggingface_hub
+      - run: python scripts/translate.py ${{ matrix.lang }}
+        env:
+          HF_HUB_DISABLE_XET: "1"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: candidates-${{ matrix.lang }}
+          path: candidates.json
+          retention-days: 2
