@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {bare,langOf,localized,languages,fold,searchText,tr,indexed} from '../web/i18n.js';
+import {bare,langOf,localized,languages,locales,fold,searchText,tr,indexed} from '../web/i18n.js';
 import {routes,aliases} from '../web/routes.js';
 import catalog from '../web/inventory.js';
 const map=readFileSync('dist/sitemap.xml','utf8');
@@ -21,7 +21,16 @@ for(const l of languages){
       for(const alt of [...languages,'x-default'])assert(file.includes('hreflang="'+alt+'"'),url);
       assert(map.includes('<loc>https://plywave.dev'+url+'</loc>'));
     }else if(l!=='en')assert(file.includes('noindex,follow'));
-    if(p==='/')assert(file.includes(tr('One library.',l)));
+    if(p==='/'){
+      assert(file.includes(tr('One library.',l)));
+      const menus=[...file.matchAll(/<label class="languagePicker"[^>]*>(.*?)<\/label>/gs)];
+      assert.equal(menus.length,2,url);
+      for(const [,menu] of menus){
+        const options=[...menu.matchAll(/<option [^>]*value="([^"]+)"[^>]*>([^<]+)<\/option>/g)];
+        assert.equal(options[0][2],"English",url);
+        assert.deepEqual(options.map(([,value,text])=>[value,text]),Object.entries(locales),url);
+      }
+    }
     if(p==='/pricing')assert(file.includes(tr('per year',l)));
     if(p==='/components/screens')assert(file.includes(tr('Project board',l)));
     count++;
